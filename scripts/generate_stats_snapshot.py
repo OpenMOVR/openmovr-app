@@ -32,6 +32,20 @@ from src.analytics.cohorts import get_base_cohort, get_disease_counts
 from src.config import get_config
 
 
+def _public_cohort_stats(base_cohort) -> dict:
+    """Cohort composition for publication: the two in-cohort groups only. The full
+    participation summary (flag disagreements, excluded groups) stays internal."""
+    part = base_cohort.get('participation')
+    if part is None:
+        return None
+    inc = part[part['in_data_hub']]
+    return {
+        "definition": "Participants with at least one visit on or after 2019-01-01",
+        "new_to_data_hub": int((inc['group'] == 'new_data_hub').sum()),
+        "carried_over_from_usndr": int((inc['group'] == 'carried_over').sum()),
+    }
+
+
 def generate_snapshot(include_usndr: bool = False) -> dict:
     """
     Generate comprehensive statistics snapshot.
@@ -59,7 +73,8 @@ def generate_snapshot(include_usndr: bool = False) -> dict:
             "generated_at": datetime.now().isoformat(),
             "generated_timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "includes_usndr": include_usndr,
-            "cohort_type": "MOVR + USNDR" if include_usndr else "MOVR only",
+            "cohort_type": "MOVR + USNDR" if include_usndr else "MOVR Data Hub (data from 2019-01-01)",
+            "cohort_definition": None if include_usndr else base_cohort.get('definition'),
             "enrollment_date_corrections": enrollment_corrections,
             "legacy_site_ids_merged": legacy_sites_merged,
         },
@@ -68,7 +83,7 @@ def generate_snapshot(include_usndr: bool = False) -> dict:
             "total_patients": base_cohort['count'],
             "description": "Patients with validated enrollment (Demographics + Diagnosis + Encounters)",
             "validation_stats": base_cohort['stats']['validation_stats'],
-            "movr_stats": base_cohort['stats']['movr_stats'] if not include_usndr else None
+            "movr_stats": _public_cohort_stats(base_cohort) if not include_usndr else None
         },
 
         "disease_distribution": {
@@ -641,8 +656,8 @@ def _compute_community_profile(base_cohort: dict) -> dict:
         "label": "MDA MOVR Data Hub Study (MOVR 1.0)",
         "cohort_definition": (
             "Participants with validated enrollment (a record in "
-            "Demographics, Diagnosis and Encounters), excluding USNDR "
-            "legacy participants"
+            "Demographics, Diagnosis and Encounters) and at least one visit on or "
+            "after January 1, 2019, including participants carried over from USNDR"
         ),
         "participants": int(frame['FACPATID'].nunique()),
         "diseases": sorted(frame['dstype'].dropna().unique().tolist())
@@ -1263,6 +1278,30 @@ def _previous_site_coords() -> dict:
     return coords
 
 
+def _load_site_reference():
+    """movr_sites.csv as a frame with the tracker's column names, or None."""
+    import os, socket
+    path = os.environ.get("MOVR_SITE_REFERENCE")
+    if not path:
+        cfg = Path(__file__).resolve().parents[2] / "movr-clinical-analytics" / "config" / "host_paths.yaml"
+        if cfg.exists():
+            import yaml
+            path = (yaml.safe_load(cfg.read_text()) or {}).get("SiteReference", {}).get(socket.gethostname())
+    if not path or not Path(path).exists():
+        print("   movr_sites.csv not found - using the tracker Excel")
+        return None
+    r = pd.read_csv(path, dtype=str)
+    r = r[r['is_legacy_id'].fillna('').str.lower().isin(['', 'false', '0', 'no'])]
+    guess = r['needs_review'].fillna('').str.contains('educated guess')
+    print(f"   Site reference: {path.split('/')[-1]}, {len(r)} sites, "
+          f"{int(guess.sum())} with an unconfirmed location")
+    return pd.DataFrame({
+        'FACILITY_DISPLAY_ID': r['facility_display_id'], 'City': r['city'],
+        'State': r['state'], 'Zip': r['zip'], 'Region': r['region'],
+        'Site Type': r['site_type'], '_guess': guess,
+    })
+
+
 def _build_site_geography(base_cohort: dict) -> list:
     """Build site locations from actual encounter data + metadata for geography.
 
@@ -1301,11 +1340,18 @@ def _build_site_geography(base_cohort: dict) -> list:
 
     all_diseases = sorted(enc['dstype'].dropna().unique()) if 'dstype' in enc.columns else []
 
-    # --- Location metadata from Excel (optional enrichment) ---
+    # --- Location metadata ---
+    # Preferred: the team site reference, movr_sites.csv in OneDrive (MOVR 1.0
+    # (Legacy)/DDR Operations), found through MOVR_SITE_REFERENCE or the sibling
+    # movr-clinical-analytics repo's config. Fallback: the older tracker Excel.
+    # Sites whose location the reference marks as an educated guess are mapped too
+    # (decision of the MOVR leads, 2026-12-02) and counted as unconfirmed.
     excel_path = Path(__file__).parent.parent / 'data' / 'MOVR Sites - Tracker Information - EK.xlsx'
+    sites_meta = _load_site_reference()
     meta_lookup = {}
-    if excel_path.exists():
+    if sites_meta is None and excel_path.exists():
         sites_meta = pd.read_excel(excel_path)
+    if sites_meta is not None:
         try:
             import pgeocode
             nomi = pgeocode.Nominatim('us')
@@ -1326,8 +1372,10 @@ def _build_site_geography(base_cohort: dict) -> list:
                       "coordinates - site map will be empty")
 
         for _, mrow in sites_meta.iterrows():
-            mid = str(int(mrow['FACILITY_DISPLAY_ID']))
-            zipcode = str(int(mrow['Zip'])).zfill(5)
+            mid = str(mrow['FACILITY_DISPLAY_ID']).replace('.0', '')
+            if not str(mrow.get('Zip', '')).strip() or str(mrow.get('Zip')) == 'nan':
+                continue
+            zipcode = str(mrow['Zip']).split('.')[0].split('-')[0].zfill(5)
 
             lat, lon = None, None
             if nomi is not None:

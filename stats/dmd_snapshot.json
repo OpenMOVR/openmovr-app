@@ -1,95 +1,96 @@
 {
   "metadata": {
-    "generated_at": "2026-02-08T16:41:10.454116",
-    "generated_timestamp": "2026-02-08 16:41:10",
+    "generated_at": "2026-12-02T16:30:27.513638",
+    "generated_timestamp": "2026-12-02 16:30:27",
     "disease": "DMD",
-    "description": "Duchenne Muscular Dystrophy Deep Dive Statistics"
+    "description": "Duchenne Muscular Dystrophy Clinical Summary Statistics"
   },
   "summary": {
-    "total_patients": 688,
-    "total_facilities": 43
+    "total_patients": 799,
+    "total_facilities": 44
   },
   "genetics": {
     "available": true,
     "genetic_confirmation": {
       "distribution": {
-        "Yes - Laboratory confirmation": 642,
-        "Unknown": 19,
-        "Yes - In a family member (incl. categories under 11)": 27
+        "Yes - Laboratory confirmation": 740,
+        "Unknown": 21,
+        "Yes - In a family member": 20,
+        "Suppressed (combined small categories)": 18
       },
-      "confirmed_count": 659,
-      "confirmed_percentage": 95.8
+      "confirmed_count": 760,
+      "confirmed_percentage": 95.1
     },
     "mutation_type": {
       "distribution": [
         {
           "label": "Deletion",
-          "count": 443,
+          "count": 501,
           "suppressed": false
         },
         {
           "label": "Duplication",
-          "count": 80,
+          "count": 95,
           "suppressed": false
         },
         {
           "label": "Other, specify",
-          "count": 54,
+          "count": 66,
           "suppressed": false
         },
         {
           "label": "Nonsense mutation",
-          "count": 51,
+          "count": 60,
           "suppressed": false
         },
         {
           "label": "Splice site",
-          "count": 13,
+          "count": 16,
           "suppressed": false
         },
         {
           "label": "No Mutation Detected",
-          "count": 0,
-          "suppressed": true
+          "count": 11,
+          "suppressed": false
         },
         {
           "label": "Missense",
-          "count": 0,
+          "count": null,
           "suppressed": true
         },
         {
           "label": "Insertion",
-          "count": 0,
+          "count": null,
           "suppressed": true
         },
         {
           "label": "Subexonic deletion",
-          "count": 0,
+          "count": null,
           "suppressed": true
         },
         {
           "label": "Pseudoexon",
-          "count": 0,
+          "count": null,
           "suppressed": true
         }
       ],
-      "total_reported": 667
+      "total_reported": 767
     },
     "exon_type": {
       "distribution": [
         {
           "label": "Multiple Exons",
-          "count": 362,
+          "count": 413,
           "suppressed": false
         },
         {
           "label": "Single exon",
-          "count": 152,
+          "count": 174,
           "suppressed": false
         },
         {
           "label": "Non-exon region",
-          "count": 0,
+          "count": null,
           "suppressed": true
         }
       ]
@@ -97,18 +98,18 @@
     "frame_type": {
       "distribution": [
         {
-          "label": "Unknown",
-          "count": 243,
+          "label": "Out of frame",
+          "count": 271,
           "suppressed": false
         },
         {
-          "label": "Out of frame",
-          "count": 220,
+          "label": "Unknown",
+          "count": 253,
           "suppressed": false
         },
         {
           "label": "In frame",
-          "count": 57,
+          "count": 64,
           "suppressed": false
         }
       ]
@@ -117,27 +118,27 @@
       "distribution": [
         {
           "label": "Unknown",
-          "count": 67,
+          "count": 71,
           "suppressed": false
         },
         {
           "label": "Yes - Absent",
-          "count": 27,
+          "count": 34,
           "suppressed": false
         },
         {
           "label": "Yes - Partial absence",
-          "count": 11,
+          "count": 14,
           "suppressed": false
         },
         {
           "label": "Dystrophin analysis not performed",
-          "count": 0,
+          "count": null,
           "suppressed": true
         },
         {
           "label": "No",
-          "count": 0,
+          "count": null,
           "suppressed": true
         }
       ]
@@ -150,86 +151,86 @@
         "drug_name": "Exondys 51 (eteplirsen)",
         "target_exon": 51,
         "on_therapy": {
-          "count": 58,
+          "count": 60,
           "suppressed": false
         },
         "amenable_not_on_therapy": {
-          "count": 129,
+          "count": 149,
           "suppressed": false
         },
         "total_amenable": {
-          "count": 170,
+          "count": 191,
           "suppressed": false
         },
-        "pct_of_cohort": 24.7
+        "pct_of_cohort": 23.9
       },
       {
         "drug_name": "Vyondys 53 (golodirsen)",
         "target_exon": 53,
         "on_therapy": {
-          "count": 12,
+          "count": 13,
           "suppressed": false
         },
         "amenable_not_on_therapy": {
-          "count": 71,
+          "count": 85,
           "suppressed": false
         },
         "total_amenable": {
-          "count": 83,
+          "count": 98,
           "suppressed": false
         },
-        "pct_of_cohort": 12.1
+        "pct_of_cohort": 12.3
       },
       {
         "drug_name": "Viltepso (viltolarsen)",
         "target_exon": 53,
         "on_therapy": {
-          "count": 0,
+          "count": null,
           "suppressed": true
         },
         "amenable_not_on_therapy": {
-          "count": 77,
+          "count": 92,
           "suppressed": false
         },
         "total_amenable": {
-          "count": 83,
+          "count": 98,
           "suppressed": false
         },
-        "pct_of_cohort": 12.1
+        "pct_of_cohort": 12.3
       },
       {
         "drug_name": "Amondys 45 (casimersen)",
         "target_exon": 45,
         "on_therapy": {
-          "count": 20,
+          "count": 21,
           "suppressed": false
         },
         "amenable_not_on_therapy": {
-          "count": 115,
-          "suppressed": false
-        },
-        "total_amenable": {
           "count": 128,
           "suppressed": false
         },
-        "pct_of_cohort": 18.6
+        "total_amenable": {
+          "count": 142,
+          "suppressed": false
+        },
+        "pct_of_cohort": 17.8
       },
       {
         "drug_name": "AOC 1044",
         "target_exon": 44,
         "on_therapy": {
           "count": 0,
-          "suppressed": true
+          "suppressed": false
         },
         "amenable_not_on_therapy": {
-          "count": 84,
+          "count": 98,
           "suppressed": false
         },
         "total_amenable": {
-          "count": 84,
+          "count": 98,
           "suppressed": false
         },
-        "pct_of_cohort": 12.2
+        "pct_of_cohort": 12.3
       }
     ],
     "amenable_mutation_types": [
@@ -238,15 +239,15 @@
       "Missense"
     ],
     "total_amenable_any_drug": {
-      "count": 224,
+      "count": 255,
       "suppressed": false
     },
     "total_on_any_exon_skipping": {
-      "count": 93,
+      "count": 97,
       "suppressed": false
     },
     "total_non_amenable": {
-      "count": 464,
+      "count": 544,
       "suppressed": false
     }
   },
@@ -254,46 +255,46 @@
     "available": true,
     "glcouse_first_encounter": {
       "distribution": {
-        "Yes, Deflazacort currently": 286,
-        "Yes, prednisone currently": 170,
-        "Never": 88,
-        "No, but previously": 59,
+        "Yes, Deflazacort currently": 305,
+        "Yes, prednisone currently": 195,
+        "Never": 124,
+        "No, but previously": 68,
         "Yes, Other": 41,
-        "No, but recommended at this visit": 16,
-        "Unknown": 11
+        "No, but recommended at this visit": 34,
+        "Unknown": 15
       },
-      "total_reported": 671
+      "total_reported": 782
     },
     "glcouse_last_encounter": {
       "distribution": {
-        "Yes, Deflazacort currently": 321,
-        "Yes, prednisone currently": 162,
-        "No, but previously": 68,
-        "Never": 61,
-        "Yes, Other": 42,
-        "Suppressed (n<11)": 17
+        "Yes, Deflazacort currently": 353,
+        "Yes, prednisone currently": 186,
+        "Never": 84,
+        "No, but previously": 76,
+        "Yes, Other": 46,
+        "Unknown (incl. categories under 11)": 37
       },
-      "total_reported": 671
+      "total_reported": 782
     },
     "steroid_medications": {
       "total_patients_on_steroids": {
-        "count": 428,
+        "count": 491,
         "suppressed": false
       },
       "breakdown": [
         {
           "drug_class": "Deflazacort / Emflaza",
-          "count": 300,
+          "count": 344,
           "suppressed": false
         },
         {
           "drug_class": "Prednisone / Prednisolone",
-          "count": 204,
+          "count": 248,
           "suppressed": false
         },
         {
           "drug_class": "Vamorolone / Agamree",
-          "count": 14,
+          "count": 16,
           "suppressed": false
         }
       ]
@@ -305,15 +306,15 @@
     "states": [
       {
         "state": "FL",
-        "total": 101,
+        "total": 104,
         "on_therapy": 21,
         "amenable_not_on": 22
       },
       {
         "state": "CA",
-        "total": 86,
-        "on_therapy": 5,
-        "amenable_not_on": 19
+        "total": 104,
+        "on_therapy": 6,
+        "amenable_not_on": 22
       },
       {
         "state": "OH",
@@ -322,8 +323,14 @@
         "amenable_not_on": 25
       },
       {
+        "state": "CO",
+        "total": 79,
+        "on_therapy": 4,
+        "amenable_not_on": 21
+      },
+      {
         "state": "PA",
-        "total": 71,
+        "total": 72,
         "on_therapy": 10,
         "amenable_not_on": 20
       },
@@ -338,6 +345,12 @@
         "total": 38,
         "on_therapy": 4,
         "amenable_not_on": 6
+      },
+      {
+        "state": "TN",
+        "total": 33,
+        "on_therapy": 3,
+        "amenable_not_on": 4
       },
       {
         "state": "VA",
@@ -376,18 +389,6 @@
         "amenable_not_on": 2
       },
       {
-        "state": "CO",
-        "total": 17,
-        "on_therapy": 2,
-        "amenable_not_on": 2
-      },
-      {
-        "state": "TN",
-        "total": 13,
-        "on_therapy": 2,
-        "amenable_not_on": 2
-      },
-      {
         "state": "NV",
         "total": 11,
         "on_therapy": 4,
@@ -404,9 +405,9 @@
   "functional_scores": {
     "available": true,
     "fvc_pct": {
-      "count": 417,
+      "count": 487,
       "median": 71.0,
-      "mean": 69.7,
+      "mean": 68.9,
       "min": 2.0,
       "max": 146.0,
       "histogram": {
@@ -428,56 +429,56 @@
           "140-150"
         ],
         "counts": [
-          10,
-          19,
-          25,
-          25,
-          37,
-          41,
-          46,
+          11,
+          28,
+          30,
+          29,
+          42,
+          45,
+          53,
+          53,
           47,
-          38,
-          46,
-          41,
-          24,
-          13,
+          54,
+          50,
+          25,
+          15,
           4,
           1
         ]
       },
       "by_age_band": {
         "<5": {
-          "count": 12,
-          "median": 104.5,
-          "mean": 98.1,
+          "count": 13,
+          "median": 103.0,
+          "mean": 98.5,
           "min": 32.0,
           "max": 138.0
         },
         "5-12": {
-          "count": 178,
-          "median": 90.5,
-          "mean": 88.2,
-          "min": 28.0,
+          "count": 199,
+          "median": 89.0,
+          "mean": 87.1,
+          "min": 24.0,
           "max": 146.0
         },
         "13-17": {
-          "count": 131,
+          "count": 139,
           "median": 61.0,
-          "mean": 61.7,
+          "mean": 61.4,
           "min": 2.0,
           "max": 124.0
         },
         "18-25": {
-          "count": 80,
-          "median": 42.5,
-          "mean": 45.2,
+          "count": 92,
+          "median": 42.0,
+          "mean": 43.1,
           "min": 5.0,
           "max": 127.0
         },
         "26+": {
-          "count": 15,
-          "median": 27.0,
-          "mean": 26.9,
+          "count": 16,
+          "median": 25.0,
+          "mean": 25.8,
           "min": 5.0,
           "max": 61.0
         }
@@ -485,45 +486,52 @@
       "longitudinal": [
         {
           "year": 0,
-          "median": 74.0,
-          "q1": 51.2,
-          "q3": 93.8,
-          "n": 478
+          "median": 73.0,
+          "q1": 50.5,
+          "q3": 93.0,
+          "n": 611
         },
         {
           "year": 1,
-          "median": 74.0,
-          "q1": 52.0,
+          "median": 75.0,
+          "q1": 52.8,
           "q3": 94.0,
-          "n": 228
+          "n": 260
         },
         {
           "year": 2,
-          "median": 72.5,
+          "median": 74.0,
           "q1": 54.2,
-          "q3": 90.8,
-          "n": 134
+          "q3": 93.0,
+          "n": 158
         },
         {
           "year": 3,
-          "median": 75.0,
-          "q1": 60.0,
-          "q3": 96.0,
-          "n": 65
+          "median": 77.0,
+          "q1": 57.8,
+          "q3": 101.0,
+          "n": 78
         },
         {
           "year": 4,
-          "median": 62.0,
-          "q1": 56.5,
-          "q3": 87.0,
-          "n": 27
+          "median": 67.0,
+          "q1": 46.0,
+          "q3": 93.0,
+          "n": 41
+        },
+        {
+          "year": 5,
+          "median": 75.0,
+          "q1": 32.5,
+          "q3": 90.5,
+          "n": 15
         }
       ]
     },
     "timed_10m_walk": {
-      "count": 239,
-      "median": 6.4,
-      "mean": 8.8,
+      "count": 294,
+      "median": 6.8,
+      "mean": 9.1,
       "min": 1.0,
       "max": 125.0,
       "histogram": {
@@ -543,14 +551,14 @@
           "60-65"
         ],
         "counts": [
-          69,
-          112,
-          37,
-          7,
-          9,
+          77,
+          139,
+          46,
+          14,
+          11,
+          2,
           2,
           1,
-          0,
           0,
           0,
           0,
@@ -560,23 +568,23 @@
       },
       "by_age_band": {
         "<5": {
-          "count": 30,
+          "count": 31,
           "median": 5.6,
-          "mean": 6.5,
+          "mean": 6.4,
           "min": 3.2,
           "max": 22.0
         },
         "5-12": {
-          "count": 153,
-          "median": 5.9,
-          "mean": 8.8,
+          "count": 173,
+          "median": 6.1,
+          "mean": 9.1,
           "min": 2.6,
           "max": 125.0
         },
         "13-17": {
-          "count": 44,
-          "median": 9.1,
-          "mean": 10.3,
+          "count": 47,
+          "median": 9.2,
+          "mean": 10.2,
           "min": 1.0,
           "max": 24.0
         },
@@ -591,47 +599,47 @@
       "longitudinal": [
         {
           "year": 0,
-          "median": 5.7,
-          "q1": 4.5,
+          "median": 5.9,
+          "q1": 4.6,
           "q3": 8.5,
-          "n": 306
+          "n": 393
         },
         {
           "year": 1,
           "median": 6.0,
-          "q1": 4.7,
+          "q1": 4.6,
           "q3": 8.2,
-          "n": 140
+          "n": 160
         },
         {
           "year": 2,
           "median": 6.0,
           "q1": 4.8,
-          "q3": 9.2,
-          "n": 98
+          "q3": 8.7,
+          "n": 109
         },
         {
           "year": 3,
           "median": 5.8,
           "q1": 4.4,
-          "q3": 7.9,
-          "n": 45
+          "q3": 8.1,
+          "n": 50
         },
         {
           "year": 4,
-          "median": 4.7,
+          "median": 4.8,
           "q1": 4.7,
-          "q3": 5.3,
-          "n": 12
+          "q3": 10.3,
+          "n": 17
         }
       ]
     },
     "loss_of_ambulation": {
-      "total_with_data": 241,
+      "total_with_data": 280,
       "age_at_loss_years": {
-        "count": 241,
-        "median": 11.0,
-        "mean": 10.9,
+        "count": 280,
+        "median": 10.6,
+        "mean": 10.7,
         "min": 0.6,
         "max": 34.0,
         "histogram": {
@@ -659,12 +667,12 @@
           "counts": [
             8,
             1,
-            1,
-            16,
-            49,
-            71,
-            59,
-            18,
+            2,
+            24,
+            60,
+            87,
+            61,
+            19,
             12,
             3,
             1,
@@ -682,11 +690,11 @@
     },
     "ambulatory_status": {
       "distribution": {
-        "Not ambulatory": 272,
-        "Ambulatory with difficulty": 119,
-        "Ambulatory without difficulty (incl. categories under 11)": 104
+        "Not ambulatory": 321,
+        "Ambulatory with difficulty": 129,
+        "Ambulatory without difficulty (incl. categories under 11)": 107
       },
-      "total_reported": 495
+      "total_reported": 557
     }
   },
   "demographics": {
@@ -695,8 +703,8 @@
       "min": 0.0,
       "max": 57.1,
       "median": 5.0,
-      "mean": 5.4,
-      "count": 649,
+      "mean": 5.3,
+      "count": 755,
       "histogram": {
         "bins": [
           "0-2",
@@ -731,12 +739,12 @@
           "58-60"
         ],
         "counts": [
-          109,
-          132,
-          172,
-          130,
-          65,
-          17,
+          121,
+          161,
+          200,
+          152,
+          77,
+          20,
           9,
           3,
           3,
@@ -766,7 +774,7 @@
     },
     "gender": {
       "distribution": {
-        "Male (incl. categories under 11)": 688
+        "Male (incl. categories under 11)": 799
       }
     }
   },
@@ -774,16 +782,21 @@
     "available": true,
     "current_status": {
       "distribution": {
-        "Not ambulatory": 273,
-        "Ambulatory with difficulty": 119,
-        "Ambulatory without difficulty (incl. categories under 11)": 104
+        "Not ambulatory": 322,
+        "Ambulatory with difficulty": 129,
+        "Ambulatory without difficulty (incl. categories under 11)": 108
       }
     }
   },
   "facilities": {
     "available": true,
-    "total_facilities": 43,
+    "total_facilities": 44,
     "facilities": [
+      {
+        "id": "1229",
+        "name": "Children's Hospital of Colorado",
+        "patients": 79
+      },
       {
         "id": "1328",
         "name": "Cincinnati Children's Hospital Medical Center",
@@ -792,7 +805,7 @@
       {
         "id": "1411",
         "name": "Nemours Children's Hospital",
-        "patients": 57
+        "patients": 60
       },
       {
         "id": "1405",
@@ -802,7 +815,12 @@
       {
         "id": "1165",
         "name": "Children's Hospital of Philadelphia",
-        "patients": 39
+        "patients": 40
+      },
+      {
+        "id": "1449",
+        "name": "UF Health Pediatrics",
+        "patients": 38
       },
       {
         "id": "9001",
@@ -810,9 +828,9 @@
         "patients": 38
       },
       {
-        "id": "1449",
-        "name": "UF Health Pediatrics",
-        "patients": 38
+        "id": "1402",
+        "name": "Le Bonheur Children's Hospital",
+        "patients": 31
       },
       {
         "id": "1434",
@@ -830,13 +848,13 @@
         "patients": 29
       },
       {
-        "id": "1259",
-        "name": "Cook Children's Medical Center",
+        "id": "1095",
+        "name": "University of Minnesota",
         "patients": 27
       },
       {
-        "id": "1095",
-        "name": "University of Minnesota",
+        "id": "1259",
+        "name": "Cook Children's Medical Center",
         "patients": 27
       },
       {
@@ -848,6 +866,11 @@
         "id": "1418",
         "name": "Beaumont Health, Royal Oak",
         "patients": 25
+      },
+      {
+        "id": "1347",
+        "name": "UCSF Benioff Children's Hospital",
+        "patients": 24
       },
       {
         "id": "1433",
@@ -865,19 +888,9 @@
         "patients": 19
       },
       {
-        "id": "1229",
-        "name": "Children's Hospital of Colorado",
-        "patients": 17
-      },
-      {
         "id": "1378",
         "name": "Child Neurology Consultants of Austin",
         "patients": 12
-      },
-      {
-        "id": "1402",
-        "name": "Le Bonheur Children's Hospital",
-        "patients": 11
       },
       {
         "id": "1431",
@@ -891,8 +904,14 @@
         "suppressed": true
       },
       {
-        "id": "1347",
-        "name": "UCSF Benioff Children's Hospital",
+        "id": "1021",
+        "name": "Rady Children's Hospital- San Diego",
+        "patients": null,
+        "suppressed": true
+      },
+      {
+        "id": "1348",
+        "name": "Shriners Children's Hospital Portland",
         "patients": null,
         "suppressed": true
       },
@@ -909,20 +928,14 @@
         "suppressed": true
       },
       {
-        "id": "1021",
-        "name": "Rady Children's Hospital- San Diego",
+        "id": "1114",
+        "name": "Rutgers New Jersey Medical School",
         "patients": null,
         "suppressed": true
       },
       {
         "id": "1063",
         "name": "University of Iowa Hospitals & Clinics",
-        "patients": null,
-        "suppressed": true
-      },
-      {
-        "id": "1114",
-        "name": "Rutgers New Jersey Medical School",
         "patients": null,
         "suppressed": true
       },

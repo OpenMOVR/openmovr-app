@@ -7,6 +7,30 @@ Dates are release dates. They are not the date of the underlying data — every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
+## v0.5.0 — 2026-12-02
+
+- **Official MOVR Data Hub cohort: 3,743 participants at 59 sites** (was 3,444 at 58). A
+  participant is in when they have validated enrollment and at least one visit on or after
+  January 1, 2019. Participants first followed under USNDR who continued from 2019 are
+  included (281), with their earlier visits. Membership comes from visit dates, not the
+  USNDR flag, which is wrong in both directions. Every snapshot is regenerated on this
+  cohort. `src/analytics/cohorts.get_base_cohort(definition="data_hub_2019")` is the
+  default; `definition="usndr_flag"` reproduces figures published before this release.
+- **Suppressed counts read as withheld, not zero.** Clinical summaries published a count
+  of 1 to 10 as `0` with a suppressed flag (SMA treatments, score bands by age). They are
+  now null.
+- **Sites.** The 60 to 58 correction in v0.4.0 came from two sites carrying a second
+  `_legacy` ID in the published cohort (five exist in the full extract, not five in the
+  cohort as v0.4.0 said).
+- **Site locations from the team site reference.** The generator reads `movr_sites.csv`
+  (OneDrive, DDR Operations) before the older tracker spreadsheet. Sites 1408 (Madison, WI)
+  and 1348 (Portland, OR, location still to be confirmed) are now on the map.
+- **Site map caption.** It read "56 sites across 33 states + DC", counting DC as a state and
+  leaving out the sites not on the map. It now reads 59 sites, 58 on the map across 33 states
+  and DC, and names the site in Puerto Rico.
+- Cohort wording on the Community Snapshot, About and the Disease Explorer switch now
+  describes the new definition.
+
 ## v0.4.0 — 2026-12-02
 
 - **Small counts, every shape.** A scan of all published snapshots found participant counts

@@ -513,7 +513,7 @@ else:
         st.markdown("---")
 
         include_usndr = include_usndr_toggle(
-            label="Include USNDR Legacy Participants",
+            label="Also include USNDR-only participants (no data from 2019)",
             default=False,
             key="usndr_toggle_explorer"
         )

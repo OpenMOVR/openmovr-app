@@ -66,8 +66,8 @@ ALS_DRUGS = {
 
 def _suppress(count: int) -> dict:
     """Return count with suppression flag if below HIPAA threshold."""
-    if count < SMALL_CELL:
-        return {"count": 0, "suppressed": True}
+    if 0 < count < SMALL_CELL:
+        return {"count": None, "suppressed": True}  # 1 to 10: withheld, never shown as 0
     return {"count": int(count), "suppressed": False}
 
 
@@ -184,7 +184,7 @@ def _compute_alsfrs(enc_df: pd.DataFrame, demo_df: pd.DataFrame, patient_ids: li
         if len(subset) >= SMALL_CELL:
             age_band_data[label] = _score_stats(subset)
         elif len(subset) > 0:
-            age_band_data[label] = {"count": 0, "suppressed": True}
+            age_band_data[label] = {"count": None, "suppressed": True}
     stats["total_score"]["by_age_band"] = age_band_data
 
     # --- Longitudinal ALSFRS-R ---

@@ -71,8 +71,8 @@ DRUG_CATEGORIES = {
 
 def _suppress(count: int) -> dict:
     """Return count with suppression flag if below HIPAA threshold."""
-    if count < SMALL_CELL:
-        return {"count": 0, "suppressed": True}
+    if 0 < count < SMALL_CELL:
+        return {"count": None, "suppressed": True}  # 1 to 10: withheld, never shown as 0
     return {"count": int(count), "suppressed": False}
 
 
@@ -429,7 +429,7 @@ def _compute_functional_scores(
             if len(subset) >= SMALL_CELL:
                 bands[label] = _score_stats(subset)
             elif len(subset) > 0:
-                bands[label] = {"count": 0, "suppressed": True}
+                bands[label] = {"count": None, "suppressed": True}
         return bands
 
     # --- FVC % Predicted ---
@@ -643,7 +643,7 @@ def _compute_diagnostic_journey(diag_df: pd.DataFrame, patient_count: int) -> di
             "histogram": _score_histogram(delays, bins),
         }
     else:
-        stats["delay"] = {"count": 0, "suppressed": True}
+        stats["delay"] = {"count": None, "suppressed": True}
 
     # Also include onset age and diagnosis age distributions for side-by-side comparison
     onset_clean = onset_age.dropna()

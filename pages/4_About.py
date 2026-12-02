@@ -102,7 +102,7 @@ st.markdown(RETROSPECTIVE_NOTE)
 
 st.markdown("#### USNDR and \"legacy\" participants")
 st.markdown(
-    f"{USNDR_DEFINITION} The Disease Explorer has a switch to include them.\n\n"
+    f"{USNDR_DEFINITION}\n\n"
     f"Source: OpenMOVR, *Where MOVR is going*, [{HISTORY_SOURCE_URL}]({HISTORY_SOURCE_URL})."
 )
 
@@ -228,8 +228,14 @@ st.caption(
 st.markdown(
     f"""
     **v{APP_VERSION}** — released 2026-12-02 (current)
+    - **3,743 participants at 59 sites.** Everyone with data from January 1,
+      2019 on is counted, including 281 participants first followed under
+      USNDR who continued in the MOVR Data Hub. All figures are recalculated
+    - Withheld small counts show as suppressed, never as 0
+
+    **v0.4.0** — released 2026-12-02
     - **Small counts protected everywhere.** No published figure shows 1 to 10
-      participants. Small categories are combined, neighbouring age bands
+      participants. Small categories are combined, neighboring age bands
       merged, and small site counts hidden in groups
     - **Ambulatory status** on the Community Snapshot: status at each
       participant's last assessed visit, using current ambulatory status first

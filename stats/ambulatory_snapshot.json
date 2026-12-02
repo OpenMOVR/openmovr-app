@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "generated_at": "2026-12-02T13:28:56",
+    "generated_at": "2026-12-02T16:30:50",
     "generator": "movr-clinical-analytics/scripts/openmovr/generate_ambulatory_snapshot.py",
     "method_version": "1.3",
     "data_cutoff_date": "2025-04-01",
-    "cohort": "MOVR study participants, enrollment validated (USNDR legacy excluded)",
+    "cohort": "MOVR Data Hub participants: enrollment validated, at least one visit on or after 2019-01-01 (includes participants carried over from USNDR)",
     "min_cell": 11,
     "small_cell_policy": "Counts below 11 are suppressed. Where one suppressed cell could be recovered from the row total, the next smallest cell is suppressed as well."
   },
@@ -12,7 +12,7 @@
   "diseases": [
     {
       "disease": "ALS",
-      "participants": 1652,
+      "participants": 1786,
       "rules": [
         {
           "order": 1,
@@ -36,109 +36,109 @@
       "status_latest": [
         {
           "label": "Ambulatory",
-          "count": 1044,
-          "pct_of_participants": 63.2,
-          "pct_of_assessed": 65.5
+          "count": 1104,
+          "pct_of_participants": 61.8,
+          "pct_of_assessed": 63.8
         },
         {
           "label": "Not ambulatory",
-          "count": 551,
-          "pct_of_participants": 33.4,
-          "pct_of_assessed": 34.5
+          "count": 626,
+          "pct_of_participants": 35.1,
+          "pct_of_assessed": 36.2
         },
         {
           "label": "No ambulation data",
-          "count": 57,
-          "pct_of_participants": 3.5,
+          "count": 56,
+          "pct_of_participants": 3.1,
           "pct_of_assessed": null
         }
       ],
-      "assessed_participants": 1595,
-      "pct_assessed": 96.5,
+      "assessed_participants": 1730,
+      "pct_assessed": 96.9,
       "status_sources": [
         {
           "field": "curramb",
           "label": "Current ambulatory status",
           "confidence": "direct",
-          "participants": 942
+          "participants": 953
         },
         {
           "field": "walking",
           "label": "ALSFRS-R walking item",
           "confidence": "high",
-          "participants": 611
+          "participants": 731
         },
         {
           "field": "amblloss",
           "label": "Loss of ambulation recorded",
           "confidence": "lower",
-          "participants": 42
+          "participants": 46
         }
       ],
       "curramb_only": [
         {
           "label": "Ambulatory",
-          "count": 618,
-          "pct_of_participants": 37.4
+          "count": 624,
+          "pct_of_participants": 34.9
         },
         {
           "label": "Not ambulatory",
-          "count": 327,
-          "pct_of_participants": 19.8
+          "count": 332,
+          "pct_of_participants": 18.6
         },
         {
           "label": "No ambulation data",
-          "count": 707,
-          "pct_of_participants": 42.8
+          "count": 830,
+          "pct_of_participants": 46.5
         }
       ],
-      "pct_assessed_curramb_only": 57.2,
+      "pct_assessed_curramb_only": 53.5,
       "validation": [
         {
           "field": "walking",
           "label": "ALSFRS-R walking item",
           "confidence": "high",
-          "paired_visits": 2128,
+          "paired_visits": 2163,
           "agreement_pct": 96.0,
-          "paired_participants": 821,
+          "paired_participants": 832,
           "agreement_participant_pct": 96.5
         },
         {
           "field": "amblloss",
           "label": "Loss of ambulation recorded",
           "confidence": "lower",
-          "paired_visits": 813,
-          "agreement_pct": 83.6,
-          "paired_participants": 347,
-          "agreement_participant_pct": 85.0
+          "paired_visits": 842,
+          "agreement_pct": 82.4,
+          "paired_participants": 355,
+          "agreement_participant_pct": 84.5
         }
       ],
       "data_quality": {
-        "participants_with_2plus_assessments": 573,
-        "reversals": 36,
-        "reversal_pct": 6.3
+        "participants_with_2plus_assessments": 580,
+        "reversals": 37,
+        "reversal_pct": 6.4
       },
       "field_coverage": [
         {
           "field": "curramb",
-          "participants_with_value": 950,
-          "pct_participants": 57.5
+          "participants_with_value": 961,
+          "pct_participants": 53.8
         },
         {
           "field": "walking",
-          "participants_with_value": 1464,
-          "pct_participants": 88.6
+          "participants_with_value": 1600,
+          "pct_participants": 89.6
         },
         {
           "field": "amblloss",
-          "participants_with_value": 1649,
+          "participants_with_value": 1783,
           "pct_participants": 99.8
         }
       ]
     },
     {
       "disease": "BMD",
-      "participants": 149,
+      "participants": 173,
       "rules": [
         {
           "order": 1,
@@ -162,15 +162,15 @@
       "status_latest": [
         {
           "label": "Ambulatory",
-          "count": 115,
-          "pct_of_participants": 77.2,
-          "pct_of_assessed": 77.2
+          "count": 125,
+          "pct_of_participants": 72.3,
+          "pct_of_assessed": 72.3
         },
         {
           "label": "Not ambulatory",
-          "count": 34,
-          "pct_of_participants": 22.8,
-          "pct_of_assessed": 22.8
+          "count": 48,
+          "pct_of_participants": 27.7,
+          "pct_of_assessed": 27.7
         },
         {
           "label": "No ambulation data",
@@ -179,20 +179,20 @@
           "pct_of_assessed": null
         }
       ],
-      "assessed_participants": 149,
+      "assessed_participants": 173,
       "pct_assessed": 100.0,
       "status_sources": [
         {
           "field": "curramb",
           "label": "Current ambulatory status",
           "confidence": "direct",
-          "participants": 96
+          "participants": 111
         },
         {
           "field": "whlchr",
           "label": "Wheelchair use",
           "confidence": "high",
-          "participants": 53
+          "participants": 62
         },
         {
           "field": "ttwr10m",
@@ -204,30 +204,30 @@
       "curramb_only": [
         {
           "label": "Ambulatory",
-          "count": 75,
-          "pct_of_participants": 50.3
+          "count": 80,
+          "pct_of_participants": 46.2
         },
         {
           "label": "Not ambulatory",
-          "count": 21,
-          "pct_of_participants": 14.1
+          "count": 31,
+          "pct_of_participants": 17.9
         },
         {
           "label": "No ambulation data",
-          "count": 53,
-          "pct_of_participants": 35.6
+          "count": 62,
+          "pct_of_participants": 35.8
         }
       ],
-      "pct_assessed_curramb_only": 64.4,
+      "pct_assessed_curramb_only": 64.2,
       "validation": [
         {
           "field": "whlchr",
           "label": "Wheelchair use",
           "confidence": "high",
-          "paired_visits": 167,
-          "agreement_pct": 98.2,
-          "paired_participants": 95,
-          "agreement_participant_pct": 98.9
+          "paired_visits": 188,
+          "agreement_pct": 98.4,
+          "paired_participants": 110,
+          "agreement_participant_pct": 99.1
         },
         {
           "field": "ttwr10m",
@@ -240,31 +240,31 @@
         }
       ],
       "data_quality": {
-        "participants_with_2plus_assessments": 39,
+        "participants_with_2plus_assessments": 45,
         "reversals": null,
         "reversal_pct": null
       },
       "field_coverage": [
         {
           "field": "curramb",
-          "participants_with_value": 97,
-          "pct_participants": 65.1
+          "participants_with_value": 112,
+          "pct_participants": 64.7
         },
         {
           "field": "whlchr",
-          "participants_with_value": 149,
+          "participants_with_value": 173,
           "pct_participants": 100.0
         },
         {
           "field": "ttwr10m",
-          "participants_with_value": 44,
-          "pct_participants": 29.5
+          "participants_with_value": 52,
+          "pct_participants": 30.1
         }
       ]
     },
     {
       "disease": "DMD",
-      "participants": 688,
+      "participants": 799,
       "rules": [
         {
           "order": 1,
@@ -288,103 +288,103 @@
       "status_latest": [
         {
           "label": "Ambulatory",
-          "count": 296,
-          "pct_of_participants": 43.0,
-          "pct_of_assessed": 44.3
+          "count": 328,
+          "pct_of_participants": 41.1,
+          "pct_of_assessed": 42.1
         },
         {
           "label": "Not ambulatory",
-          "count": 372,
-          "pct_of_participants": 54.1,
-          "pct_of_assessed": 55.7
+          "count": 451,
+          "pct_of_participants": 56.4,
+          "pct_of_assessed": 57.9
         },
         {
           "label": "No ambulation data",
           "count": 20,
-          "pct_of_participants": 2.9,
+          "pct_of_participants": 2.5,
           "pct_of_assessed": null
         }
       ],
-      "assessed_participants": 668,
-      "pct_assessed": 97.1,
+      "assessed_participants": 779,
+      "pct_assessed": 97.5,
       "status_sources": [
         {
           "field": "curramb",
           "label": "Current ambulatory status",
           "confidence": "direct",
-          "participants": 493
+          "participants": 556
         },
         {
           "field": "whlchr",
           "label": "Wheelchair use",
           "confidence": "high",
-          "participants": 175
+          "participants": null
         },
         {
           "field": "ttwr10m",
           "label": "Timed 10-meter walk/run recorded",
           "confidence": "high",
-          "participants": 0
+          "participants": null
         }
       ],
       "curramb_only": [
         {
           "label": "Ambulatory",
-          "count": 221,
-          "pct_of_participants": 32.1
+          "count": 235,
+          "pct_of_participants": 29.4
         },
         {
           "label": "Not ambulatory",
-          "count": 273,
-          "pct_of_participants": 39.7
+          "count": 322,
+          "pct_of_participants": 40.3
         },
         {
           "label": "No ambulation data",
-          "count": 194,
-          "pct_of_participants": 28.2
+          "count": 242,
+          "pct_of_participants": 30.3
         }
       ],
-      "pct_assessed_curramb_only": 71.8,
+      "pct_assessed_curramb_only": 69.7,
       "validation": [
         {
           "field": "whlchr",
           "label": "Wheelchair use",
           "confidence": "high",
-          "paired_visits": 1272,
-          "agreement_pct": 98.4,
-          "paired_participants": 491,
+          "paired_visits": 1357,
+          "agreement_pct": 98.3,
+          "paired_participants": 554,
           "agreement_participant_pct": 98.4
         },
         {
           "field": "ttwr10m",
           "label": "Timed 10-meter walk/run recorded",
           "confidence": "high",
-          "paired_visits": 373,
+          "paired_visits": 379,
           "agreement_pct": 98.9,
-          "paired_participants": 172,
+          "paired_participants": 177,
           "agreement_participant_pct": 99.4
         }
       ],
       "data_quality": {
-        "participants_with_2plus_assessments": 336,
-        "reversals": 18,
-        "reversal_pct": 5.4
+        "participants_with_2plus_assessments": 347,
+        "reversals": 19,
+        "reversal_pct": 5.5
       },
       "field_coverage": [
         {
           "field": "curramb",
-          "participants_with_value": 496,
-          "pct_participants": 72.1
+          "participants_with_value": 559,
+          "pct_participants": 70.0
         },
         {
           "field": "whlchr",
-          "participants_with_value": 672,
-          "pct_participants": 97.7
+          "participants_with_value": 783,
+          "pct_participants": 98.0
         },
         {
           "field": "ttwr10m",
-          "participants_with_value": 239,
-          "pct_participants": 34.7
+          "participants_with_value": 294,
+          "pct_participants": 36.8
         }
       ]
     },
@@ -516,7 +516,7 @@
     },
     {
       "disease": "LGMD",
-      "participants": 210,
+      "participants": 209,
       "rules": [
         {
           "order": 1,
@@ -540,15 +540,15 @@
       "status_latest": [
         {
           "label": "Ambulatory",
-          "count": 146,
-          "pct_of_participants": 69.5,
-          "pct_of_assessed": 71.6
+          "count": 145,
+          "pct_of_participants": 69.4,
+          "pct_of_assessed": 71.4
         },
         {
           "label": "Not ambulatory",
           "count": 58,
-          "pct_of_participants": 27.6,
-          "pct_of_assessed": 28.4
+          "pct_of_participants": 27.8,
+          "pct_of_assessed": 28.6
         },
         {
           "label": "No ambulation data",
@@ -557,7 +557,7 @@
           "pct_of_assessed": null
         }
       ],
-      "assessed_participants": 204,
+      "assessed_participants": 203,
       "pct_assessed": 97.1,
       "status_sources": [
         {
@@ -570,7 +570,7 @@
           "field": "whlchr",
           "label": "Wheelchair use",
           "confidence": "high",
-          "participants": 62
+          "participants": 61
         },
         {
           "field": "ttwr10m",
@@ -583,20 +583,20 @@
         {
           "label": "Ambulatory",
           "count": 104,
-          "pct_of_participants": 49.5
+          "pct_of_participants": 49.8
         },
         {
           "label": "Not ambulatory",
           "count": 38,
-          "pct_of_participants": 18.1
+          "pct_of_participants": 18.2
         },
         {
           "label": "No ambulation data",
-          "count": 68,
-          "pct_of_participants": 32.4
+          "count": 67,
+          "pct_of_participants": 32.1
         }
       ],
-      "pct_assessed_curramb_only": 67.6,
+      "pct_assessed_curramb_only": 67.9,
       "validation": [
         {
           "field": "whlchr",
@@ -626,11 +626,11 @@
         {
           "field": "curramb",
           "participants_with_value": 142,
-          "pct_participants": 67.6
+          "pct_participants": 67.9
         },
         {
           "field": "whlchr",
-          "participants_with_value": 205,
+          "participants_with_value": 204,
           "pct_participants": 97.6
         },
         {
@@ -768,7 +768,7 @@
     },
     {
       "disease": "SMA",
-      "participants": 524,
+      "participants": 555,
       "rules": [
         {
           "order": 1,
@@ -792,31 +792,31 @@
       "status_latest": [
         {
           "label": "Ambulatory",
-          "count": 140,
-          "pct_of_participants": 26.7,
-          "pct_of_assessed": 31.7
+          "count": 146,
+          "pct_of_participants": 26.3,
+          "pct_of_assessed": 31.4
         },
         {
           "label": "Not ambulatory",
-          "count": 301,
-          "pct_of_participants": 57.4,
-          "pct_of_assessed": 68.3
+          "count": 319,
+          "pct_of_participants": 57.5,
+          "pct_of_assessed": 68.6
         },
         {
           "label": "No ambulation data",
-          "count": 83,
-          "pct_of_participants": 15.8,
+          "count": 90,
+          "pct_of_participants": 16.2,
           "pct_of_assessed": null
         }
       ],
-      "assessed_participants": 441,
-      "pct_assessed": 84.2,
+      "assessed_participants": 465,
+      "pct_assessed": 83.8,
       "status_sources": [
         {
           "field": "curramb",
           "label": "Current ambulatory status",
           "confidence": "direct",
-          "participants": 388
+          "participants": 401
         },
         {
           "field": "ttwr10m",
@@ -834,74 +834,74 @@
       "curramb_only": [
         {
           "label": "Ambulatory",
-          "count": 135,
-          "pct_of_participants": 25.8
+          "count": 139,
+          "pct_of_participants": 25.0
         },
         {
           "label": "Not ambulatory",
-          "count": 253,
-          "pct_of_participants": 48.3
+          "count": 262,
+          "pct_of_participants": 47.2
         },
         {
           "label": "No ambulation data",
-          "count": 136,
-          "pct_of_participants": 26.0
+          "count": 154,
+          "pct_of_participants": 27.7
         }
       ],
-      "pct_assessed_curramb_only": 74.0,
+      "pct_assessed_curramb_only": 72.3,
       "validation": [
         {
           "field": "ttwr10m",
           "label": "Timed 10-meter walk/run recorded",
           "confidence": "high",
-          "paired_visits": 56,
+          "paired_visits": 58,
           "agreement_pct": 100.0,
-          "paired_participants": 35,
+          "paired_participants": 37,
           "agreement_participant_pct": 100.0
         },
         {
           "field": "walkuspt",
           "label": "Never walked independently (milestone)",
           "confidence": "lower",
-          "paired_visits": 551,
-          "agreement_pct": 85.1,
-          "paired_participants": 209,
-          "agreement_participant_pct": 88.0
+          "paired_visits": 560,
+          "agreement_pct": 85.2,
+          "paired_participants": 215,
+          "agreement_participant_pct": 87.9
         }
       ],
       "data_quality": {
-        "participants_with_2plus_assessments": 260,
+        "participants_with_2plus_assessments": 263,
         "reversals": 37,
-        "reversal_pct": 14.2,
-        "sma_type01_assessed": 116,
+        "reversal_pct": 14.1,
+        "sma_type01_assessed": 118,
         "sma_type01_ambulatory": 25,
         "sma_type01_ambulatory_some_on_smn_therapy": true
       },
       "field_coverage": [
         {
           "field": "curramb",
-          "participants_with_value": 391,
-          "pct_participants": 74.6
+          "participants_with_value": 404,
+          "pct_participants": 72.8
         },
         {
           "field": "walkuspt",
-          "participants_with_value": 456,
-          "pct_participants": 87.0
+          "participants_with_value": 484,
+          "pct_participants": 87.2
         },
         {
           "field": "walkspt",
-          "participants_with_value": 432,
-          "pct_participants": 82.4
+          "participants_with_value": 458,
+          "pct_participants": 82.5
         },
         {
           "field": "wlkunlst",
           "participants_with_value": 44,
-          "pct_participants": 8.4
+          "pct_participants": 7.9
         },
         {
           "field": "ttwr10m",
-          "participants_with_value": 42,
-          "pct_participants": 8.0
+          "participants_with_value": 47,
+          "pct_participants": 8.5
         }
       ]
     }

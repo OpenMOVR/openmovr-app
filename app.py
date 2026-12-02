@@ -228,12 +228,22 @@ def main():
             st.plotly_chart(site_map, use_container_width=True)
 
         # Compact summary
-        continental = [s for s in site_locations
-                       if s.get('continental', True) and s.get('lat') is not None]
-        total_mapped = len(continental)
-        states_covered = len(set(s['state'] for s in continental if s.get('state')))
+        mapped = [s for s in site_locations
+                  if s.get('continental', True) and s.get('lat') is not None]
+        mapped_states = {s['state'] for s in mapped if s.get('state')}
+        n_states = len(mapped_states - {'DC'})
+        where = f"{n_states} states" + (" and DC" if 'DC' in mapped_states else "")
+        extra = []
+        n_pr = sum(1 for s in site_locations if s.get('state') == 'PR')
+        if n_pr:
+            extra.append(f"{n_pr} site in Puerto Rico" if n_pr == 1 else f"{n_pr} sites in Puerto Rico")
+        n_noloc = sum(1 for s in site_locations
+                      if s.get('lat') is None and s.get('state') != 'PR')
+        if n_noloc:
+            extra.append(f"{n_noloc} site{'s' if n_noloc != 1 else ''} without a recorded location")
         st.caption(
-            f"{total_mapped} sites across {states_covered} states + DC.  "
+            f"{len(site_locations)} sites. {len(mapped)} are on the map, across {where}"
+            + ". " + (f"Not on the map, {' and '.join(extra)}. " if extra else "")
             "Filter by disease and explore site details on the **Facility View** page."
         )
     else:

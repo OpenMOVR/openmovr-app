@@ -1,19 +1,20 @@
 {
   "metadata": {
-    "generated_at": "2026-12-02T14:47:23.365267",
-    "generated_timestamp": "2026-12-02 14:47:23",
+    "generated_at": "2026-12-02T17:53:22.501563",
+    "generated_timestamp": "2026-12-02 17:53:22",
     "includes_usndr": false,
-    "cohort_type": "MOVR only",
+    "cohort_type": "MOVR Data Hub (data from 2019-01-01)",
+    "cohort_definition": "data_hub_2019",
     "enrollment_date_corrections": {
       "rule": "Enrollment dates before the study start (2019-01-01) or missing are set to the participant's first visit on or after 2019-01-01.",
-      "before_study_start_corrected": 3,
-      "missing_filled": 18,
+      "before_study_start_corrected": 30,
+      "missing_filled": 130,
       "missing_remaining": 0
     },
     "legacy_site_ids_merged": 2
   },
   "enrollment": {
-    "total_patients": 3444,
+    "total_patients": 3743,
     "description": "Patients with validated enrollment (Demographics + Diagnosis + Encounters)",
     "validation_stats": {
       "total_demographics": 6850,
@@ -28,105 +29,102 @@
       }
     },
     "movr_stats": {
-      "total_patients": 6021,
-      "movr_patients": 3444,
-      "usndr_patients": "2577",
-      "missing_usndr": "0",
-      "usndr_column_found": true,
-      "movr_rate": 57.199800697558544
+      "definition": "Participants with at least one visit on or after 2019-01-01",
+      "new_to_data_hub": 3462,
+      "carried_over_from_usndr": 281
     }
   },
   "disease_distribution": {
-    "total_with_disease_data": 3444,
+    "total_with_disease_data": 3743,
     "diseases": [
       {
         "disease": "ALS",
-        "patient_count": 1652,
-        "percentage": 48.0,
+        "patient_count": 1786,
+        "percentage": 47.7,
         "columns_found": 6
       },
       {
         "disease": "DMD",
-        "patient_count": 688,
-        "percentage": 20.0,
+        "patient_count": 799,
+        "percentage": 21.3,
         "columns_found": 13
       },
       {
         "disease": "SMA",
-        "patient_count": 524,
-        "percentage": 15.2,
+        "patient_count": 555,
+        "percentage": 14.8,
         "columns_found": 9
       },
       {
         "disease": "LGMD",
-        "patient_count": 210,
-        "percentage": 6.1,
+        "patient_count": 209,
+        "percentage": 5.6,
         "columns_found": 0
       },
       {
         "disease": "FSHD",
         "patient_count": 184,
-        "percentage": 5.3,
+        "percentage": 4.9,
         "columns_found": 5
       },
       {
         "disease": "BMD",
-        "patient_count": 149,
-        "percentage": 4.3,
+        "patient_count": 173,
+        "percentage": 4.6,
         "columns_found": 13
       },
       {
         "disease": "POM",
         "patient_count": 37,
-        "percentage": 1.1,
+        "percentage": 1.0,
         "columns_found": 15
       }
     ],
     "disease_summary": {
       "ALS": {
-        "count": 1652,
-        "percentage": 48.0
+        "count": 1786,
+        "percentage": 47.7
       },
       "DMD": {
-        "count": 688,
-        "percentage": 20.0
+        "count": 799,
+        "percentage": 21.3
       },
       "SMA": {
-        "count": 524,
-        "percentage": 15.2
+        "count": 555,
+        "percentage": 14.8
       },
       "LGMD": {
-        "count": 210,
-        "percentage": 6.1
+        "count": 209,
+        "percentage": 5.6
       },
       "FSHD": {
         "count": 184,
-        "percentage": 5.3
+        "percentage": 4.9
       },
       "BMD": {
-        "count": 149,
-        "percentage": 4.3
+        "count": 173,
+        "percentage": 4.6
       },
       "POM": {
         "count": 37,
-        "percentage": 1.1
+        "percentage": 1.0
       }
     }
   },
   "facilities": {
-    "total_facilities": 58,
+    "total_facilities": 59,
     "all_facilities": [
       {
         "FACILITY_DISPLAY_ID": "1349",
-        "patient_count": 390
+        "patient_count": 446
       },
       {
         "FACILITY_DISPLAY_ID": "1194",
-        "patient_count": 199
+        "patient_count": 252
       },
       {
         "FACILITY_DISPLAY_ID": "1411",
-        "patient_count": 149
+        "patient_count": 154
       },
       {
         "FACILITY_DISPLAY_ID": "1149",
@@ -139,6 +137,14 @@
       {
         "FACILITY_DISPLAY_ID": "1379",
         "patient_count": 123
+      },
+      {
+        "FACILITY_DISPLAY_ID": "1184",
+        "patient_count": 112
+      },
+      {
+        "FACILITY_DISPLAY_ID": "1229",
+        "patient_count": 112
       },
       {
         "FACILITY_DISPLAY_ID": "1325",
@@ -157,10 +163,6 @@
         "patient_count": 92
       },
       {
-        "FACILITY_DISPLAY_ID": "1100",
-        "patient_count": 90
-      },
-      {
         "FACILITY_DISPLAY_ID": "1328",
         "patient_count": 89
       },
@@ -169,16 +171,16 @@
         "patient_count": 88
       },
       {
-        "FACILITY_DISPLAY_ID": "1095",
-        "patient_count": 84
+        "FACILITY_DISPLAY_ID": "1100",
+        "patient_count": 87
       },
       {
         "FACILITY_DISPLAY_ID": "1165",
-        "patient_count": 84
+        "patient_count": 85
       },
       {
-        "FACILITY_DISPLAY_ID": "1184",
-        "patient_count": 83
+        "FACILITY_DISPLAY_ID": "1095",
+        "patient_count": 84
       },
       {
         "FACILITY_DISPLAY_ID": "1064",
@@ -199,6 +201,10 @@
       {
         "FACILITY_DISPLAY_ID": "1225",
         "patient_count": 67
+      },
+      {
+        "FACILITY_DISPLAY_ID": "1402",
+        "patient_count": 66
       },
       {
         "FACILITY_DISPLAY_ID": "1433",
@@ -237,6 +243,10 @@
         "patient_count": 49
       },
       {
+        "FACILITY_DISPLAY_ID": "1347",
+        "patient_count": 46
+      },
+      {
         "FACILITY_DISPLAY_ID": "1438",
         "patient_count": 45
       },
@@ -257,18 +267,6 @@
         "patient_count": 31
       },
       {
-        "FACILITY_DISPLAY_ID": "1229",
-        "patient_count": 28
-      },
-      {
-        "FACILITY_DISPLAY_ID": "1402",
-        "patient_count": 27
-      },
-      {
-        "FACILITY_DISPLAY_ID": "1347",
-        "patient_count": 25
-      },
-      {
         "FACILITY_DISPLAY_ID": "1341",
         "patient_count": 25
       },
@@ -277,7 +275,7 @@
         "patient_count": 23
       },
       {
-        "FACILITY_DISPLAY_ID": "1364",
+        "FACILITY_DISPLAY_ID": "1448",
         "patient_count": 22
       },
       {
@@ -285,8 +283,12 @@
         "patient_count": 22
       },
       {
-        "FACILITY_DISPLAY_ID": "1448",
+        "FACILITY_DISPLAY_ID": "1364",
         "patient_count": 22
+      },
+      {
+        "FACILITY_DISPLAY_ID": "1021",
+        "patient_count": 21
       },
       {
         "FACILITY_DISPLAY_ID": "1431",
@@ -301,15 +303,11 @@
         "patient_count": 16
       },
       {
-        "FACILITY_DISPLAY_ID": "1021",
-        "patient_count": 14
-      },
-      {
-        "FACILITY_DISPLAY_ID": "9000",
+        "FACILITY_DISPLAY_ID": "1063",
         "patient_count": 13
       },
       {
-        "FACILITY_DISPLAY_ID": "1063",
+        "FACILITY_DISPLAY_ID": "9000",
         "patient_count": 13
       },
       {
@@ -319,6 +317,11 @@
       },
       {
         "FACILITY_DISPLAY_ID": "1001",
+        "patient_count": null,
+        "suppressed": true
+      },
+      {
+        "FACILITY_DISPLAY_ID": "1348",
         "patient_count": null,
         "suppressed": true
       },
@@ -343,12 +346,12 @@
         "suppressed": true
       },
       {
-        "FACILITY_DISPLAY_ID": "1176",
+        "FACILITY_DISPLAY_ID": "1109",
         "patient_count": null,
         "suppressed": true
       },
       {
-        "FACILITY_DISPLAY_ID": "1109",
+        "FACILITY_DISPLAY_ID": "1176",
         "patient_count": null,
         "suppressed": true
       },
@@ -364,13 +367,13 @@
         "city": "Dallas",
         "state": "TX",
         "region": "Southwest",
-        "site_type": "ALS Only",
+        "site_type": "Adult Neurology",
         "lat": 32.831,
         "lon": -96.7692,
         "continental": true,
-        "patient_count": 390,
+        "patient_count": 446,
         "by_disease": {
-          "ALS": 390
+          "ALS": 446
         }
       },
       {
@@ -378,11 +381,11 @@
         "city": "Houston",
         "state": "TX",
         "region": "Southwest",
-        "site_type": "Adult Neurology & ALS Clinic",
+        "site_type": "Adult Neurology",
         "lat": 29.7041,
         "lon": -95.401,
         "continental": true,
-        "patient_count": 199,
+        "patient_count": 252,
         "by_disease": {
           "ALS": null,
           "FSHD": null,
@@ -393,19 +396,19 @@
         "facility_id": "1411",
         "city": "Orlando",
         "state": "FL",
-        "region": "East",
-        "site_type": "Pediatric Neurology Only",
+        "region": "Southeast",
+        "site_type": "Pediatric Neurology",
         "lat": 28.4317,
         "lon": -81.343,
         "continental": true,
-        "patient_count": 149,
+        "patient_count": 154,
         "by_disease": {
           "BMD": 17,
-          "DMD": 57,
+          "DMD": 60,
           "FSHD": null,
           "LGMD": null,
           "Pompe": null,
-          "SMA": 62
+          "SMA": 64
         }
       },
       {
@@ -413,7 +416,7 @@
         "city": "Columbus",
         "state": "OH",
         "region": "Midwest",
-        "site_type": "Adult Neurology & ALS Clinic",
+        "site_type": "Adult Neurology",
         "lat": 40.0226,
         "lon": -83.0776,
         "continental": true,
@@ -432,7 +435,7 @@
         "city": "Billings",
         "state": "MT",
         "region": "West",
-        "site_type": "Adult & Pediatric Neurology",
+        "site_type": "Adult Neurology",
         "lat": 45.7745,
         "lon": -108.5005,
         "continental": true,
@@ -452,7 +455,7 @@
         "city": "San Francisco",
         "state": "CA",
         "region": "West",
-        "site_type": "ALS only",
+        "site_type": "Adult Neurology",
         "lat": 37.7631,
         "lon": -122.4586,
         "continental": true,
@@ -462,11 +465,48 @@
         }
       },
       {
+        "facility_id": "1184",
+        "city": "Cordova",
+        "state": "TN",
+        "region": "Southeast",
+        "site_type": "Adult Neurology",
+        "lat": 35.1556,
+        "lon": -89.7762,
+        "continental": true,
+        "patient_count": 112,
+        "by_disease": {
+          "ALS": 75,
+          "BMD": null,
+          "DMD": null,
+          "FSHD": null,
+          "LGMD": 13,
+          "Pompe": null,
+          "SMA": null
+        }
+      },
+      {
+        "facility_id": "1229",
+        "city": "Aurora",
+        "state": "CO",
+        "region": "West",
+        "site_type": "Pediatric Neurology Only",
+        "lat": 39.7467,
+        "lon": -104.8384,
+        "continental": true,
+        "patient_count": 112,
+        "by_disease": {
+          "BMD": null,
+          "DMD": 79,
+          "FSHD": null,
+          "SMA": 20
+        }
+      },
+      {
         "facility_id": "1325",
         "city": "Orange",
         "state": "CA",
         "region": "West",
-        "site_type": "Adult Neurology/ALS",
+        "site_type": "Adult Neurology",
         "lat": 33.7875,
         "lon": -117.8776,
         "continental": true,
@@ -485,7 +525,7 @@
         "city": "New Britain",
         "state": "CT",
         "region": "Northeast",
-        "site_type": "Adult & Pediatric Neurology",
+        "site_type": "Adult Neurology",
         "lat": 41.6867,
         "lon": -72.7908,
         "continental": true,
@@ -505,7 +545,7 @@
         "city": "Baltimore",
         "state": "MD",
         "region": "Northeast",
-        "site_type": "ALS Only",
+        "site_type": "Adult Neurology",
         "lat": 39.2975,
         "lon": -76.5927,
         "continental": true,
@@ -519,7 +559,7 @@
         "city": "Washington",
         "state": "DC",
         "region": "Northeast",
-        "site_type": "Adult Neurology Only",
+        "site_type": "Adult Neurology",
         "lat": 38.9144,
         "lon": -77.074,
         "continental": true,
@@ -530,26 +570,6 @@
           "DMD": null,
           "FSHD": 12,
           "LGMD": 11,
-          "Pompe": null,
-          "SMA": null
-        }
-      },
-      {
-        "facility_id": "1100",
-        "city": "Columbia",
-        "state": "MO",
-        "region": "Midwest",
-        "site_type": "Adult Neurology/Pediatric Neurology",
-        "lat": 38.9376,
-        "lon": -92.3304,
-        "continental": true,
-        "patient_count": 90,
-        "by_disease": {
-          "ALS": 55,
-          "BMD": null,
-          "DMD": null,
-          "FSHD": null,
-          "LGMD": null,
           "Pompe": null,
           "SMA": null
         }
@@ -575,7 +595,7 @@
         "city": "Philadelphia",
         "state": "PA",
         "region": "Northeast",
-        "site_type": "Adult Neurology & ALS Clinic",
+        "site_type": "Adult Neurology",
         "lat": 40.0118,
         "lon": -75.1456,
         "continental": true,
@@ -588,11 +608,48 @@
         }
       },
       {
+        "facility_id": "1100",
+        "city": "Columbia",
+        "state": "MO",
+        "region": "Midwest",
+        "site_type": "Adult Neurology, Pediatric Neurology",
+        "lat": 38.9376,
+        "lon": -92.3304,
+        "continental": true,
+        "patient_count": 87,
+        "by_disease": {
+          "ALS": 53,
+          "BMD": null,
+          "DMD": null,
+          "FSHD": null,
+          "LGMD": null,
+          "Pompe": null,
+          "SMA": null
+        }
+      },
+      {
+        "facility_id": "1165",
+        "city": "Philadelphia",
+        "state": "PA",
+        "region": "Northeast",
+        "site_type": "Pediatric Neurology Only",
+        "lat": 39.9597,
+        "lon": -75.2024,
+        "continental": true,
+        "patient_count": 85,
+        "by_disease": {
+          "BMD": null,
+          "DMD": 40,
+          "LGMD": null,
+          "SMA": null
+        }
+      },
+      {
         "facility_id": "1095",
         "city": "Minneapolis",
         "state": "MN",
         "region": "Midwest",
-        "site_type": "Adult Neurology only",
+        "site_type": "Adult Neurology",
         "lat": 44.9682,
         "lon": -93.2429,
         "continental": true,
@@ -606,48 +663,11 @@
         }
       },
       {
-        "facility_id": "1165",
-        "city": "Philadelphia",
-        "state": "PA",
-        "region": "East",
-        "site_type": "Pediatric Neurology only",
-        "lat": 39.9597,
-        "lon": -75.2024,
-        "continental": true,
-        "patient_count": 84,
-        "by_disease": {
-          "BMD": null,
-          "DMD": 39,
-          "LGMD": null,
-          "SMA": null
-        }
-      },
-      {
-        "facility_id": "1184",
-        "city": "Cordova",
-        "state": "TN",
-        "region": "Southeast",
-        "site_type": "Adult Neurology/ALS",
-        "lat": 35.1556,
-        "lon": -89.7762,
-        "continental": true,
-        "patient_count": 83,
-        "by_disease": {
-          "ALS": 48,
-          "BMD": null,
-          "DMD": null,
-          "FSHD": null,
-          "LGMD": 13,
-          "Pompe": null,
-          "SMA": null
-        }
-      },
-      {
         "facility_id": "1064",
         "city": "Kansas City",
         "state": "KS",
         "region": "Midwest",
-        "site_type": "Adult Neurology only",
+        "site_type": "Adult Neurology",
         "lat": 39.0966,
         "lon": -94.7495,
         "continental": true,
@@ -666,7 +686,7 @@
         "city": "Miami",
         "state": "FL",
         "region": "Southeast",
-        "site_type": "Adult Neurology/ALS",
+        "site_type": "Adult Neurology",
         "lat": 25.7864,
         "lon": -80.2042,
         "continental": true,
@@ -703,7 +723,7 @@
         "facility_id": "1434",
         "city": "Norfolk",
         "state": "VA",
-        "region": "East",
+        "region": "Southeast",
         "site_type": "Pediatric Neurology Only",
         "lat": 36.8585,
         "lon": -76.0019,
@@ -737,11 +757,29 @@
         }
       },
       {
+        "facility_id": "1402",
+        "city": "Memphis",
+        "state": "TN",
+        "region": "Southeast",
+        "site_type": "Pediatric Neurology Only",
+        "lat": 35.1497,
+        "lon": -90.033,
+        "continental": true,
+        "patient_count": 66,
+        "by_disease": {
+          "BMD": null,
+          "DMD": 31,
+          "LGMD": null,
+          "Pompe": null,
+          "SMA": 18
+        }
+      },
+      {
         "facility_id": "1433",
         "city": "Louisville",
         "state": "KY",
-        "region": "Southeast",
-        "site_type": "Pediatric Neurology only",
+        "region": "Midwest",
+        "site_type": "Pediatric Neurology",
         "lat": 38.2507,
         "lon": -85.7476,
         "continental": true,
@@ -757,8 +795,8 @@
         "facility_id": "1072",
         "city": "New Orleans",
         "state": "LA",
-        "region": "Southwest",
-        "site_type": "Adult Neurology & ALS Clinic",
+        "region": "Southeast",
+        "site_type": "Adult Neurology",
         "lat": 29.9605,
         "lon": -90.0753,
         "continental": true,
@@ -773,12 +811,12 @@
       },
       {
         "facility_id": "1408",
-        "city": "",
-        "state": "",
-        "region": "",
-        "site_type": "",
-        "lat": null,
-        "lon": null,
+        "city": "Madison",
+        "state": "WI",
+        "region": "Midwest",
+        "site_type": "Pediatric Neurology",
+        "lat": 43.0696,
+        "lon": -89.4239,
         "continental": true,
         "patient_count": 59,
         "by_disease": {
@@ -793,7 +831,7 @@
         "city": "Boston",
         "state": "MA",
         "region": "Northeast",
-        "site_type": "ALS Only",
+        "site_type": "Adult Neurology",
         "lat": 42.3611,
         "lon": -71.0682,
         "continental": true,
@@ -808,7 +846,7 @@
         "city": "Gainesville",
         "state": "FL",
         "region": "Southeast",
-        "site_type": "Pediatric Neurology only",
+        "site_type": "Pediatric Neurology Only",
         "lat": 29.6813,
         "lon": -82.3539,
         "continental": true,
@@ -825,8 +863,8 @@
         "facility_id": "1418",
         "city": "Royal Oak",
         "state": "MI",
-        "region": "Southeast",
-        "site_type": "Pediatric Neurology Only",
+        "region": "Midwest",
+        "site_type": "Adult Neurology, Pediatric Neurology",
         "lat": 42.519,
         "lon": -83.157,
         "continental": true,
@@ -845,7 +883,7 @@
         "city": "Milwaukee",
         "state": "WI",
         "region": "Midwest",
-        "site_type": "Adult Neurology only",
+        "site_type": "Adult Neurology",
         "lat": 43.0493,
         "lon": -88.0414,
         "continental": true,
@@ -892,6 +930,23 @@
         }
       },
       {
+        "facility_id": "1347",
+        "city": "San Francisco",
+        "state": "CA",
+        "region": "West",
+        "site_type": "Pediatric Neurology Only",
+        "lat": 37.7694,
+        "lon": -122.3867,
+        "continental": true,
+        "patient_count": 46,
+        "by_disease": {
+          "BMD": null,
+          "DMD": 24,
+          "LGMD": null,
+          "SMA": null
+        }
+      },
+      {
         "facility_id": "1438",
         "city": "Los Angeles",
         "state": "CA",
@@ -913,7 +968,7 @@
         "city": "Hershey",
         "state": "PA",
         "region": "Northeast",
-        "site_type": "Adult Neurology only",
+        "site_type": "Adult Neurology",
         "lat": 40.2638,
         "lon": -76.6545,
         "continental": true,
@@ -931,7 +986,7 @@
         "city": "Urbana",
         "state": "IL",
         "region": "Midwest",
-        "site_type": "Adult & Pediatric Neurology",
+        "site_type": "Adult Neurology",
         "lat": 40.1095,
         "lon": -88.2036,
         "continental": true,
@@ -951,7 +1006,7 @@
         "city": "New York",
         "state": "NY",
         "region": "Northeast",
-        "site_type": "Adult Neurology & ALS Clinic",
+        "site_type": "Adult Neurology",
         "lat": 40.7685,
         "lon": -73.9588,
         "continental": true,
@@ -969,7 +1024,7 @@
         "city": "Little Rock",
         "state": "AR",
         "region": "Southeast",
-        "site_type": "Adult Neurology/ALS",
+        "site_type": "Adult Neurology",
         "lat": 34.751,
         "lon": -92.3455,
         "continental": true,
@@ -979,46 +1034,11 @@
         }
       },
       {
-        "facility_id": "1229",
-        "city": "Aurora",
-        "state": "CO",
-        "region": "West",
-        "site_type": "Pediatric Neurology Only",
-        "lat": 39.7467,
-        "lon": -104.8384,
-        "continental": true,
-        "patient_count": 28,
-        "by_disease": {
-          "BMD": null,
-          "DMD": 17,
-          "FSHD": null,
-          "SMA": null
-        }
-      },
-      {
-        "facility_id": "1402",
-        "city": "Memphis",
-        "state": "TN",
-        "region": "Southeast",
-        "site_type": "Pediatric Neurology Only",
-        "lat": 35.1497,
-        "lon": -90.033,
-        "continental": true,
-        "patient_count": 27,
-        "by_disease": {
-          "BMD": null,
-          "DMD": 11,
-          "LGMD": null,
-          "Pompe": null,
-          "SMA": null
-        }
-      },
-      {
         "facility_id": "1341",
         "city": "Springfield",
         "state": "IL",
         "region": "Midwest",
-        "site_type": "Adult Neurology only",
+        "site_type": "Adult Neurology",
         "lat": 39.8317,
         "lon": -89.6465,
         "continental": true,
@@ -1032,28 +1052,11 @@
         }
       },
       {
-        "facility_id": "1347",
-        "city": "San Francisco",
-        "state": "CA",
-        "region": "West",
-        "site_type": "Pediatric Neurology Only",
-        "lat": 37.7694,
-        "lon": -122.3867,
-        "continental": true,
-        "patient_count": 25,
-        "by_disease": {
-          "BMD": null,
-          "DMD": null,
-          "LGMD": null,
-          "SMA": null
-        }
-      },
-      {
         "facility_id": "1185",
         "city": "Nashville",
         "state": "TN",
         "region": "Southeast",
-        "site_type": "Adult Neurology Only",
+        "site_type": "Adult Neurology",
         "lat": 36.1866,
         "lon": -86.7852,
         "continental": true,
@@ -1070,7 +1073,7 @@
         "city": "Green Bay",
         "state": "WI",
         "region": "Midwest",
-        "site_type": "Adult & Pediatric Neurology",
+        "site_type": "Adult Neurology",
         "lat": 44.482,
         "lon": -88.0205,
         "continental": true,
@@ -1106,7 +1109,7 @@
         "city": "New Haven",
         "state": "CT",
         "region": "Northeast",
-        "site_type": "Adult Neurology/Pediatric Neurology",
+        "site_type": "Adult Neurology, Pediatric Neurology",
         "lat": 41.2963,
         "lon": -72.9373,
         "continental": true,
@@ -1121,11 +1124,28 @@
         }
       },
       {
+        "facility_id": "1021",
+        "city": "San Diego",
+        "state": "CA",
+        "region": "West",
+        "site_type": "Pediatric Neurology Only",
+        "lat": 32.7973,
+        "lon": -117.1392,
+        "continental": true,
+        "patient_count": 21,
+        "by_disease": {
+          "BMD": null,
+          "DMD": null,
+          "LGMD": null,
+          "SMA": null
+        }
+      },
+      {
         "facility_id": "1298",
         "city": "Duluth",
         "state": "MN",
         "region": "Midwest",
-        "site_type": "Adult & Pediatric Neurology",
+        "site_type": "Adult Neurology",
         "lat": 46.7987,
         "lon": -92.0946,
         "continental": true,
@@ -1143,7 +1163,7 @@
         "city": "Las Vegas",
         "state": "NV",
         "region": "West",
-        "site_type": "Adult & Pediatric Neurology",
+        "site_type": "Adult Neurology",
         "lat": 36.1693,
         "lon": -115.2828,
         "continental": true,
@@ -1158,8 +1178,8 @@
         "facility_id": "1114",
         "city": "Newark",
         "state": "NJ",
-        "region": "East",
-        "site_type": "Adult Neurology Only",
+        "region": "Northeast",
+        "site_type": "Adult Neurology",
         "lat": 40.737,
         "lon": -74.1964,
         "continental": true,
@@ -1173,27 +1193,11 @@
         }
       },
       {
-        "facility_id": "1021",
-        "city": "San Diego",
-        "state": "CA",
-        "region": "West",
-        "site_type": "Pediatric Neurology only",
-        "lat": 32.7973,
-        "lon": -117.1392,
-        "continental": true,
-        "patient_count": 14,
-        "by_disease": {
-          "DMD": null,
-          "LGMD": null,
-          "SMA": null
-        }
-      },
-      {
         "facility_id": "1063",
         "city": "Iowa City",
         "state": "IA",
         "region": "Midwest",
-        "site_type": "Pediatric Neurology only",
+        "site_type": "Adult Neurology",
         "lat": 41.6627,
         "lon": -91.5477,
         "continental": true,
@@ -1210,7 +1214,7 @@
         "city": "Boise",
         "state": "ID",
         "region": "West",
-        "site_type": "Adult & Pediatric Neurology",
+        "site_type": "Adult Neurology",
         "lat": 43.5885,
         "lon": -116.191,
         "continental": true,
@@ -1228,8 +1232,8 @@
         "facility_id": "1234",
         "city": "San Juan",
         "state": "PR",
-        "region": "Southeast",
-        "site_type": "Adult Neurology/ Pediatric Neurology",
+        "region": "US Territory",
+        "site_type": "Adult Neurology",
         "lat": null,
         "lon": null,
         "continental": false,
@@ -1247,8 +1251,8 @@
         "facility_id": "1001",
         "city": "Birmingham",
         "state": "AL",
-        "region": "nan",
-        "site_type": "Pediatric Neurology Only",
+        "region": "Southeast",
+        "site_type": "Adult Neurology",
         "lat": 33.5062,
         "lon": -86.8003,
         "continental": true,
@@ -1275,11 +1279,26 @@
         "suppressed": true
       },
       {
+        "facility_id": "1348",
+        "city": "Portland",
+        "state": "OR",
+        "region": "West",
+        "site_type": "nan",
+        "lat": 45.4983,
+        "lon": -122.6913,
+        "continental": true,
+        "patient_count": null,
+        "by_disease": {
+          "DMD": null
+        },
+        "suppressed": true
+      },
+      {
         "facility_id": "1446",
         "city": "Danville",
         "state": "PA",
         "region": "Northeast",
-        "site_type": "Adult Neurology + ALS Clinic",
+        "site_type": "Adult Neurology",
         "lat": 40.9674,
         "lon": -76.6049,
         "continental": true,
@@ -1297,7 +1316,7 @@
         "city": "Jackson",
         "state": "MS",
         "region": "Southeast",
-        "site_type": "Adult Neurology/ALS",
+        "site_type": "Adult Neurology",
         "lat": 32.3553,
         "lon": -90.2171,
         "continental": true,
@@ -1314,7 +1333,7 @@
         "city": "New York",
         "state": "NY",
         "region": "Northeast",
-        "site_type": "Adult & Pediatric Neurology",
+        "site_type": "Adult Neurology",
         "lat": 40.8382,
         "lon": -73.942,
         "continental": true,
@@ -1346,8 +1365,8 @@
         "facility_id": "1176",
         "city": "Charleston",
         "state": "SC",
-        "region": "Northeast",
-        "site_type": "Adult Neurology/ ALS",
+        "region": "Southeast",
+        "site_type": "Adult Neurology",
         "lat": 32.7862,
         "lon": -79.9471,
         "continental": true,
@@ -1377,193 +1396,193 @@
   },
   "disease_type_distribution": {
     "dstype_counts": {
-      "ALS": 1652,
-      "DMD": 688,
-      "SMA": 524,
-      "LGMD": 210,
+      "ALS": 1786,
+      "DMD": 799,
+      "SMA": 555,
+      "LGMD": 209,
       "FSHD": 184,
-      "BMD": 149,
+      "BMD": 173,
       "Pompe": 37
     },
     "description": "Disease types as coded in dstype field"
   },
   "data_availability": {
-    "demographics_records": 3444,
-    "diagnosis_records": 3444,
-    "encounter_records": 10489,
-    "medication_records": 24314
+    "demographics_records": 3743,
+    "diagnosis_records": 3743,
+    "encounter_records": 12799,
+    "medication_records": 27258
   },
   "longitudinal": {
-    "total_encounters": 10489,
-    "patients_with_encounters": 3444,
-    "mean_encounters_per_patient": 3.0,
-    "std_encounters_per_patient": 2.7,
+    "total_encounters": 12799,
+    "patients_with_encounters": 3743,
+    "mean_encounters_per_patient": 3.4,
+    "std_encounters_per_patient": 3.1,
     "median_encounters_per_patient": 2,
-    "patients_3plus_encounters": 1480,
-    "patients_5plus_encounters": 730,
+    "patients_3plus_encounters": 1763,
+    "patients_5plus_encounters": 949,
     "inter_visit_interval": {
-      "n_participants": 2153,
-      "n_intervals": 7011,
-      "median_months": 5.8,
-      "mean_months": 6.8,
-      "std_months": 5.7,
-      "q1_months": 3.3,
+      "n_participants": 2446,
+      "n_intervals": 9011,
+      "median_months": 6.0,
+      "mean_months": 6.9,
+      "std_months": 6.4,
+      "q1_months": 3.4,
       "q3_months": 7.1
     },
     "data_cutoff_date": "2025-04-01",
-    "mean_duration_years": 1.1,
-    "std_duration_years": 1.3,
+    "mean_duration_years": 1.2,
+    "std_duration_years": 1.4,
     "median_duration_years": 0.6,
-    "total_person_years": 3860.9,
+    "total_person_years": 4239.4,
     "retention": {
       "year_1": {
-        "eligible": 2873,
-        "retained": 1333,
-        "rate_pct": 46.4
+        "eligible": 3169,
+        "retained": 1457,
+        "rate_pct": 46.0
       },
       "year_2": {
-        "eligible": 2389,
-        "retained": 814,
-        "rate_pct": 34.1
+        "eligible": 2646,
+        "retained": 880,
+        "rate_pct": 33.3
       },
       "year_3": {
-        "eligible": 1876,
-        "retained": 428,
-        "rate_pct": 22.8
+        "eligible": 2130,
+        "retained": 466,
+        "rate_pct": 21.9
       }
     },
-    "active_last_12m": 1461,
+    "active_last_12m": 1489,
     "observation_period_distribution": [
       {
         "label": "<6 mo",
-        "count": 1567
+        "count": 1697
       },
       {
         "label": "6-12 mo",
-        "count": 476
+        "count": 523
       },
       {
         "label": "1-2 yr",
-        "count": 519
+        "count": 577
       },
       {
         "label": "2-3 yr",
-        "count": 386
+        "count": 414
       },
       {
         "label": "3+ yr",
-        "count": 428
+        "count": 466
       }
     ],
     "by_disease": {
       "ALS": {
-        "patients": 1653,
-        "encounters": 4923,
-        "mean_per_patient": 3.0,
+        "patients": 1787,
+        "encounters": 5835,
+        "mean_per_patient": 3.3,
         "median_per_patient": 2,
-        "std_per_patient": 2.8,
-        "patients_3plus": 673,
+        "std_per_patient": 3.2,
+        "patients_3plus": 796,
         "mean_duration_years": 0.8,
         "std_duration_years": 1.0,
-        "total_person_years": 1216.7,
+        "total_person_years": 1375.3,
         "inter_visit_interval": {
-          "n_participants": 1046,
-          "n_intervals": 3256,
+          "n_participants": 1174,
+          "n_intervals": 4029,
           "median_months": 3.4,
           "mean_months": 4.5,
-          "std_months": 3.5,
+          "std_months": 3.3,
           "q1_months": 3.0,
           "q3_months": 4.8
         },
         "retention": {
           "year_1": {
-            "eligible": 1351,
-            "retained": 423,
-            "rate_pct": 31.3
+            "eligible": 1487,
+            "retained": 480,
+            "rate_pct": 32.3
           },
           "year_2": {
-            "eligible": 1075,
-            "retained": 182,
-            "rate_pct": 16.9
+            "eligible": 1211,
+            "retained": 198,
+            "rate_pct": 16.4
           },
           "year_3": {
-            "eligible": 822,
-            "retained": 79,
-            "rate_pct": 9.6
+            "eligible": 957,
+            "retained": 89,
+            "rate_pct": 9.3
           }
         }
       },
       "BMD": {
-        "patients": 148,
-        "encounters": 356,
-        "mean_per_patient": 2.4,
-        "median_per_patient": 1,
-        "std_per_patient": 2.0,
-        "patients_3plus": 49,
-        "mean_duration_years": 1.2,
-        "std_duration_years": 1.4,
-        "total_person_years": 175.9,
+        "patients": 172,
+        "encounters": 548,
+        "mean_per_patient": 3.2,
+        "median_per_patient": 2,
+        "std_per_patient": 2.9,
+        "patients_3plus": 71,
+        "mean_duration_years": 1.3,
+        "std_duration_years": 1.5,
+        "total_person_years": 213.8,
         "inter_visit_interval": {
-          "n_participants": 74,
-          "n_intervals": 207,
-          "median_months": 9.1,
-          "mean_months": 11.0,
-          "std_months": 7.8,
+          "n_participants": 98,
+          "n_intervals": 375,
+          "median_months": 9.0,
+          "mean_months": 11.9,
+          "std_months": 11.7,
           "q1_months": 6.2,
           "q3_months": 12.0
         },
         "retention": {
           "year_1": {
-            "eligible": 124,
-            "retained": 63,
-            "rate_pct": 50.8
+            "eligible": 147,
+            "retained": 74,
+            "rate_pct": 50.3
           },
           "year_2": {
-            "eligible": 110,
-            "retained": 41,
-            "rate_pct": 37.3
+            "eligible": 126,
+            "retained": 51,
+            "rate_pct": 40.5
           },
           "year_3": {
-            "eligible": 91,
-            "retained": 19,
-            "rate_pct": 20.9
+            "eligible": 107,
+            "retained": 25,
+            "rate_pct": 23.4
           }
         }
       },
       "DMD": {
-        "patients": 688,
-        "encounters": 2426,
-        "mean_per_patient": 3.5,
+        "patients": 799,
+        "encounters": 3396,
+        "mean_per_patient": 4.3,
         "median_per_patient": 3,
-        "std_per_patient": 2.6,
-        "patients_3plus": 374,
-        "mean_duration_years": 1.7,
+        "std_per_patient": 3.3,
+        "patients_3plus": 482,
+        "mean_duration_years": 1.6,
         "std_duration_years": 1.5,
-        "total_person_years": 1168.7,
+        "total_person_years": 1296.2,
         "inter_visit_interval": {
-          "n_participants": 479,
-          "n_intervals": 1727,
+          "n_participants": 589,
+          "n_intervals": 2582,
           "median_months": 6.3,
-          "mean_months": 8.1,
-          "std_months": 5.0,
+          "mean_months": 8.4,
+          "std_months": 6.1,
           "q1_months": 6.0,
           "q3_months": 8.0
         },
         "retention": {
           "year_1": {
-            "eligible": 620,
-            "retained": 407,
-            "rate_pct": 65.6
+            "eligible": 727,
+            "retained": 447,
+            "rate_pct": 61.5
           },
           "year_2": {
-            "eligible": 541,
-            "retained": 290,
-            "rate_pct": 53.6
+            "eligible": 617,
+            "retained": 318,
+            "rate_pct": 51.5
           },
           "year_3": {
-            "eligible": 451,
-            "retained": 154,
-            "rate_pct": 34.1
+            "eligible": 526,
+            "retained": 169,
+            "rate_pct": 32.1
           }
         }
       },
@@ -1605,8 +1624,8 @@
         }
       },
       "LGMD": {
-        "patients": 210,
-        "encounters": 502,
+        "patients": 209,
+        "encounters": 501,
         "mean_per_patient": 2.4,
         "median_per_patient": 1,
         "std_per_patient": 2.3,
@@ -1679,39 +1698,39 @@
         }
       },
       "SMA": {
-        "patients": 524,
-        "encounters": 1800,
-        "mean_per_patient": 3.4,
-        "median_per_patient": 2,
-        "std_per_patient": 2.8,
-        "patients_3plus": 253,
+        "patients": 555,
+        "encounters": 2037,
+        "mean_per_patient": 3.7,
+        "median_per_patient": 3,
+        "std_per_patient": 3.0,
+        "patients_3plus": 283,
         "mean_duration_years": 1.5,
         "std_duration_years": 1.5,
-        "total_person_years": 795.9,
+        "total_person_years": 850.4,
         "inter_visit_interval": {
-          "n_participants": 347,
-          "n_intervals": 1270,
-          "median_months": 6.1,
-          "mean_months": 8.0,
-          "std_months": 6.3,
+          "n_participants": 378,
+          "n_intervals": 1474,
+          "median_months": 6.2,
+          "mean_months": 8.4,
+          "std_months": 7.6,
           "q1_months": 5.1,
-          "q3_months": 9.0
+          "q3_months": 9.1
         },
         "retention": {
           "year_1": {
-            "eligible": 447,
-            "retained": 268,
-            "rate_pct": 60.0
+            "eligible": 477,
+            "retained": 284,
+            "rate_pct": 59.5
           },
           "year_2": {
-            "eligible": 376,
-            "retained": 185,
-            "rate_pct": 49.2
+            "eligible": 405,
+            "retained": 197,
+            "rate_pct": 48.6
           },
           "year_3": {
-            "eligible": 287,
-            "retained": 101,
-            "rate_pct": 35.2
+            "eligible": 315,
+            "retained": 108,
+            "rate_pct": 34.3
           }
         }
       }
@@ -1724,35 +1743,35 @@
         "period": "2019 Q1",
         "start": "2019-01-01",
         "end": "2019-03-31",
-        "count": 28
+        "count": 71
       },
       {
         "disease": "ALS",
         "period": "2019 Q2",
         "start": "2019-04-01",
         "end": "2019-06-30",
-        "count": 31
+        "count": 78
       },
       {
         "disease": "ALS",
         "period": "2019 Q3",
         "start": "2019-07-01",
         "end": "2019-09-30",
-        "count": 56
+        "count": 94
       },
       {
         "disease": "ALS",
         "period": "2019 Q4",
         "start": "2019-10-01",
         "end": "2019-12-31",
-        "count": 90
+        "count": 94
       },
       {
         "disease": "ALS",
         "period": "2020 Q1",
         "start": "2020-01-01",
         "end": "2020-03-31",
-        "count": 85
+        "count": 86
       },
       {
         "disease": "ALS",
@@ -1766,14 +1785,14 @@
         "period": "2020 Q3",
         "start": "2020-07-01",
         "end": "2020-09-30",
-        "count": 106
+        "count": 105
       },
       {
         "disease": "ALS",
         "period": "2020 Q4",
         "start": "2020-10-01",
         "end": "2020-12-31",
-        "count": 91
+        "count": 92
       },
       {
         "disease": "ALS",
@@ -1822,7 +1841,7 @@
         "period": "2022 Q3",
         "start": "2022-07-01",
         "end": "2022-09-30",
-        "count": 44
+        "count": 45
       },
       {
         "disease": "ALS",
@@ -1899,28 +1918,35 @@
         "period": "2019 Q1 to 2020 Q1",
         "start": "2019-01-01",
         "end": "2020-03-31",
-        "count": 14
+        "count": 19
       },
       {
         "disease": "BMD",
         "period": "2020 Q2 to 2020 Q3",
         "start": "2020-04-01",
         "end": "2020-09-30",
+        "count": 18
+      },
+      {
+        "disease": "BMD",
+        "period": "2020 Q4",
+        "start": "2020-10-01",
+        "end": "2020-12-31",
         "count": 11
       },
       {
         "disease": "BMD",
-        "period": "2020 Q4 to 2021 Q1",
-        "start": "2020-10-01",
+        "period": "2021 Q1",
+        "start": "2021-01-01",
         "end": "2021-03-31",
-        "count": 23
+        "count": 13
       },
       {
         "disease": "BMD",
         "period": "2021 Q2 to 2021 Q3",
         "start": "2021-04-01",
         "end": "2021-09-30",
-        "count": 21
+        "count": 24
       },
       {
         "disease": "BMD",
@@ -1952,87 +1978,101 @@
       },
       {
         "disease": "BMD",
-        "period": "2023 Q3 to 2024 Q2",
+        "period": "2023 Q3 to 2023 Q4",
         "start": "2023-07-01",
-        "end": "2024-06-30",
-        "count": 12
+        "end": "2023-12-31",
+        "count": 11
       },
       {
         "disease": "BMD",
-        "period": "2024 Q3 to 2025 Q1",
-        "start": "2024-07-01",
+        "period": "2024 Q1 to 2024 Q3",
+        "start": "2024-01-01",
+        "end": "2024-09-30",
+        "count": 16
+      },
+      {
+        "disease": "BMD",
+        "period": "2024 Q4 to 2025 Q1",
+        "start": "2024-10-01",
         "end": "2025-03-31",
-        "count": 19
+        "count": 11
       },
       {
         "disease": "DMD",
-        "period": "2019 Q1 to 2019 Q3",
+        "period": "2019 Q1",
         "start": "2019-01-01",
+        "end": "2019-03-31",
+        "count": 15
+      },
+      {
+        "disease": "DMD",
+        "period": "2019 Q2 to 2019 Q3",
+        "start": "2019-04-01",
         "end": "2019-09-30",
-        "count": 13
+        "count": 28
       },
       {
         "disease": "DMD",
         "period": "2019 Q4",
         "start": "2019-10-01",
         "end": "2019-12-31",
-        "count": 21
+        "count": 22
       },
       {
         "disease": "DMD",
         "period": "2020 Q1",
         "start": "2020-01-01",
         "end": "2020-03-31",
-        "count": 42
+        "count": 46
       },
       {
         "disease": "DMD",
         "period": "2020 Q2",
         "start": "2020-04-01",
         "end": "2020-06-30",
-        "count": 21
+        "count": 22
       },
       {
         "disease": "DMD",
         "period": "2020 Q3",
         "start": "2020-07-01",
         "end": "2020-09-30",
-        "count": 52
+        "count": 61
       },
       {
         "disease": "DMD",
         "period": "2020 Q4",
         "start": "2020-10-01",
         "end": "2020-12-31",
-        "count": 50
+        "count": 55
       },
       {
         "disease": "DMD",
         "period": "2021 Q1",
         "start": "2021-01-01",
         "end": "2021-03-31",
-        "count": 41
+        "count": 46
       },
       {
         "disease": "DMD",
         "period": "2021 Q2",
         "start": "2021-04-01",
         "end": "2021-06-30",
-        "count": 41
+        "count": 45
       },
       {
         "disease": "DMD",
         "period": "2021 Q3",
         "start": "2021-07-01",
         "end": "2021-09-30",
-        "count": 70
+        "count": 77
       },
       {
         "disease": "DMD",
         "period": "2021 Q4",
         "start": "2021-10-01",
         "end": "2021-12-31",
-        "count": 61
+        "count": 70
       },
       {
         "disease": "DMD",
@@ -2046,7 +2086,7 @@
         "period": "2022 Q2",
         "start": "2022-04-01",
         "end": "2022-06-30",
-        "count": 26
+        "count": 27
       },
       {
         "disease": "DMD",
@@ -2081,35 +2121,42 @@
         "period": "2023 Q3",
         "start": "2023-07-01",
         "end": "2023-09-30",
-        "count": 23
+        "count": 32
       },
       {
         "disease": "DMD",
         "period": "2023 Q4",
         "start": "2023-10-01",
         "end": "2023-12-31",
-        "count": 20
+        "count": 33
       },
       {
         "disease": "DMD",
-        "period": "2024 Q1 to 2024 Q2",
+        "period": "2024 Q1",
         "start": "2024-01-01",
+        "end": "2024-03-31",
+        "count": 16
+      },
+      {
+        "disease": "DMD",
+        "period": "2024 Q2",
+        "start": "2024-04-01",
         "end": "2024-06-30",
-        "count": 23
+        "count": 19
       },
       {
         "disease": "DMD",
         "period": "2024 Q3",
         "start": "2024-07-01",
         "end": "2024-09-30",
-        "count": 15
+        "count": 16
       },
       {
         "disease": "DMD",
         "period": "2024 Q4",
         "start": "2024-10-01",
         "end": "2024-12-31",
-        "count": 20
+        "count": 21
       },
       {
         "disease": "DMD",
@@ -2221,7 +2268,7 @@
         "period": "2020 Q1 to 2020 Q2",
         "start": "2020-01-01",
         "end": "2020-06-30",
-        "count": 15
+        "count": 14
       },
       {
         "disease": "LGMD",
@@ -2316,8 +2363,15 @@
       },
       {
         "disease": "SMA",
-        "period": "2019 Q1 to 2019 Q4",
+        "period": "2019 Q1 to 2019 Q2",
         "start": "2019-01-01",
+        "end": "2019-06-30",
+        "count": 12
+      },
+      {
+        "disease": "SMA",
+        "period": "2019 Q3 to 2019 Q4",
+        "start": "2019-07-01",
         "end": "2019-12-31",
         "count": 24
       },
@@ -2326,21 +2380,21 @@
         "period": "2020 Q1",
         "start": "2020-01-01",
         "end": "2020-03-31",
-        "count": 30
+        "count": 31
       },
       {
         "disease": "SMA",
         "period": "2020 Q2 to 2020 Q3",
         "start": "2020-04-01",
         "end": "2020-09-30",
-        "count": 28
+        "count": 34
       },
       {
         "disease": "SMA",
         "period": "2020 Q4",
         "start": "2020-10-01",
         "end": "2020-12-31",
-        "count": 32
+        "count": 33
       },
       {
         "disease": "SMA",
@@ -2354,28 +2408,28 @@
         "period": "2021 Q2",
         "start": "2021-04-01",
         "end": "2021-06-30",
-        "count": 27
+        "count": 28
       },
       {
         "disease": "SMA",
         "period": "2021 Q3",
         "start": "2021-07-01",
         "end": "2021-09-30",
-        "count": 39
+        "count": 41
       },
       {
         "disease": "SMA",
         "period": "2021 Q4",
         "start": "2021-10-01",
         "end": "2021-12-31",
-        "count": 40
+        "count": 44
       },
       {
         "disease": "SMA",
         "period": "2022 Q1",
         "start": "2022-01-01",
         "end": "2022-03-31",
-        "count": 34
+        "count": 36
       },
       {
         "disease": "SMA",
@@ -2403,7 +2457,7 @@
         "period": "2023 Q1",
         "start": "2023-01-01",
         "end": "2023-03-31",
-        "count": 18
+        "count": 19
       },
       {
         "disease": "SMA",
@@ -2428,10 +2482,17 @@
       },
       {
         "disease": "SMA",
-        "period": "2024 Q1 to 2024 Q2",
+        "period": "2024 Q1",
         "start": "2024-01-01",
+        "end": "2024-03-31",
+        "count": 11
+      },
+      {
+        "disease": "SMA",
+        "period": "2024 Q2",
+        "start": "2024-04-01",
         "end": "2024-06-30",
-        "count": 35
+        "count": 25
       },
       {
         "disease": "SMA",
@@ -2460,91 +2521,91 @@
         "period": "2019 Q1",
         "start": "2019-01-01",
         "end": "2019-03-31",
-        "count": 31
+        "count": 96
       },
       {
         "period": "2019 Q2",
         "start": "2019-04-01",
         "end": "2019-06-30",
-        "count": 38
+        "count": 90
       },
       {
         "period": "2019 Q3",
         "start": "2019-07-01",
         "end": "2019-09-30",
-        "count": 82
+        "count": 139
       },
       {
         "period": "2019 Q4",
         "start": "2019-10-01",
         "end": "2019-12-31",
-        "count": 148
+        "count": 153
       },
       {
         "period": "2020 Q1",
         "start": "2020-01-01",
         "end": "2020-03-31",
-        "count": 186
+        "count": 192
       },
       {
         "period": "2020 Q2",
         "start": "2020-04-01",
         "end": "2020-06-30",
-        "count": 81
+        "count": 84
       },
       {
         "period": "2020 Q3",
         "start": "2020-07-01",
         "end": "2020-09-30",
-        "count": 212
+        "count": 231
       },
       {
         "period": "2020 Q4",
         "start": "2020-10-01",
         "end": "2020-12-31",
-        "count": 206
+        "count": 214
       },
       {
         "period": "2021 Q1",
         "start": "2021-01-01",
         "end": "2021-03-31",
-        "count": 162
+        "count": 167
       },
       {
         "period": "2021 Q2",
         "start": "2021-04-01",
         "end": "2021-06-30",
-        "count": 201
+        "count": 207
       },
       {
         "period": "2021 Q3",
         "start": "2021-07-01",
         "end": "2021-09-30",
-        "count": 197
+        "count": 208
       },
       {
         "period": "2021 Q4",
         "start": "2021-10-01",
         "end": "2021-12-31",
-        "count": 186
+        "count": 199
       },
       {
         "period": "2022 Q1",
         "start": "2022-01-01",
         "end": "2022-03-31",
-        "count": 180
+        "count": 182
       },
       {
         "period": "2022 Q2",
         "start": "2022-04-01",
         "end": "2022-06-30",
-        "count": 139
+        "count": 140
       },
       {
         "period": "2022 Q3",
         "start": "2022-07-01",
         "end": "2022-09-30",
-        "count": 124
+        "count": 125
       },
       {
         "period": "2022 Q4",
@@ -2556,7 +2617,7 @@
         "period": "2023 Q1",
         "start": "2023-01-01",
         "end": "2023-03-31",
-        "count": 139
+        "count": 140
       },
       {
         "period": "2023 Q2",
@@ -2568,37 +2629,37 @@
         "period": "2023 Q3",
         "start": "2023-07-01",
         "end": "2023-09-30",
-        "count": 136
+        "count": 148
       },
       {
         "period": "2023 Q4",
         "start": "2023-10-01",
         "end": "2023-12-31",
-        "count": 118
+        "count": 133
       },
       {
         "period": "2024 Q1",
         "start": "2024-01-01",
         "end": "2024-03-31",
-        "count": 101
+        "count": 113
       },
       {
         "period": "2024 Q2",
         "start": "2024-04-01",
         "end": "2024-06-30",
-        "count": 132
+        "count": 135
       },
       {
         "period": "2024 Q3",
         "start": "2024-07-01",
         "end": "2024-09-30",
-        "count": 155
+        "count": 156
       },
       {
         "period": "2024 Q4",
         "start": "2024-10-01",
         "end": "2024-12-31",
-        "count": 138
+        "count": 139
       },
       {
         "period": "2025 Q1",
@@ -2608,72 +2669,72 @@
       }
     ],
     "granularity_note": "Enrollment is published by disease and calendar quarter. Quarters are combined where fewer than 11 participants enrolled. State-level enrollment is not published.",
-    "total_patients": 3444
+    "total_patients": 3743
   },
   "clinical_availability": {
     "functional_scores": {
       "alsfrs_r": {
-        "patients": 1461,
-        "data_points": 4210,
-        "patients_longitudinal": 908,
+        "patients": 1597,
+        "data_points": 5073,
+        "patients_longitudinal": 1036,
         "label": "ALSFRS-R"
       },
       "hfmse": {
-        "patients": 276,
-        "data_points": 658,
-        "patients_longitudinal": 157,
+        "patients": 290,
+        "data_points": 731,
+        "patients_longitudinal": 167,
         "label": "HFMSE"
       },
       "chop_intend": {
-        "patients": 165,
-        "data_points": 355,
-        "patients_longitudinal": 87,
+        "patients": 169,
+        "data_points": 387,
+        "patients_longitudinal": 90,
         "label": "CHOP-INTEND"
       },
       "rulm": {
-        "patients": 79,
-        "data_points": 124,
-        "patients_longitudinal": 25,
+        "patients": 87,
+        "data_points": 152,
+        "patients_longitudinal": 33,
         "label": "RULM"
       }
     },
     "timed_tests": {
       "walk_run_10m": {
-        "patients": 381,
-        "data_points": 822
+        "patients": 449,
+        "data_points": 1154
       },
       "stair_climb": {
-        "patients": 225,
-        "data_points": 534
+        "patients": 278,
+        "data_points": 821
       },
       "rise_from_supine": {
-        "patients": 202,
-        "data_points": 345
+        "patients": 266,
+        "data_points": 631
       }
     },
     "pulmonary": {
-      "pft_performed": 3345,
-      "fvc": 2038,
-      "fev1": 1241
+      "pft_performed": 3644,
+      "fvc": 2304,
+      "fev1": 1450
     },
     "cardiac": {
-      "ecg": 644,
-      "echo": 651,
-      "cardiomyopathy": 984
+      "ecg": 769,
+      "echo": 778,
+      "cardiomyopathy": 1119
     },
     "medications": {
-      "total_records": 24314,
-      "total_patients": 2526,
+      "total_records": 27258,
+      "total_patients": 2813,
       "source": "combo_drugs",
       "gene_therapy_by_disease": {
         "SMA": {
-          "total_patients": 316,
+          "total_patients": 337,
           "treatments": [
             {
               "label": "Spinraza (nusinersen)",
               "category": "Antisense",
-              "patients": 180,
-              "records": 249
+              "patients": 200,
+              "records": 275
             },
             {
               "label": "Zolgensma (onasemnogene)",
@@ -2684,29 +2745,29 @@
             {
               "label": "Evrysdi (risdiplam)",
               "category": "SMN2 Modifier",
-              "patients": 143,
-              "records": 167
+              "patients": 145,
+              "records": 169
             }
           ]
         },
         "DMD": {
-          "total_patients": 93,
+          "total_patients": 97,
           "treatments": [
             {
               "label": "Exondys 51 (eteplirsen)",
               "category": "Exon Skipping",
-              "patients": 58,
-              "records": 77
+              "patients": 60,
+              "records": 81
             },
             {
               "label": "Amondys 45 (casimersen)",
               "category": "Exon Skipping",
-              "patients": 20,
-              "records": 22
+              "patients": 21,
+              "records": 23
             },
             {
               "label": "Vyondys 53 (golodirsen) (incl. categories under 11)",
-              "patients": 18,
+              "patients": 19,
               "suppressed": false
             }
           ]
@@ -2736,155 +2797,155 @@
       "top_medications": [
         {
           "name": "riluzole",
-          "patients": 813,
-          "records": 928
+          "patients": 894,
+          "records": 1033
         },
         {
           "name": "lisinopril",
-          "patients": 471,
-          "records": 600
+          "patients": 556,
+          "records": 703
         },
         {
           "name": "cholecalciferol",
-          "patients": 429,
-          "records": 518
+          "patients": 443,
+          "records": 533
         },
         {
           "name": "vitamin D3",
-          "patients": 319,
-          "records": 337
+          "patients": 373,
+          "records": 394
         },
         {
           "name": "albuterol",
-          "patients": 288,
-          "records": 328
-        },
-        {
-          "name": "melatonin",
-          "patients": 256,
-          "records": 291
+          "patients": 320,
+          "records": 376
         },
         {
           "name": "ascorbic acid",
-          "patients": 256,
-          "records": 279
+          "patients": 309,
+          "records": 335
         },
         {
-          "name": "gabapentin",
-          "patients": 255,
-          "records": 287
+          "name": "melatonin",
+          "patients": 305,
+          "records": 343
         },
         {
           "name": "baclofen",
-          "patients": 253,
-          "records": 282
-        },
-        {
-          "name": "prednisone",
-          "patients": 244,
-          "records": 319
+          "patients": 300,
+          "records": 352
         },
         {
           "name": "deflazacort",
-          "patients": 243,
-          "records": 339
+          "patients": 294,
+          "records": 399
+        },
+        {
+          "name": "prednisone",
+          "patients": 291,
+          "records": 390
+        },
+        {
+          "name": "gabapentin",
+          "patients": 290,
+          "records": 332
         },
         {
           "name": "aspirin",
-          "patients": 226,
-          "records": 247
+          "patients": 262,
+          "records": 293
         },
         {
           "name": "Radicava",
-          "patients": 202,
-          "records": 238
-        },
-        {
-          "name": "vitamin D",
-          "patients": 193,
-          "records": 231
+          "patients": 235,
+          "records": 291
         },
         {
           "name": "Nuedexta",
-          "patients": 187,
-          "records": 213
+          "patients": 219,
+          "records": 250
         },
         {
-          "name": "ibuprofen",
-          "patients": 174,
-          "records": 203
-        },
-        {
-          "name": "losartan",
-          "patients": 173,
-          "records": 205
+          "name": "vitamin D",
+          "patients": 204,
+          "records": 244
         },
         {
           "name": "glycopyrrolate",
-          "patients": 173,
-          "records": 197
+          "patients": 201,
+          "records": 234
         },
         {
-          "name": "omeprazole",
-          "patients": 171,
-          "records": 195
+          "name": "losartan",
+          "patients": 200,
+          "records": 237
         },
         {
           "name": "Spinraza",
-          "patients": 168,
-          "records": 231
+          "patients": 188,
+          "records": 256
         },
         {
-          "name": "acetaminophen",
-          "patients": 163,
-          "records": 185
-        },
-        {
-          "name": "famotidine",
-          "patients": 148,
-          "records": 173
+          "name": "ibuprofen",
+          "patients": 186,
+          "records": 217
         },
         {
           "name": "Miralax",
-          "patients": 148,
-          "records": 180
+          "patients": 183,
+          "records": 218
         },
         {
-          "name": "ubidecarenone",
-          "patients": 147,
-          "records": 177
+          "name": "omeprazole",
+          "patients": 182,
+          "records": 209
         },
         {
-          "name": "carvedilol",
-          "patients": 143,
-          "records": 165
+          "name": "vitamin E",
+          "patients": 182,
+          "records": 192
+        },
+        {
+          "name": "folic acid",
+          "patients": 181,
+          "records": 194
+        },
+        {
+          "name": "acetaminophen",
+          "patients": 170,
+          "records": 192
+        },
+        {
+          "name": "Flonase",
+          "patients": 164,
+          "records": 202
         }
       ],
       "glucocorticoid_encounter": {
-        "data_points": 2760,
-        "patients": 820,
+        "data_points": 3902,
+        "patients": 955,
         "values": {
-          "Yes, Deflazacort currently": 1274,
-          "Yes, prednisone currently": 553,
-          "Never": 437,
-          "No, but previously": 276,
-          "Yes, Other": 131,
-          "No, but recommended at this visit": 46,
-          "Unknown": 43
+          "Yes, Deflazacort currently": 1600,
+          "Yes, prednisone currently": 819,
+          "Never": 768,
+          "No, but previously": 361,
+          "Yes, Other": 141,
+          "No, but recommended at this visit": 116,
+          "Unknown": 97
         }
       },
       "disease_modifying_als": {
-        "patients": 857,
-        "records": 1314,
+        "patients": 946,
+        "records": 1473,
         "label": "Disease-Modifying (ALS)",
         "drugs": {
           "riluzole": {
-            "patients": 813,
-            "records": 955
+            "patients": 895,
+            "records": 1061
           },
           "Radicava": {
-            "patients": 203,
-            "records": 240
+            "patients": 236,
+            "records": 293
           },
           "edaravone": {
             "patients": 56,
@@ -2897,52 +2958,52 @@
         }
       },
       "cardiac_meds": {
-        "patients": 880,
-        "records": 1529,
+        "patients": 1010,
+        "records": 1742,
         "label": "Cardiac Medications",
         "drugs": {
           "lisinopril": {
-            "patients": 477,
-            "records": 613
+            "patients": 562,
+            "records": 716
           },
           "losartan": {
-            "patients": 183,
-            "records": 216
+            "patients": 210,
+            "records": 250
           },
           "enalapril": {
-            "patients": 68,
-            "records": 90
+            "patients": 80,
+            "records": 106
           },
           "carvedilol": {
-            "patients": 153,
-            "records": 180
+            "patients": 169,
+            "records": 200
           },
           "metoprolol": {
-            "patients": 196,
-            "records": 213
+            "patients": 208,
+            "records": 228
           },
           "spironolactone": {
-            "patients": 140,
-            "records": 180
+            "patients": 151,
+            "records": 194
           },
           "digoxin": {
-            "patients": 15,
-            "records": 16
+            "patients": 17,
+            "records": 18
           },
           "benazepril": {
-            "patients": 11,
-            "records": 12
+            "patients": 15,
+            "records": 19
           },
           "ramipril": {
             "patients": null,
-            "records": 9,
+            "records": 11,
             "suppressed": true
           }
         }
       },
       "psych_neuro": {
-        "patients": 693,
-        "records": 1023,
+        "patients": 783,
+        "records": 1202,
         "label": "Psych / Neuro",
         "drugs": {
           "olanzapine": {
@@ -2951,308 +3012,308 @@
             "suppressed": true
           },
           "Nuedexta": {
-            "patients": 189,
-            "records": 215
+            "patients": 221,
+            "records": 252
           },
           "gabapentin": {
-            "patients": 256,
-            "records": 288
+            "patients": 291,
+            "records": 333
           },
           "sertraline": {
-            "patients": 72,
-            "records": 78
+            "patients": 80,
+            "records": 88
           },
           "lorazepam": {
-            "patients": 67,
-            "records": 72
+            "patients": 71,
+            "records": 78
           },
           "amitriptyline": {
-            "patients": 68,
-            "records": 83
+            "patients": 76,
+            "records": 94
           },
           "baclofen": {
-            "patients": 253,
-            "records": 282
+            "patients": 300,
+            "records": 352
           }
         }
       },
       "respiratory_meds": {
-        "patients": 477,
-        "records": 667,
+        "patients": 523,
+        "records": 741,
         "label": "Respiratory",
         "drugs": {
           "albuterol": {
-            "patients": 464,
-            "records": 581
+            "patients": 508,
+            "records": 647
           },
           "budesonide": {
-            "patients": 68,
-            "records": 86
+            "patients": 73,
+            "records": 94
           }
         }
       }
     },
     "spinraza": {
       "ecrf_fields": 27,
-      "maintenance_records": 7783,
-      "patients_with_maintenance": 253,
-      "patients_eap": 326
+      "maintenance_records": 8044,
+      "patients_with_maintenance": 269,
+      "patients_eap": 342
     },
     "mobility": {
-      "ambulatory_status": 2246,
-      "wheelchair": 1244,
-      "assistive_device": 2356,
-      "falls": 1045
+      "ambulatory_status": 2348,
+      "wheelchair": 1378,
+      "assistive_device": 2457,
+      "falls": 1180
     },
     "devices": {
-      "assistive_patients": 2072,
-      "assistive_records": 7102,
-      "pulmonary_patients": 1291,
-      "pulmonary_records": 3603
+      "assistive_patients": 2343,
+      "assistive_records": 11900,
+      "pulmonary_patients": 1475,
+      "pulmonary_records": 5325
     },
     "vital_signs": {
-      "height": 2870,
-      "weight": 3169,
-      "bmi": 2828
+      "height": 3169,
+      "weight": 3468,
+      "bmi": 3126
     },
     "nutrition": {
-      "nutritional_supplementation": 3221,
-      "feeding_method": 939,
-      "feeding_tube": 301
+      "nutritional_supplementation": 3520,
+      "feeding_method": 1083,
+      "feeding_tube": 331
     },
     "orthopedic": {
-      "scoliosis": 297,
-      "spinal_xray": 1563
+      "scoliosis": 329,
+      "spinal_xray": 1728
     },
     "hospitalizations": {
-      "patients": 729,
-      "records": 2112,
+      "patients": 873,
+      "records": 3312,
       "top_reasons": {
-        "Other": 455,
-        "Pneumonia or Respiratory": 160,
-        "Dehydration/Malnutrition": 53,
-        "Trauma": 43,
-        "Fracture or bone injury": 32,
-        "Respiratory Failure": 27,
-        "Infection (other than Pneumonia)": 18,
-        "Failure to Thrive": 18
+        "Other": 845,
+        "Pneumonia or Respiratory": 584,
+        "Infection (other than Pneumonia)": 138,
+        "Fracture or bone injury": 109,
+        "Dehydration/Malnutrition": 94,
+        "Trauma": 65,
+        "Cardiomyopathy / Arrhythmia": 52,
+        "Failure to Thrive": 47
       }
     },
     "surgeries": {
-      "patients": 894,
-      "records": 1932,
+      "patients": 915,
+      "records": 1962,
       "types": {
-        "Other Surgery": 1151,
-        "Feeding Tube Placement": 333,
-        "Scoliosis Surgery": 207,
+        "Other Surgery": 1167,
+        "Feeding Tube Placement": 336,
+        "Scoliosis Surgery": 215,
         "Tracheostomy": 66,
-        "Tendon Release Surgery": 61,
+        "Tendon Release Surgery": 64,
         "Hernia Repair": 61,
         "icdplac1": 17,
         "Scapular fixation": 13
       }
     },
     "clinical_trials": {
-      "patients": 3046,
-      "data_points": 8597,
+      "patients": 3289,
+      "data_points": 9747,
       "breakdown": {
-        "No": 5249,
-        "Yes, observational study": 2069,
-        "Yes, interventional study": 672,
-        "Unknown": 607
+        "No": 6145,
+        "Yes, observational study": 2252,
+        "Yes, interventional study": 712,
+        "Unknown": 638
       },
       "patient_breakdown": {
-        "Yes, observational study": 910,
-        "Yes, interventional study": 334,
-        "No": 2188,
-        "Unknown": 376
+        "Yes, observational study": 996,
+        "Yes, interventional study": 359,
+        "No": 2393,
+        "Unknown": 403
       }
     },
     "care": {
-      "multidisciplinary_plan": 2034,
-      "specialists_seen": 3401,
-      "specialists_referred": 3390
+      "multidisciplinary_plan": 2180,
+      "specialists_seen": 3700,
+      "specialists_referred": 3689
     }
   },
   "disease_profiles": {
     "ALS": {
-      "patient_count": 1652,
+      "patient_count": 1786,
       "demographics": {
         "gender": [
           {
             "label": "Male",
-            "count": 930
+            "count": 1005
           },
           {
             "label": "Female (incl. categories under 11)",
-            "count": 722,
+            "count": 781,
             "suppressed": false
           }
         ],
         "ethnicity": [
           {
             "label": "White",
-            "count": 1373
+            "count": 1491
+          },
+          {
+            "label": "Black or African American",
+            "count": 100
           },
           {
             "label": "Unknown",
             "count": 100
           },
           {
-            "label": "Black or African American",
-            "count": 86
+            "label": "Not Reported",
+            "count": 35
           },
           {
-            "label": "Not Reported",
-            "count": 34
+            "label": "Asian",
+            "count": 30
           },
           {
             "label": "Other (incl. categories under 11)",
             "count": 30
-          },
-          {
-            "label": "Asian",
-            "count": 29
           }
         ],
         "age_at_enrollment": [
           {
             "label": "18-29 to 30-39",
-            "count": 50
+            "count": 58
           },
           {
             "label": "40-49",
-            "count": 117
+            "count": 125
           },
           {
             "label": "50-59",
-            "count": 376
+            "count": 407
           },
           {
             "label": "60-69",
-            "count": 599
+            "count": 651
           },
           {
             "label": "70-79",
-            "count": 416
+            "count": 444
           },
           {
             "label": "80+",
-            "count": 94
+            "count": 101
           }
         ],
         "age_at_diagnosis": [
           {
             "label": "18-29",
-            "count": 12
+            "count": 14
           },
           {
             "label": "30-39",
-            "count": 49
+            "count": 57
           },
           {
             "label": "40-49",
-            "count": 132
+            "count": 146
           },
           {
             "label": "50-59",
-            "count": 402
+            "count": 447
           },
           {
             "label": "60-69",
-            "count": 584
+            "count": 629
           },
           {
             "label": "70-79",
-            "count": 363
+            "count": 381
           },
           {
             "label": "80+",
-            "count": 74
+            "count": 77
           }
         ],
         "health_insurance": [
           {
             "label": "Medicare",
-            "count": 919
+            "count": 990
           },
           {
             "label": "Private or group health insurance",
-            "count": 625
+            "count": 677
           },
           {
             "label": "Other",
-            "count": 121
+            "count": 122
           },
           {
             "label": "Medicaid",
-            "count": 83
+            "count": 86
           },
           {
             "label": "Unknown",
-            "count": 45
+            "count": 55
           },
           {
             "label": "Veteran's Administration Benefits / Military Insurance",
-            "count": 28
+            "count": 36
           },
           {
             "label": "Employer-Sponsored Disability Insurance",
-            "count": 22
+            "count": 24
+          },
+          {
+            "label": "No Insurance/Self-pay",
+            "count": 19
           },
           {
             "label": "Not Reported",
             "count": 18
-          },
-          {
-            "label": "No Insurance/Self-pay",
-            "count": 16
           }
         ],
         "education_level": [
           {
             "label": "Unknown",
-            "count": 561
+            "count": 570
           },
           {
             "label": "Bachelor's Degree (e.g., BA, AB, BS, BBA)",
-            "count": 221
+            "count": 232
           },
           {
             "label": "High School Graduate, received diploma",
-            "count": 141
-          },
-          {
-            "label": "Some College, no degree",
-            "count": 101
+            "count": 146
           },
           {
             "label": "Master's Degree (e.g., MA, MS, MEng, MEd, MBA)",
-            "count": 97
+            "count": 104
+          },
+          {
+            "label": "Some College, no degree",
+            "count": 103
           },
           {
             "label": "Associate degree:  academic program",
-            "count": 34
+            "count": 37
           },
           {
             "label": "Associate degree:  occupational, technical or vocational program",
-            "count": 32
+            "count": 33
           },
           {
             "label": "Professional Degree (e.g., MD, DDS, DVM, JD)",
-            "count": 31
+            "count": 32
           },
           {
             "label": "12th Grade",
-            "count": 19
+            "count": 20
           },
           {
             "label": "GED or equivalent",
-            "count": 19
+            "count": 20
           },
           {
             "label": "Doctoral Degree (e.g., PhD, EdD)",
-            "count": 18
+            "count": 19
           },
           {
             "label": "Suppressed (combined small categories)",
@@ -3263,15 +3324,15 @@
         "employment_status": [
           {
             "label": "Retired",
-            "count": 618
+            "count": 686
           },
           {
             "label": "Full-time",
-            "count": 304
+            "count": 341
           },
           {
             "label": "Not employed",
-            "count": 288
+            "count": 309
           },
           {
             "label": "Unknown",
@@ -3279,11 +3340,11 @@
           },
           {
             "label": "Part-time",
-            "count": 40
+            "count": 44
           },
           {
             "label": "Self-Employed (incl. categories under 11)",
-            "count": 37,
+            "count": 39,
             "suppressed": false
           }
         ]
@@ -3296,23 +3357,23 @@
           "values": [
             {
               "label": "Definite",
-              "count": 628
+              "count": 705
             },
             {
               "label": "Probable",
-              "count": 314
+              "count": 334
             },
             {
               "label": "Lab Supported - Probable",
-              "count": 275
+              "count": 298
             },
             {
               "label": "Possible",
-              "count": 113
+              "count": 124
             },
             {
               "label": "Familial",
-              "count": 19
+              "count": 21
             }
           ]
         },
@@ -3323,42 +3384,42 @@
           "values": [
             {
               "label": "LE (Lower Extremity)",
-              "count": 507
+              "count": 547
             },
             {
               "label": "UE (Upper Extremity)",
-              "count": 473
+              "count": 528
             },
             {
               "label": "Bulbar",
-              "count": 341
+              "count": 371
             },
             {
               "label": "LE (Lower Extremity),UE (Upper Extremity)",
-              "count": 86
+              "count": 88
             },
             {
               "label": "Bulbar,UE (Upper Extremity)",
               "count": 28
             },
             {
-              "label": "Trunk",
-              "count": 19
+              "label": "Other",
+              "count": 21
             },
             {
-              "label": "Bulbar,LE (Lower Extremity),UE (Upper Extremity)",
-              "count": 17
+              "label": "Trunk",
+              "count": 19
             },
             {
               "label": "Respiratory",
               "count": 17
             },
             {
-              "label": "LE (Lower Extremity),Trunk",
-              "count": 16
+              "label": "Bulbar,LE (Lower Extremity),UE (Upper Extremity)",
+              "count": 17
             },
             {
-              "label": "Other",
+              "label": "LE (Lower Extremity),Trunk",
               "count": 16
             },
             {
@@ -3383,11 +3444,11 @@
           "values": [
             {
               "label": "Not Tested",
-              "count": 708
+              "count": 812
             },
             {
               "label": "Unknown",
-              "count": 461
+              "count": 488
             },
             {
               "label": "Tested, no mutation found",
@@ -3395,11 +3456,11 @@
             },
             {
               "label": "Other",
-              "count": 80
+              "count": 81
             },
             {
               "label": "C90RF72",
-              "count": 76
+              "count": 78
             },
             {
               "label": "SOD1",
@@ -3419,15 +3480,15 @@
           "values": [
             {
               "label": "No",
-              "count": 1234
+              "count": 1358
             },
             {
               "label": "Unknown",
-              "count": 257
+              "count": 260
             },
             {
               "label": "Yes",
-              "count": 159
+              "count": 166
             }
           ]
         },
@@ -3435,9 +3496,9 @@
           "field": "alsonsag",
           "label": "Age at Symptom Onset",
           "type": "numeric",
-          "n": 1526,
-          "mean": 61.2,
-          "median": 61.8,
+          "n": 1661,
+          "mean": 60.8,
+          "median": 61.5,
           "min": 9.6,
           "max": 92.4,
           "excluded_out_of_range": 1
@@ -3446,9 +3507,9 @@
           "field": "alsdgnag",
           "label": "Age at Diagnosis",
           "type": "numeric",
-          "n": 1616,
-          "mean": 62.9,
-          "median": 63.3,
+          "n": 1751,
+          "mean": 62.6,
+          "median": 63.1,
           "min": 20.9,
           "max": 92.9
         }
@@ -3457,23 +3518,31 @@
       "demographics_completeness_pct": 55.9
     },
     "BMD": {
-      "patient_count": 150,
+      "patient_count": 173,
       "demographics": {
         "gender": [
           {
             "label": "Male (incl. categories under 11)",
-            "count": 150,
+            "count": 173,
             "suppressed": false
           }
         ],
         "ethnicity": [
           {
             "label": "White",
-            "count": 113
+            "count": 132
           },
           {
             "label": "Suppressed (combined small categories)",
-            "count": 37
+            "count": 17
+          },
+          {
+            "label": "Not Reported",
+            "count": 13
+          },
+          {
+            "label": "Black or African American",
+            "count": 11
           }
         ],
         "age_at_enrollment": [
@@ -3483,33 +3552,33 @@
           },
           {
             "label": "10-17",
-            "count": 46
+            "count": 56
           },
           {
             "label": "18-29",
-            "count": 24
+            "count": 32
           },
           {
             "label": "30-39",
-            "count": 21
+            "count": 25
           },
           {
             "label": "40-49 to 70-79",
-            "count": 23
+            "count": 24
           }
         ],
         "age_at_diagnosis": [
           {
             "label": "0-4",
-            "count": 38
+            "count": 41
           },
           {
             "label": "5-9",
-            "count": 45
+            "count": 58
           },
           {
             "label": "10-17",
-            "count": 33
+            "count": 36
           },
           {
             "label": "18-29",
@@ -3523,11 +3592,11 @@
         "health_insurance": [
           {
             "label": "Private or group health insurance",
-            "count": 75
+            "count": 76
           },
           {
             "label": "Medicaid",
-            "count": 46
+            "count": 62
           },
           {
             "label": "Medicare",
@@ -3539,7 +3608,7 @@
           },
           {
             "label": "Suppressed (combined small categories)",
-            "count": 13,
+            "count": 19,
             "suppressed": true
           }
         ],
@@ -3561,7 +3630,7 @@
         "employment_status": [
           {
             "label": "Not employed",
-            "count": 26
+            "count": 32
           },
           {
             "label": "Full-time",
@@ -3586,11 +3655,11 @@
           "values": [
             {
               "label": "Yes - Laboratory confirmation",
-              "count": 124
+              "count": 140
             },
             {
               "label": "Suppressed (combined small categories)",
-              "count": 24,
+              "count": 29,
               "suppressed": true
             }
           ]
@@ -3602,11 +3671,11 @@
           "values": [
             {
               "label": "Yes",
-              "count": 101
+              "count": 117
             },
             {
               "label": "No",
-              "count": 33
+              "count": 35
             },
             {
               "label": "Family report only - no confirmation",
@@ -3621,15 +3690,15 @@
           "values": [
             {
               "label": "No",
-              "count": 76
+              "count": 86
             },
             {
               "label": "Yes",
-              "count": 39
+              "count": 45
             },
             {
               "label": "Unknown",
-              "count": 34
+              "count": 37
             }
           ]
         },
@@ -3643,8 +3712,12 @@
               "count": 17
             },
             {
+              "label": "Yes - Partial absence",
+              "count": 13
+            },
+            {
               "label": "Suppressed (combined small categories)",
-              "count": 22,
+              "count": 15,
               "suppressed": true
             }
           ]
@@ -3660,11 +3733,11 @@
             },
             {
               "label": "MLPA",
-              "count": 12
+              "count": 15
             },
             {
               "label": "Suppressed (combined small categories)",
-              "count": 27,
+              "count": 29,
               "suppressed": true
             }
           ]
@@ -3676,11 +3749,11 @@
           "values": [
             {
               "label": "Multiple Exons",
-              "count": 92
+              "count": 102
             },
             {
               "label": "Single Exon (incl. categories under 11)",
-              "count": 15,
+              "count": 19,
               "suppressed": false
             }
           ]
@@ -3692,12 +3765,16 @@
           "values": [
             {
               "label": "Inframe",
-              "count": 59
+              "count": 64
             },
             {
-              "label": "Unknown (incl. categories under 11)",
-              "count": 48,
-              "suppressed": false
+              "label": "Unknown",
+              "count": 43
+            },
+            {
+              "label": "Suppressed (combined small categories)",
+              "count": 11,
+              "suppressed": true
             }
           ]
         },
@@ -3708,15 +3785,15 @@
           "values": [
             {
               "label": "Yes",
-              "count": 69
+              "count": 76
             },
             {
               "label": "No",
-              "count": 50
+              "count": 60
             },
             {
               "label": "Unknown",
-              "count": 22
+              "count": 23
             }
           ]
         },
@@ -3724,9 +3801,9 @@
           "field": "bmddgnag",
           "label": "Age at Diagnosis",
           "type": "numeric",
-          "n": 141,
-          "mean": 11.5,
-          "median": 8.1,
+          "n": 160,
+          "mean": 11.0,
+          "median": 8.0,
           "min": 0.0,
           "max": 57.5,
           "excluded_out_of_range": 1
@@ -3736,135 +3813,135 @@
       "demographics_completeness_pct": 55.9
     },
     "DMD": {
-      "patient_count": 687,
+      "patient_count": 799,
       "demographics": {
         "gender": [
           {
             "label": "Male (incl. categories under 11)",
-            "count": 687,
+            "count": 799,
             "suppressed": false
           }
         ],
         "ethnicity": [
           {
             "label": "White",
-            "count": 472
+            "count": 549
           },
           {
             "label": "Other",
-            "count": 60
+            "count": 63
           },
           {
             "label": "Black or African American",
-            "count": 42
+            "count": 54
           },
           {
             "label": "Not Reported",
-            "count": 40
+            "count": 54
           },
           {
             "label": "Unknown",
-            "count": 40
+            "count": 41
           },
           {
             "label": "Asian",
-            "count": 20
+            "count": 23
           },
           {
             "label": "Suppressed (combined small categories)",
-            "count": 13
+            "count": 15
           }
         ],
         "age_at_enrollment": [
           {
             "label": "0-4",
-            "count": 52
+            "count": 53
           },
           {
             "label": "5-9",
-            "count": 171
+            "count": 183
           },
           {
             "label": "10-17",
-            "count": 311
+            "count": 365
           },
           {
             "label": "18-29",
-            "count": 137
+            "count": 181
           },
           {
             "label": "30-39 to 60-69",
-            "count": 16
+            "count": 17
           }
         ],
         "age_at_diagnosis": [
           {
             "label": "0-4",
-            "count": 329
+            "count": 386
           },
           {
             "label": "5-9",
-            "count": 279
+            "count": 325
           },
           {
             "label": "10-17 to 50-59",
-            "count": 40
+            "count": 43
           }
         ],
         "health_insurance": [
           {
             "label": "Medicaid",
-            "count": 305
+            "count": 382
           },
           {
             "label": "Private or group health insurance",
-            "count": 287
+            "count": 301
           },
           {
             "label": "Other",
-            "count": 64
-          },
-          {
-            "label": "Medicare",
-            "count": 25
-          },
-          {
-            "label": "Employer-Sponsored Disability Insurance",
-            "count": 18
+            "count": 66
           },
           {
             "label": "Unknown",
-            "count": 15
+            "count": 29
+          },
+          {
+            "label": "Medicare",
+            "count": 28
+          },
+          {
+            "label": "Employer-Sponsored Disability Insurance",
+            "count": 25
           },
           {
             "label": "Suppressed (combined small categories)",
-            "count": 21,
+            "count": 25,
             "suppressed": true
           }
         ],
         "education_level": [
           {
             "label": "Never attended / Kindergarten only",
-            "count": 46
+            "count": 47
           },
           {
             "label": "Unknown",
-            "count": 37
+            "count": 39
           },
           {
             "label": "High School Graduate, received diploma",
-            "count": 36
+            "count": 37
           },
           {
             "label": "Suppressed (combined small categories)",
-            "count": 60,
+            "count": 64,
             "suppressed": true
           }
         ],
         "employment_status": [
           {
             "label": "Not employed",
-            "count": 95
+            "count": 110
           },
           {
             "label": "Unknown",
@@ -3885,16 +3962,20 @@
           "values": [
             {
               "label": "Yes - Laboratory confirmation",
-              "count": 641
+              "count": 739
             },
             {
               "label": "Unknown",
-              "count": 19
+              "count": 21
             },
             {
-              "label": "Yes - In a family member (incl. categories under 11)",
-              "count": 24,
-              "suppressed": false
+              "label": "Yes - In a family member",
+              "count": 20
+            },
+            {
+              "label": "Suppressed (combined small categories)",
+              "count": 12,
+              "suppressed": true
             }
           ]
         },
@@ -3905,15 +3986,15 @@
           "values": [
             {
               "label": "Yes",
-              "count": 469
+              "count": 553
             },
             {
               "label": "No",
-              "count": 177
+              "count": 190
             },
             {
               "label": "Family report only - no confirmation",
-              "count": 36
+              "count": 47
             }
           ]
         },
@@ -3924,15 +4005,15 @@
           "values": [
             {
               "label": "No",
-              "count": 390
+              "count": 467
             },
             {
               "label": "Unknown",
-              "count": 182
+              "count": 193
             },
             {
               "label": "Yes",
-              "count": 111
+              "count": 133
             }
           ]
         },
@@ -3943,16 +4024,20 @@
           "values": [
             {
               "label": "Unknown",
-              "count": 66
+              "count": 70
             },
             {
               "label": "Yes - Absent",
-              "count": 27
+              "count": 34
             },
             {
-              "label": "Yes - Partial absence (incl. categories under 11)",
-              "count": 18,
-              "suppressed": false
+              "label": "Yes - Partial absence",
+              "count": 14
+            },
+            {
+              "label": "Suppressed (combined small categories)",
+              "count": 11,
+              "suppressed": true
             }
           ]
         },
@@ -3963,23 +4048,23 @@
           "values": [
             {
               "label": "MLPA",
-              "count": 91
+              "count": 109
             },
             {
               "label": "Other",
-              "count": 64
+              "count": 66
             },
             {
               "label": "CGH",
-              "count": 47
+              "count": 52
             },
             {
               "label": "Southern Blot",
-              "count": 27
+              "count": 35
             },
             {
               "label": "Fluorescent",
-              "count": 24
+              "count": 26
             },
             {
               "label": "Suppressed (combined small categories)",
@@ -3995,11 +4080,11 @@
           "values": [
             {
               "label": "Multiple Exons",
-              "count": 361
+              "count": 413
             },
             {
               "label": "Single exon (incl. categories under 11)",
-              "count": 161,
+              "count": 183,
               "suppressed": false
             }
           ]
@@ -4010,16 +4095,17 @@
           "type": "categorical",
           "values": [
             {
-              "label": "Unknown",
-              "count": 243
-            },
-            {
               "label": "Out of frame",
-              "count": 220
+              "count": 271
             },
             {
-              "label": "In frame",
-              "count": 56
+              "label": "Unknown",
+              "count": 253
+            },
+            {
+              "label": "In frame (incl. categories under 11)",
+              "count": 64,
+              "suppressed": false
             }
           ]
         },
@@ -4030,15 +4116,15 @@
           "values": [
             {
               "label": "No",
-              "count": 322
+              "count": 383
             },
             {
               "label": "Yes",
-              "count": 227
+              "count": 257
             },
             {
               "label": "Unknown",
-              "count": 110
+              "count": 121
             }
           ]
         },
@@ -4046,8 +4132,8 @@
           "field": "dmddgnag",
           "label": "Age at Diagnosis",
           "type": "numeric",
-          "n": 648,
-          "mean": 5.4,
+          "n": 754,
+          "mean": 5.3,
           "median": 5.0,
           "min": 0.0,
           "max": 57.1,
@@ -4060,19 +4146,19 @@
           "values": [
             {
               "label": "Yes, Deflazacort currently",
-              "count": 285
+              "count": 305
             },
             {
               "label": "Yes, prednisone currently",
-              "count": 169
+              "count": 191
             },
             {
               "label": "Never",
-              "count": 87
+              "count": 123
             },
             {
               "label": "No, but previously",
-              "count": 59
+              "count": 68
             },
             {
               "label": "Yes, Other",
@@ -4080,11 +4166,11 @@
             },
             {
               "label": "No, but recommended at this visit",
-              "count": 16
+              "count": 35
             },
             {
               "label": "Unknown",
-              "count": 11
+              "count": 14
             }
           ]
         },
@@ -4095,28 +4181,28 @@
           "values": [
             {
               "label": "Yes, Deflazacort currently",
-              "count": 320
+              "count": 351
             },
             {
               "label": "Yes, prednisone currently",
-              "count": 160
-            },
-            {
-              "label": "No, but previously",
-              "count": 68
+              "count": 182
             },
             {
               "label": "Never",
-              "count": 60
+              "count": 80
+            },
+            {
+              "label": "No, but previously",
+              "count": 75
             },
             {
               "label": "Yes, Other",
-              "count": 42
+              "count": 46
             },
             {
-              "label": "Suppressed (combined small categories)",
-              "count": 17,
-              "suppressed": true
+              "label": "Unknown (incl. categories under 11)",
+              "count": 36,
+              "suppressed": false
             }
           ]
         }
@@ -4303,12 +4389,12 @@
       "demographics_completeness_pct": 55.9
     },
     "LGMD": {
-      "patient_count": 210,
+      "patient_count": 209,
       "demographics": {
         "gender": [
           {
             "label": "Female",
-            "count": 109
+            "count": 108
           },
           {
             "label": "Male (incl. categories under 11)",
@@ -4327,7 +4413,7 @@
           },
           {
             "label": "Black or African American",
-            "count": 21
+            "count": 20
           }
         ],
         "age_at_enrollment": [
@@ -4345,7 +4431,7 @@
           },
           {
             "label": "40-49",
-            "count": 30
+            "count": 29
           },
           {
             "label": "50-59",
@@ -4379,7 +4465,7 @@
           },
           {
             "label": "40-49",
-            "count": 29
+            "count": 28
           },
           {
             "label": "50-59",
@@ -4409,14 +4495,14 @@
           },
           {
             "label": "Suppressed (combined small categories)",
-            "count": 24,
+            "count": 23,
             "suppressed": true
           }
         ],
         "education_level": [
           {
             "label": "Unknown",
-            "count": 50
+            "count": 49
           },
           {
             "label": "High School Graduate, received diploma",
@@ -4439,7 +4525,7 @@
           },
           {
             "label": "Full-time",
-            "count": 33
+            "count": 32
           },
           {
             "label": "Retired",
@@ -4488,7 +4574,7 @@
             },
             {
               "label": "Suppressed (combined small categories)",
-              "count": 63,
+              "count": 62,
               "suppressed": true
             }
           ]
@@ -4500,7 +4586,7 @@
           "values": [
             {
               "label": "Yes \u2013 Laboratory confirmation",
-              "count": 188
+              "count": 187
             },
             {
               "label": "Suppressed (combined small categories)",
@@ -4524,7 +4610,7 @@
             },
             {
               "label": "Unknown",
-              "count": 38
+              "count": 37
             }
           ]
         },
@@ -4547,7 +4633,7 @@
             },
             {
               "label": "Weakness distal,Weakness proximal",
-              "count": 24
+              "count": 23
             },
             {
               "label": "Suppressed (combined small categories)",
@@ -4563,7 +4649,7 @@
           "values": [
             {
               "label": "No",
-              "count": 99
+              "count": 98
             },
             {
               "label": "Yes",
@@ -4579,9 +4665,9 @@
           "field": "lgdgag",
           "label": "Age at Diagnosis",
           "type": "numeric",
-          "n": 195,
-          "mean": 31.6,
-          "median": 30.6,
+          "n": 194,
+          "mean": 31.5,
+          "median": 30.1,
           "min": 0.0,
           "max": 79.7
         },
@@ -4589,9 +4675,9 @@
           "field": "dymonag",
           "label": "Symptom Onset Age",
           "type": "numeric",
-          "n": 175,
-          "mean": 24.5,
-          "median": 20.2,
+          "n": 174,
+          "mean": 24.4,
+          "median": 20.0,
           "min": 0.0,
           "max": 76.9
         }
@@ -4672,61 +4758,61 @@
       "demographics_completeness_pct": 55.9
     },
     "SMA": {
-      "patient_count": 524,
+      "patient_count": 555,
       "demographics": {
         "gender": [
           {
             "label": "Male",
-            "count": 277
+            "count": 290
           },
           {
             "label": "Female (incl. categories under 11)",
-            "count": 247,
+            "count": 265,
             "suppressed": false
           }
         ],
         "ethnicity": [
           {
             "label": "White",
-            "count": 374
+            "count": 393
           },
           {
             "label": "Black or African American",
-            "count": 47
+            "count": 52
           },
           {
             "label": "Unknown",
-            "count": 31
+            "count": 33
           },
           {
             "label": "Asian (incl. categories under 11)",
-            "count": 28
+            "count": 30
+          },
+          {
+            "label": "Not Reported",
+            "count": 24
           },
           {
             "label": "Other",
             "count": 23
-          },
-          {
-            "label": "Not Reported",
-            "count": 21
           }
         ],
         "age_at_enrollment": [
           {
             "label": "0-4",
-            "count": 170
+            "count": 173
           },
           {
             "label": "5-9",
-            "count": 98
+            "count": 106
           },
           {
             "label": "10-17",
-            "count": 95
+            "count": 108
           },
           {
             "label": "18-29",
-            "count": 65
+            "count": 70
           },
           {
             "label": "30-39",
@@ -4734,11 +4820,11 @@
           },
           {
             "label": "40-49",
-            "count": 34
+            "count": 35
           },
           {
             "label": "50-59",
-            "count": 16
+            "count": 17
           },
           {
             "label": "60-69 to 70-79",
@@ -4748,19 +4834,19 @@
         "age_at_diagnosis": [
           {
             "label": "0-4",
-            "count": 383
+            "count": 403
           },
           {
             "label": "5-9",
-            "count": 25
+            "count": 29
           },
           {
             "label": "10-17",
-            "count": 21
+            "count": 22
           },
           {
             "label": "18-29",
-            "count": 13
+            "count": 14
           },
           {
             "label": "30-39 to 60-69",
@@ -4769,39 +4855,39 @@
         ],
         "health_insurance": [
           {
-            "label": "Private or group health insurance",
-            "count": 231
+            "label": "Medicaid",
+            "count": 240
           },
           {
-            "label": "Medicaid",
-            "count": 225
+            "label": "Private or group health insurance",
+            "count": 240
           },
           {
             "label": "Medicare",
-            "count": 54
+            "count": 57
           },
           {
             "label": "Other",
-            "count": 30
+            "count": 32
           },
           {
             "label": "Unknown",
-            "count": 20
+            "count": 22
           },
           {
             "label": "Employer-Sponsored Disability Insurance",
-            "count": 16
+            "count": 18
           },
           {
             "label": "Suppressed (combined small categories)",
-            "count": 16,
+            "count": 17,
             "suppressed": true
           }
         ],
         "education_level": [
           {
             "label": "Never attended / Kindergarten only",
-            "count": 125
+            "count": 128
           },
           {
             "label": "Unknown",
@@ -4817,18 +4903,18 @@
           },
           {
             "label": "Suppressed (combined small categories)",
-            "count": 43,
+            "count": 44,
             "suppressed": true
           }
         ],
         "employment_status": [
           {
             "label": "Not employed",
-            "count": 67
+            "count": 68
           },
           {
             "label": "Full-time",
-            "count": 38
+            "count": 40
           },
           {
             "label": "Unknown",
@@ -4836,7 +4922,7 @@
           },
           {
             "label": "Suppressed (combined small categories)",
-            "count": 15,
+            "count": 16,
             "suppressed": true
           }
         ]
@@ -4849,7 +4935,7 @@
           "values": [
             {
               "label": "Clinical presentation of symptoms",
-              "count": 331
+              "count": 340
             },
             {
               "label": "Newborn Screening",
@@ -4857,7 +4943,7 @@
             },
             {
               "label": "Unknown",
-              "count": 33
+              "count": 55
             },
             {
               "label": "Genetic screening based upon sibling diagnosis",
@@ -4876,15 +4962,15 @@
           "values": [
             {
               "label": "SMA - Type 2 (symptoms present between 7 and 18 months, can sit unassisted but does not stand or walk independently)",
-              "count": 160
+              "count": 173
             },
             {
               "label": "SMA - Type 1 (symptoms present by 6 months, does not sit unassisted)",
-              "count": 160
+              "count": 166
             },
             {
               "label": "SMA - Type 3 (symptoms present after 18 months, can stand and walk independently)",
-              "count": 109
+              "count": 120
             },
             {
               "label": "Pre-symptomatic",
@@ -4900,7 +4986,7 @@
             },
             {
               "label": "Suppressed (combined small categories)",
-              "count": 24,
+              "count": 25,
               "suppressed": true
             }
           ]
@@ -4912,15 +4998,15 @@
           "values": [
             {
               "label": "Yes",
-              "count": 493
+              "count": 520
             },
             {
-              "label": "No",
-              "count": 14
+              "label": "Unknown",
+              "count": 16
             },
             {
-              "label": "Unknown (incl. categories under 11)",
-              "count": 14,
+              "label": "No (incl. categories under 11)",
+              "count": 16,
               "suppressed": false
             }
           ]
@@ -4935,12 +5021,12 @@
               "count": 34
             },
             {
-              "label": "Not Done",
+              "label": "1",
               "count": 17
             },
             {
-              "label": "1 (incl. categories under 11)",
-              "count": 26,
+              "label": "Not Done (incl. categories under 11)",
+              "count": 27,
               "suppressed": false
             }
           ]
@@ -4952,15 +5038,15 @@
           "values": [
             {
               "label": "3",
-              "count": 225
+              "count": 236
             },
             {
               "label": "2",
-              "count": 161
+              "count": 167
             },
             {
               "label": "Unknown",
-              "count": 52
+              "count": 58
             },
             {
               "label": "4",
@@ -4968,11 +5054,11 @@
             },
             {
               "label": "\u2265 4",
-              "count": 20
+              "count": 23
             },
             {
               "label": "Not Done (incl. categories under 11)",
-              "count": 16,
+              "count": 18,
               "suppressed": false
             }
           ]
@@ -4996,15 +5082,15 @@
           "values": [
             {
               "label": "No",
-              "count": 300
+              "count": 309
             },
             {
               "label": "Unknown",
-              "count": 104
+              "count": 110
             },
             {
               "label": "Yes",
-              "count": 102
+              "count": 105
             }
           ]
         },
@@ -5012,9 +5098,9 @@
           "field": "smadgnag",
           "label": "Age at Diagnosis",
           "type": "numeric",
-          "n": 461,
+          "n": 487,
           "mean": 4.2,
-          "median": 1.0,
+          "median": 1.1,
           "min": 0.0,
           "max": 61.0,
           "excluded_out_of_range": 16
@@ -5027,8 +5113,8 @@
   "community_profile": {
     "cohort": {
       "label": "MDA MOVR Data Hub Study (MOVR 1.0)",
-      "cohort_definition": "Participants with validated enrollment (a record in Demographics, Diagnosis and Encounters), excluding USNDR legacy participants",
-      "participants": 3444,
+      "cohort_definition": "Participants with validated enrollment (a record in Demographics, Diagnosis and Encounters) and at least one visit on or after January 1, 2019, including participants carried over from USNDR",
+      "participants": 3743,
       "diseases": [
         "ALS",
         "BMD",
@@ -5038,63 +5124,63 @@
         "Pompe",
         "SMA"
       ],
-      "facilities": 58,
-      "enrollment_first": "2019-01-04",
+      "facilities": 59,
+      "enrollment_first": "2019-01-02",
       "enrollment_last": "2025-03-25"
     },
     "demographics": {
       "gender": [
         {
           "label": "Male",
-          "count": 2254,
-          "pct": 65.4
+          "count": 2477,
+          "pct": 66.2
         },
         {
           "label": "Female (incl. categories under 11)",
-          "count": 1190,
+          "count": 1266,
           "suppressed": false,
-          "pct": 34.6
+          "pct": 33.9
         }
       ],
       "race_ethnicity": [
         {
           "label": "White",
-          "count": 2675,
+          "count": 2908,
           "pct": 77.7
         },
         {
           "label": "Black or African American",
-          "count": 214,
-          "pct": 6.2
+          "count": 245,
+          "pct": 6.5
         },
         {
           "label": "Unknown",
-          "count": 200,
-          "pct": 5.8
-        },
-        {
-          "label": "Other",
-          "count": 122,
-          "pct": 3.5
+          "count": 203,
+          "pct": 5.4
         },
         {
           "label": "Not Reported",
-          "count": 118,
-          "pct": 3.4
+          "count": 139,
+          "pct": 3.7
+        },
+        {
+          "label": "Other",
+          "count": 125,
+          "pct": 3.3
         },
         {
           "label": "Asian",
-          "count": 80,
+          "count": 86,
           "pct": 2.3
         },
         {
           "label": "Multiracial",
-          "count": 19,
-          "pct": 0.6
+          "count": 20,
+          "pct": 0.5
         },
         {
           "label": "Suppressed (combined small categories)",
-          "count": 16,
+          "count": 17,
           "suppressed": true,
           "pct": 0.5
         }
@@ -5102,111 +5188,111 @@
       "age_at_enrollment": [
         {
           "label": "0-4",
-          "count": 237
+          "count": 241
         },
         {
           "label": "5-9",
-          "count": 311
+          "count": 331
         },
         {
           "label": "10-17",
-          "count": 510
+          "count": 587
         },
         {
           "label": "18-29",
-          "count": 273
+          "count": 330
         },
         {
           "label": "30-39",
-          "count": 157
+          "count": 170
         },
         {
           "label": "40-49",
-          "count": 220
+          "count": 229
         },
         {
           "label": "50-59",
-          "count": 480
+          "count": 512
         },
         {
           "label": "60-69",
-          "count": 695
+          "count": 747
         },
         {
           "label": "70-79",
-          "count": 461
+          "count": 489
         },
         {
           "label": "80+",
-          "count": 100
+          "count": 107
         }
       ],
       "age_at_enrollment_summary": {
-        "n": 3444,
-        "mean": 42.4,
-        "median": 50.6,
+        "n": 3743,
+        "mean": 42.0,
+        "median": 49.2,
         "min": 0.0,
         "max": 92.9
       },
       "education_level": [
         {
           "label": "Unknown",
-          "count": 768,
-          "pct": 38.7
+          "count": 778,
+          "pct": 38.2
         },
         {
           "label": "Bachelor's Degree (e.g., BA, AB, BS, BBA)",
-          "count": 289,
-          "pct": 14.6
+          "count": 300,
+          "pct": 14.7
         },
         {
           "label": "High School Graduate, received diploma",
-          "count": 232,
+          "count": 238,
           "pct": 11.7
         },
         {
           "label": "Never attended / Kindergarten only",
-          "count": 182,
-          "pct": 9.2
+          "count": 186,
+          "pct": 9.1
         },
         {
           "label": "Some College, no degree",
-          "count": 145,
+          "count": 148,
           "pct": 7.3
         },
         {
           "label": "Master's Degree (e.g., MA, MS, MEng, MEd, MBA)",
-          "count": 121,
-          "pct": 6.1
+          "count": 128,
+          "pct": 6.3
         },
         {
           "label": "Associate degree:  academic program",
-          "count": 55,
-          "pct": 2.8
+          "count": 59,
+          "pct": 2.9
         },
         {
           "label": "Associate degree:  occupational, technical or vocational program",
-          "count": 48,
+          "count": 49,
           "pct": 2.4
         },
         {
           "label": "12th Grade",
-          "count": 38,
+          "count": 39,
           "pct": 1.9
         },
         {
           "label": "Professional Degree (e.g., MD, DDS, DVM, JD)",
-          "count": 34,
+          "count": 35,
           "pct": 1.7
         },
         {
           "label": "GED or equivalent",
-          "count": 21,
+          "count": 22,
           "pct": 1.1
         },
         {
           "label": "Doctoral Degree (e.g., PhD, EdD)",
-          "count": 19,
+          "count": 20,
           "pct": 1.0
         },
         {
@@ -5216,40 +5302,40 @@
         },
         {
           "label": "10th Grade (incl. categories under 11)",
-          "count": 20,
+          "count": 21,
           "suppressed": false,
-          "pct": 1.1
+          "pct": 1.0
         }
       ],
       "employment_status": [
         {
           "label": "Retired",
-          "count": 706,
-          "pct": 31.9
+          "count": 774,
+          "pct": 32.6
         },
         {
           "label": "Not employed",
-          "count": 563,
-          "pct": 25.4
+          "count": 606,
+          "pct": 25.6
         },
         {
           "label": "Full-time",
-          "count": 442,
-          "pct": 20.0
+          "count": 480,
+          "pct": 20.2
         },
         {
           "label": "Unknown",
           "count": 372,
-          "pct": 16.8
+          "pct": 15.7
         },
         {
           "label": "Part-time",
-          "count": 80,
-          "pct": 3.6
+          "count": 84,
+          "pct": 3.5
         },
         {
           "label": "Self-Employed (incl. categories under 11)",
-          "count": 52,
+          "count": 55,
           "suppressed": false,
           "pct": 2.4
         }
@@ -5263,201 +5349,201 @@
       "denominator_note": "Percentages use participants who gave an informative answer as the denominator. Participants answering only 'Unknown' or 'Not Reported' are excluded. Participants may report more than one insurance type, so categories sum to more than 100%.",
       "small_cell_policy": "Counts below 11 are suppressed.",
       "overall": {
-        "participants": 3444,
-        "responders": 3300,
-        "no_informative_response": 144,
+        "participants": 3743,
+        "responders": 3570,
+        "no_informative_response": 173,
         "categories": [
           {
             "label": "Medicaid",
-            "count": 735,
-            "pct_of_responders": 22.3
+            "count": 846,
+            "pct_of_responders": 23.7
           },
           {
             "label": "Medicare",
-            "count": 1167,
-            "pct_of_responders": 35.4
+            "count": 1244,
+            "pct_of_responders": 34.8
           },
           {
             "label": "Private or group health insurance",
-            "count": 1420,
-            "pct_of_responders": 43.0
+            "count": 1496,
+            "pct_of_responders": 41.9
           },
           {
             "label": "Employer-Sponsored Disability Insurance",
-            "count": 69,
-            "pct_of_responders": 2.1
+            "count": 82,
+            "pct_of_responders": 2.3
           },
           {
             "label": "Veteran's Administration Benefits / Military Insurance",
-            "count": 50,
-            "pct_of_responders": 1.5
+            "count": 61,
+            "pct_of_responders": 1.7
           },
           {
             "label": "No Insurance/Self-pay",
-            "count": 24,
-            "pct_of_responders": 0.7
+            "count": 29,
+            "pct_of_responders": 0.8
           },
           {
             "label": "Other",
-            "count": 256,
-            "pct_of_responders": 7.8
+            "count": 261,
+            "pct_of_responders": 7.3
           }
         ],
         "measures": {
           "medicaid": {
-            "count": 735,
-            "pct_of_responders": 22.3,
+            "count": 846,
+            "pct_of_responders": 23.7,
             "suppressed": false
           },
           "medicare": {
-            "count": 1167,
-            "pct_of_responders": 35.4,
+            "count": 1244,
+            "pct_of_responders": 34.8,
             "suppressed": false
           },
           "any_public": {
-            "count": 1855,
-            "pct_of_responders": 56.2,
+            "count": 2047,
+            "pct_of_responders": 57.3,
             "suppressed": false
           },
           "private_or_group": {
-            "count": 1420,
-            "pct_of_responders": 43.0,
+            "count": 1496,
+            "pct_of_responders": 41.9,
             "suppressed": false
           },
           "medicaid_and_medicare": {
             "count": 83,
-            "pct_of_responders": 2.5,
+            "pct_of_responders": 2.3,
             "suppressed": false
           },
           "uninsured_self_pay": {
-            "count": 24,
-            "pct_of_responders": 0.7,
+            "count": 29,
+            "pct_of_responders": 0.8,
             "suppressed": false
           }
         }
       },
       "by_disease": [
         {
-          "participants": 1652,
-          "responders": 1589,
-          "no_informative_response": 63,
+          "participants": 1786,
+          "responders": 1713,
+          "no_informative_response": 73,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 83,
-              "pct_of_responders": 5.2
+              "count": 86,
+              "pct_of_responders": 5.0
             },
             {
               "label": "Medicare",
-              "count": 919,
+              "count": 990,
               "pct_of_responders": 57.8
             },
             {
               "label": "Private or group health insurance",
-              "count": 625,
-              "pct_of_responders": 39.3
+              "count": 677,
+              "pct_of_responders": 39.5
             },
             {
               "label": "Employer-Sponsored Disability Insurance",
-              "count": 22,
+              "count": 24,
               "pct_of_responders": 1.4
             },
             {
               "label": "Veteran's Administration Benefits / Military Insurance",
-              "count": 28,
-              "pct_of_responders": 1.8
+              "count": 36,
+              "pct_of_responders": 2.1
             },
             {
               "label": "No Insurance/Self-pay",
-              "count": 16,
-              "pct_of_responders": 1.0
+              "count": 19,
+              "pct_of_responders": 1.1
             },
             {
               "label": "Other",
-              "count": 121,
-              "pct_of_responders": 7.6
+              "count": 122,
+              "pct_of_responders": 7.1
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 83,
-              "pct_of_responders": 5.2,
+              "count": 86,
+              "pct_of_responders": 5.0,
               "suppressed": false
             },
             "medicare": {
-              "count": 919,
+              "count": 990,
               "pct_of_responders": 57.8,
               "suppressed": false
             },
             "any_public": {
-              "count": 984,
+              "count": 1061,
               "pct_of_responders": 61.9,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 625,
-              "pct_of_responders": 39.3,
+              "count": 677,
+              "pct_of_responders": 39.5,
               "suppressed": false
             },
             "medicaid_and_medicare": {
               "count": 34,
-              "pct_of_responders": 2.1,
+              "pct_of_responders": 2.0,
               "suppressed": false
             },
             "uninsured_self_pay": {
-              "count": 16,
-              "pct_of_responders": 1.0,
+              "count": 19,
+              "pct_of_responders": 1.1,
               "suppressed": false
             }
           },
           "disease": "ALS"
         },
         {
-          "participants": 150,
-          "responders": 144,
-          "no_informative_response": 6,
+          "participants": 173,
+          "responders": 163,
+          "no_informative_response": 10,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 46,
-              "pct_of_responders": 31.9
+              "count": 62,
+              "pct_of_responders": 38.0
             },
             {
               "label": "Medicare",
               "count": 25,
-              "pct_of_responders": 17.4
+              "pct_of_responders": 15.3
             },
             {
               "label": "Private or group health insurance",
-              "count": 75,
-              "pct_of_responders": 52.1
+              "count": 76,
+              "pct_of_responders": 46.6
             },
             {
               "label": "Other (incl. categories under 11)",
-              "count": 20,
+              "count": 22,
               "suppressed": false,
-              "pct_of_responders": 13.9
+              "pct_of_responders": 13.5
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 46,
-              "pct_of_responders": 31.9,
+              "count": 62,
+              "pct_of_responders": 38.0,
               "suppressed": false
             },
             "medicare": {
               "count": 25,
-              "pct_of_responders": 17.4,
+              "pct_of_responders": 15.3,
               "suppressed": false
             },
             "any_public": {
-              "count": 65,
-              "pct_of_responders": 45.1,
+              "count": 81,
+              "pct_of_responders": 49.7,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 75,
-              "pct_of_responders": 52.1,
+              "count": 76,
+              "pct_of_responders": 46.6,
               "suppressed": false
             },
             "medicaid_and_medicare": {
@@ -5474,61 +5560,61 @@
           "disease": "BMD"
         },
         {
-          "participants": 687,
-          "responders": 662,
-          "no_informative_response": 25,
+          "participants": 799,
+          "responders": 760,
+          "no_informative_response": 39,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 305,
-              "pct_of_responders": 46.1
+              "count": 382,
+              "pct_of_responders": 50.3
             },
             {
               "label": "Medicare",
-              "count": 25,
-              "pct_of_responders": 3.8
+              "count": 28,
+              "pct_of_responders": 3.7
             },
             {
               "label": "Private or group health insurance",
-              "count": 287,
-              "pct_of_responders": 43.4
+              "count": 301,
+              "pct_of_responders": 39.6
             },
             {
               "label": "Employer-Sponsored Disability Insurance",
-              "count": 18,
-              "pct_of_responders": 2.7
+              "count": 25,
+              "pct_of_responders": 3.3
             },
             {
               "label": "Other",
-              "count": 64,
-              "pct_of_responders": 9.7
+              "count": 66,
+              "pct_of_responders": 8.7
             },
             {
               "label": "Suppressed (combined small categories)",
-              "count": 11,
+              "count": 15,
               "suppressed": true,
-              "pct_of_responders": 1.7
+              "pct_of_responders": 2.0
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 305,
-              "pct_of_responders": 46.1,
+              "count": 382,
+              "pct_of_responders": 50.3,
               "suppressed": false
             },
             "medicare": {
-              "count": 25,
-              "pct_of_responders": 3.8,
+              "count": 28,
+              "pct_of_responders": 3.7,
               "suppressed": false
             },
             "any_public": {
-              "count": 331,
-              "pct_of_responders": 50.0,
+              "count": 412,
+              "pct_of_responders": 54.2,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 287,
-              "pct_of_responders": 43.4,
+              "count": 301,
+              "pct_of_responders": 39.6,
               "suppressed": false
             },
             "medicaid_and_medicare": {
@@ -5606,9 +5692,9 @@
           "disease": "FSHD"
         },
         {
-          "participants": 210,
+          "participants": 209,
           "responders": 198,
-          "no_informative_response": 12,
+          "no_informative_response": 11,
           "categories": [
             {
               "label": "Medicaid",
@@ -5728,66 +5814,66 @@
           "disease": "Pompe"
         },
         {
-          "participants": 524,
-          "responders": 495,
-          "no_informative_response": 29,
+          "participants": 555,
+          "responders": 524,
+          "no_informative_response": 31,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 225,
-              "pct_of_responders": 45.5
+              "count": 240,
+              "pct_of_responders": 45.8
             },
             {
               "label": "Medicare",
-              "count": 54,
+              "count": 57,
               "pct_of_responders": 10.9
             },
             {
               "label": "Private or group health insurance",
-              "count": 231,
-              "pct_of_responders": 46.7
+              "count": 240,
+              "pct_of_responders": 45.8
             },
             {
               "label": "Other",
-              "count": 30,
+              "count": 32,
               "pct_of_responders": 6.1
             },
             {
               "label": "Employer-Sponsored Disability Insurance (incl. categories under 11)",
-              "count": 23,
+              "count": 26,
               "suppressed": false,
-              "pct_of_responders": 4.6
+              "pct_of_responders": 4.9
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 225,
-              "pct_of_responders": 45.5,
+              "count": 240,
+              "pct_of_responders": 45.8,
               "suppressed": false
             },
             "medicare": {
-              "count": 54,
+              "count": 57,
               "pct_of_responders": 10.9,
               "suppressed": false
             },
             "any_public": {
-              "count": 264,
-              "pct_of_responders": 53.3,
+              "count": 282,
+              "pct_of_responders": 53.8,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 231,
-              "pct_of_responders": 46.7,
+              "count": 240,
+              "pct_of_responders": 45.8,
               "suppressed": false
             },
             "medicaid_and_medicare": {
               "count": 21,
-              "pct_of_responders": 4.2,
+              "pct_of_responders": 4.0,
               "suppressed": false
             },
             "uninsured_self_pay": {
-              "count": 0,
-              "pct_of_responders": 0.0,
+              "count": null,
+              "pct_of_responders": null,
               "suppressed": true
             }
           },
@@ -5796,61 +5882,61 @@
       ],
       "by_age_band": [
         {
-          "participants": 1103,
-          "responders": 1056,
-          "no_informative_response": 47,
+          "participants": 1209,
+          "responders": 1151,
+          "no_informative_response": 58,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 497,
-              "pct_of_responders": 47.1
+              "count": 566,
+              "pct_of_responders": 49.2
             },
             {
               "label": "Medicare",
-              "count": 14,
-              "pct_of_responders": 1.3
+              "count": 19,
+              "pct_of_responders": 1.7
             },
             {
               "label": "Private or group health insurance",
-              "count": 479,
-              "pct_of_responders": 45.4
+              "count": 497,
+              "pct_of_responders": 43.2
             },
             {
               "label": "Employer-Sponsored Disability Insurance",
-              "count": 35,
+              "count": 38,
               "pct_of_responders": 3.3
             },
             {
               "label": "Other",
-              "count": 95,
-              "pct_of_responders": 9.0
+              "count": 98,
+              "pct_of_responders": 8.5
             },
             {
               "label": "Veteran's Administration Benefits / Military Insurance (incl. categories under 11)",
-              "count": 18,
+              "count": 22,
               "suppressed": false,
-              "pct_of_responders": 1.7
+              "pct_of_responders": 1.9
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 497,
-              "pct_of_responders": 47.1,
+              "count": 566,
+              "pct_of_responders": 49.2,
               "suppressed": false
             },
             "medicare": {
-              "count": 14,
-              "pct_of_responders": 1.3,
+              "count": 19,
+              "pct_of_responders": 1.7,
               "suppressed": false
             },
             "any_public": {
-              "count": 518,
-              "pct_of_responders": 49.1,
+              "count": 593,
+              "pct_of_responders": 51.5,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 479,
-              "pct_of_responders": 45.4,
+              "count": 497,
+              "pct_of_responders": 43.2,
               "suppressed": false
             },
             "medicaid_and_medicare": {
@@ -5867,136 +5953,136 @@
           "band": "Under 19"
         },
         {
-          "participants": 1470,
-          "responders": 1395,
-          "no_informative_response": 75,
+          "participants": 1605,
+          "responders": 1514,
+          "no_informative_response": 91,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 206,
-              "pct_of_responders": 14.8
+              "count": 245,
+              "pct_of_responders": 16.2
             },
             {
               "label": "Medicare",
-              "count": 437,
-              "pct_of_responders": 31.3
+              "count": 459,
+              "pct_of_responders": 30.3
             },
             {
               "label": "Private or group health insurance",
-              "count": 736,
-              "pct_of_responders": 52.8
+              "count": 786,
+              "pct_of_responders": 51.9
             },
             {
               "label": "Employer-Sponsored Disability Insurance",
-              "count": 32,
-              "pct_of_responders": 2.3
+              "count": 42,
+              "pct_of_responders": 2.8
             },
             {
               "label": "Veteran's Administration Benefits / Military Insurance",
-              "count": 23,
-              "pct_of_responders": 1.6
+              "count": 25,
+              "pct_of_responders": 1.7
             },
             {
               "label": "No Insurance/Self-pay",
-              "count": 16,
-              "pct_of_responders": 1.1
+              "count": 20,
+              "pct_of_responders": 1.3
             },
             {
               "label": "Other",
-              "count": 124,
-              "pct_of_responders": 8.9
+              "count": 125,
+              "pct_of_responders": 8.3
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 206,
-              "pct_of_responders": 14.8,
+              "count": 245,
+              "pct_of_responders": 16.2,
               "suppressed": false
             },
             "medicare": {
-              "count": 437,
-              "pct_of_responders": 31.3,
+              "count": 459,
+              "pct_of_responders": 30.3,
               "suppressed": false
             },
             "any_public": {
-              "count": 606,
-              "pct_of_responders": 43.4,
+              "count": 669,
+              "pct_of_responders": 44.2,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 736,
-              "pct_of_responders": 52.8,
+              "count": 786,
+              "pct_of_responders": 51.9,
               "suppressed": false
             },
             "medicaid_and_medicare": {
               "count": 58,
-              "pct_of_responders": 4.2,
+              "pct_of_responders": 3.8,
               "suppressed": false
             },
             "uninsured_self_pay": {
-              "count": 16,
-              "pct_of_responders": 1.1,
+              "count": 20,
+              "pct_of_responders": 1.3,
               "suppressed": false
             }
           },
           "band": "19-64"
         },
         {
-          "participants": 871,
-          "responders": 849,
-          "no_informative_response": 22,
+          "participants": 929,
+          "responders": 905,
+          "no_informative_response": 24,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 32,
-              "pct_of_responders": 3.8
+              "count": 35,
+              "pct_of_responders": 3.9
             },
             {
               "label": "Medicare",
-              "count": 716,
-              "pct_of_responders": 84.3
+              "count": 766,
+              "pct_of_responders": 84.6
             },
             {
               "label": "Private or group health insurance",
-              "count": 205,
-              "pct_of_responders": 24.1
+              "count": 213,
+              "pct_of_responders": 23.5
             },
             {
               "label": "Other",
-              "count": 37,
-              "pct_of_responders": 4.4
+              "count": 38,
+              "pct_of_responders": 4.2
             },
             {
               "label": "Veteran's Administration Benefits / Military Insurance (incl. categories under 11)",
-              "count": 19,
+              "count": 25,
               "suppressed": false,
-              "pct_of_responders": 2.2
+              "pct_of_responders": 2.8
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 32,
-              "pct_of_responders": 3.8,
+              "count": 35,
+              "pct_of_responders": 3.9,
               "suppressed": false
             },
             "medicare": {
-              "count": 716,
-              "pct_of_responders": 84.3,
+              "count": 766,
+              "pct_of_responders": 84.6,
               "suppressed": false
             },
             "any_public": {
-              "count": 731,
-              "pct_of_responders": 86.1,
+              "count": 785,
+              "pct_of_responders": 86.7,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 205,
-              "pct_of_responders": 24.1,
+              "count": 213,
+              "pct_of_responders": 23.5,
               "suppressed": false
             },
             "medicaid_and_medicare": {
               "count": 20,
-              "pct_of_responders": 2.4,
+              "pct_of_responders": 2.2,
               "suppressed": false
             },
             "uninsured_self_pay": {
@@ -6010,75 +6096,75 @@
       ],
       "by_group": [
         {
-          "participants": 3444,
-          "responders": 3300,
-          "no_informative_response": 144,
+          "participants": 3743,
+          "responders": 3570,
+          "no_informative_response": 173,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 735,
-              "pct_of_responders": 22.3
+              "count": 846,
+              "pct_of_responders": 23.7
             },
             {
               "label": "Medicare",
-              "count": 1167,
-              "pct_of_responders": 35.4
+              "count": 1244,
+              "pct_of_responders": 34.8
             },
             {
               "label": "Private or group health insurance",
-              "count": 1420,
-              "pct_of_responders": 43.0
+              "count": 1496,
+              "pct_of_responders": 41.9
             },
             {
               "label": "Employer-Sponsored Disability Insurance",
-              "count": 69,
-              "pct_of_responders": 2.1
+              "count": 82,
+              "pct_of_responders": 2.3
             },
             {
               "label": "Veteran's Administration Benefits / Military Insurance",
-              "count": 50,
-              "pct_of_responders": 1.5
+              "count": 61,
+              "pct_of_responders": 1.7
             },
             {
               "label": "No Insurance/Self-pay",
-              "count": 24,
-              "pct_of_responders": 0.7
+              "count": 29,
+              "pct_of_responders": 0.8
             },
             {
               "label": "Other",
-              "count": 256,
-              "pct_of_responders": 7.8
+              "count": 261,
+              "pct_of_responders": 7.3
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 735,
-              "pct_of_responders": 22.3,
+              "count": 846,
+              "pct_of_responders": 23.7,
               "suppressed": false
             },
             "medicare": {
-              "count": 1167,
-              "pct_of_responders": 35.4,
+              "count": 1244,
+              "pct_of_responders": 34.8,
               "suppressed": false
             },
             "any_public": {
-              "count": 1855,
-              "pct_of_responders": 56.2,
+              "count": 2047,
+              "pct_of_responders": 57.3,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 1420,
-              "pct_of_responders": 43.0,
+              "count": 1496,
+              "pct_of_responders": 41.9,
               "suppressed": false
             },
             "medicaid_and_medicare": {
               "count": 83,
-              "pct_of_responders": 2.5,
+              "pct_of_responders": 2.3,
               "suppressed": false
             },
             "uninsured_self_pay": {
-              "count": 24,
-              "pct_of_responders": 0.7,
+              "count": 29,
+              "pct_of_responders": 0.8,
               "suppressed": false
             }
           },
@@ -6086,66 +6172,66 @@
           "definition": "Every participant in the cohort, all seven disease types"
         },
         {
-          "participants": 1792,
-          "responders": 1711,
-          "no_informative_response": 81,
+          "participants": 1957,
+          "responders": 1857,
+          "no_informative_response": 100,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 652,
-              "pct_of_responders": 38.1
+              "count": 760,
+              "pct_of_responders": 40.9
             },
             {
               "label": "Medicare",
-              "count": 248,
-              "pct_of_responders": 14.5
+              "count": 254,
+              "pct_of_responders": 13.7
             },
             {
               "label": "Private or group health insurance",
-              "count": 795,
-              "pct_of_responders": 46.5
+              "count": 819,
+              "pct_of_responders": 44.1
             },
             {
               "label": "Employer-Sponsored Disability Insurance",
-              "count": 47,
-              "pct_of_responders": 2.7
+              "count": 58,
+              "pct_of_responders": 3.1
             },
             {
               "label": "Other",
-              "count": 135,
-              "pct_of_responders": 7.9
+              "count": 139,
+              "pct_of_responders": 7.5
             },
             {
               "label": "Veteran's Administration Benefits / Military Insurance (incl. categories under 11)",
-              "count": 30,
+              "count": 35,
               "suppressed": false,
               "pct_of_responders": 1.8
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 652,
-              "pct_of_responders": 38.1,
+              "count": 760,
+              "pct_of_responders": 40.9,
               "suppressed": false
             },
             "medicare": {
-              "count": 248,
-              "pct_of_responders": 14.5,
+              "count": 254,
+              "pct_of_responders": 13.7,
               "suppressed": false
             },
             "any_public": {
-              "count": 871,
-              "pct_of_responders": 50.9,
+              "count": 986,
+              "pct_of_responders": 53.1,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 795,
-              "pct_of_responders": 46.5,
+              "count": 819,
+              "pct_of_responders": 44.1,
               "suppressed": false
             },
             "medicaid_and_medicare": {
               "count": 49,
-              "pct_of_responders": 2.9,
+              "pct_of_responders": 2.6,
               "suppressed": false
             },
             "uninsured_self_pay": {
@@ -6158,66 +6244,66 @@
           "definition": "All disease types except ALS (DMD, BMD, LGMD, FSHD, SMA, Pompe)"
         },
         {
-          "participants": 1361,
-          "responders": 1301,
-          "no_informative_response": 60,
+          "participants": 1527,
+          "responders": 1447,
+          "no_informative_response": 80,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 576,
-              "pct_of_responders": 44.3
+              "count": 684,
+              "pct_of_responders": 47.3
             },
             {
               "label": "Medicare",
-              "count": 104,
-              "pct_of_responders": 8.0
+              "count": 110,
+              "pct_of_responders": 7.6
             },
             {
               "label": "Private or group health insurance",
-              "count": 593,
-              "pct_of_responders": 45.6
+              "count": 617,
+              "pct_of_responders": 42.6
             },
             {
               "label": "Employer-Sponsored Disability Insurance",
-              "count": 39,
-              "pct_of_responders": 3.0
+              "count": 50,
+              "pct_of_responders": 3.5
             },
             {
               "label": "Other",
-              "count": 107,
-              "pct_of_responders": 8.2
+              "count": 111,
+              "pct_of_responders": 7.7
             },
             {
               "label": "Veteran's Administration Benefits / Military Insurance (incl. categories under 11)",
-              "count": 20,
+              "count": 25,
               "suppressed": false,
-              "pct_of_responders": 1.6
+              "pct_of_responders": 1.8
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 576,
-              "pct_of_responders": 44.3,
+              "count": 684,
+              "pct_of_responders": 47.3,
               "suppressed": false
             },
             "medicare": {
-              "count": 104,
-              "pct_of_responders": 8.0,
+              "count": 110,
+              "pct_of_responders": 7.6,
               "suppressed": false
             },
             "any_public": {
-              "count": 660,
-              "pct_of_responders": 50.7,
+              "count": 775,
+              "pct_of_responders": 53.6,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 593,
-              "pct_of_responders": 45.6,
+              "count": 617,
+              "pct_of_responders": 42.6,
               "suppressed": false
             },
             "medicaid_and_medicare": {
               "count": 33,
-              "pct_of_responders": 2.5,
+              "pct_of_responders": 2.3,
               "suppressed": false
             },
             "uninsured_self_pay": {
@@ -6230,75 +6316,75 @@
           "definition": "The predominantly pediatric-onset conditions (DMD, BMD, SMA)"
         },
         {
-          "participants": 1652,
-          "responders": 1589,
-          "no_informative_response": 63,
+          "participants": 1786,
+          "responders": 1713,
+          "no_informative_response": 73,
           "categories": [
             {
               "label": "Medicaid",
-              "count": 83,
-              "pct_of_responders": 5.2
+              "count": 86,
+              "pct_of_responders": 5.0
             },
             {
               "label": "Medicare",
-              "count": 919,
+              "count": 990,
               "pct_of_responders": 57.8
             },
             {
               "label": "Private or group health insurance",
-              "count": 625,
-              "pct_of_responders": 39.3
+              "count": 677,
+              "pct_of_responders": 39.5
             },
             {
               "label": "Employer-Sponsored Disability Insurance",
-              "count": 22,
+              "count": 24,
               "pct_of_responders": 1.4
             },
             {
               "label": "Veteran's Administration Benefits / Military Insurance",
-              "count": 28,
-              "pct_of_responders": 1.8
+              "count": 36,
+              "pct_of_responders": 2.1
             },
             {
               "label": "No Insurance/Self-pay",
-              "count": 16,
-              "pct_of_responders": 1.0
+              "count": 19,
+              "pct_of_responders": 1.1
             },
             {
               "label": "Other",
-              "count": 121,
-              "pct_of_responders": 7.6
+              "count": 122,
+              "pct_of_responders": 7.1
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 83,
-              "pct_of_responders": 5.2,
+              "count": 86,
+              "pct_of_responders": 5.0,
               "suppressed": false
             },
             "medicare": {
-              "count": 919,
+              "count": 990,
               "pct_of_responders": 57.8,
               "suppressed": false
             },
             "any_public": {
-              "count": 984,
+              "count": 1061,
               "pct_of_responders": 61.9,
               "suppressed": false
             },
             "private_or_group": {
-              "count": 625,
-              "pct_of_responders": 39.3,
+              "count": 677,
+              "pct_of_responders": 39.5,
               "suppressed": false
             },
             "medicaid_and_medicare": {
               "count": 34,
-              "pct_of_responders": 2.1,
+              "pct_of_responders": 2.0,
               "suppressed": false
             },
             "uninsured_self_pay": {
-              "count": 16,
-              "pct_of_responders": 1.0,
+              "count": 19,
+              "pct_of_responders": 1.1,
               "suppressed": false
             }
           },
@@ -6312,24 +6398,24 @@
       "age_at_diagnosis": [
         {
           "disease": "ALS",
-          "n": 1616,
-          "mean": 62.9,
-          "median": 63.3,
+          "n": 1751,
+          "mean": 62.6,
+          "median": 63.1,
           "min": 20.9,
           "max": 92.9
         },
         {
           "disease": "BMD",
-          "n": 141,
-          "mean": 11.5,
-          "median": 8.1,
+          "n": 161,
+          "mean": 10.9,
+          "median": 8.0,
           "min": 0.0,
           "max": 57.5
         },
         {
           "disease": "DMD",
-          "n": 649,
-          "mean": 5.4,
+          "n": 755,
+          "mean": 5.3,
           "median": 5.0,
           "min": 0.0,
           "max": 57.1
@@ -6344,17 +6430,17 @@
         },
         {
           "disease": "LGMD",
-          "n": 195,
-          "mean": 31.6,
-          "median": 30.6,
+          "n": 194,
+          "mean": 31.5,
+          "median": 30.1,
           "min": 0.0,
           "max": 79.7
         },
         {
           "disease": "SMA",
-          "n": 461,
+          "n": 487,
           "mean": 4.2,
-          "median": 1.0,
+          "median": 1.1,
           "min": 0.0,
           "max": 61.0
         }
@@ -6363,29 +6449,29 @@
         {
           "disease": "DMD",
           "field": "dmdgntcf",
-          "answered": 666,
-          "confirmed": 659,
-          "pct": 98.9
+          "answered": 772,
+          "confirmed": 760,
+          "pct": 98.4
         },
         {
           "disease": "BMD",
           "field": "bmdgntcf",
-          "answered": 140,
-          "confirmed": 128,
-          "pct": 91.4
+          "answered": 162,
+          "confirmed": 149,
+          "pct": 92.0
         },
         {
           "disease": "SMA",
           "field": "smadgcnf",
-          "answered": 509,
-          "confirmed": 493,
-          "pct": 96.9
+          "answered": 536,
+          "confirmed": 520,
+          "pct": 97.0
         },
         {
           "disease": "LGMD",
           "field": "lggntcf",
-          "answered": 206,
-          "confirmed": 197,
+          "answered": 205,
+          "confirmed": 196,
           "pct": 95.6
         },
         {
