@@ -91,10 +91,11 @@ if gt:
         for t in dinfo.get("treatments", []):
             gt_rows.append({
                 "Disease": disease,
-                "Category": t["category"],
+                "Category": t.get("category", ""),
                 "Treatment": t["label"],
-                "Participants": t["patients"],
-                "Records": t["records"],
+                # None = fewer than 11, pooled or suppressed
+                "Participants": t.get("patients") if t.get("patients") is not None else "suppressed",
+                "Records": t.get("records", ""),
             })
     gt_df = pd.DataFrame(gt_rows)
     st.dataframe(gt_df, use_container_width=True, hide_index=True)

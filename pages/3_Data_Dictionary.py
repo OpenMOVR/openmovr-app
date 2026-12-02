@@ -331,6 +331,27 @@ if active_filters:
 # ---------------------------------------------------------------------------
 st.markdown("---")
 st.subheader("Fields")
+if DataDictionaryAPI.has_coverage():
+    _cm = DataDictionaryAPI.get_coverage_metadata()
+    st.markdown(
+        """
+        <div style='background-color:#eef1fb; border-left:4px solid #485cc7;
+        padding:10px 14px; border-radius:0 4px 4px 0; font-size:0.9em; margin-bottom:0.75rem;'>
+        <strong>Two different questions.</strong> <em>On form</em> is what the MDA data
+        dictionary says: which disease's form a field belongs to. <em>Data present</em>
+        is what the data holds: the share of that disease's participants with at least
+        one recorded value. They do not always agree. Choosing a disease shows fields
+        that are on its form <em>or</em> have data for it, so a field such as current
+        ambulatory status (<code>curramb</code>), marked for Pompe only but recorded for
+        every disease, is no longer hidden.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.caption(
+        f"Data present is computed from the data extract with cutoff "
+        f"{_cm.get('data_cutoff_date', 'n/a')}. 'Unknown' counts as a recorded value."
+    )
 
 if filtered_df.empty:
     st.warning("No fields match the current filters.")
@@ -344,6 +365,10 @@ else:
         invalid_count = (~filtered_df["Valid"]).sum() if "Valid" in filtered_df.columns else 0
     else:
         invalid_count = 0
+
+    # Observed coverage from the snapshot: what the data holds, beside what the
+    # dictionary says the form holds.
+    filtered_df = DataDictionaryAPI.add_coverage_columns(filtered_df, selected_disease)
 
     # Count required fields
     required_count = filtered_df["Required"].sum() if "Required" in filtered_df.columns else 0
@@ -370,17 +395,24 @@ else:
             st.warning(f"Found {invalid_count} fields that may be incorrectly marked for {selected_disease}")
 
     with col_calc:
-        # Completeness calculation button
-        calc_completeness = st.button(
-            "Calculate Completeness %",
-            key="dd_calc_complete",
-            help="Calculate % of participants with data for each field (may take a moment)"
-        )
+        # The precomputed coverage snapshot replaces the live calculation. The
+        # button needs participant-level parquet files, which only exist in a
+        # local install, so it is offered only when the snapshot is missing.
+        if DataDictionaryAPI.has_coverage():
+            calc_completeness = False
+        else:
+            calc_completeness = st.button(
+                "Calculate Completeness %",
+                key="dd_calc_complete",
+                help="Calculate % of participants with data for each field (may take a moment)"
+            )
 
     # Prepare display dataframe
     display_cols = ["Field Name", "Description", "Clinical Domain", "File/Form", "Excel Tab", "Field Type", "Required"]
     if selected_disease != "All":
-        display_cols.extend(["Valid", "Validity Note"])
+        display_cols.extend(["On form", "Data present", "Note", "Valid", "Validity Note"])
+    else:
+        display_cols.append("Diseases with data")
     available_cols = [c for c in display_cols if c in filtered_df.columns]
     display_df = filtered_df[available_cols].head(100).copy()
 
@@ -511,8 +543,26 @@ if not filtered_df.empty and "Field Name" in filtered_df.columns:
                         st.markdown("**Numeric Ranges**")
                         st.write(numeric_ranges)
 
-                    # Disease applicability
-                    disease_info = detail.get("diseases", {})
+                    # Per-disease: on the form, and data present
+                    cov = detail.get("coverage", {})
+                    if cov:
+                        st.markdown("**By disease: on the form, and data present**")
+                        static_table(pd.DataFrame([
+                            {
+                                "Disease": d,
+                                "On form": "Yes" if v.get("on_form") else "No",
+                                "Data present": DataDictionaryAPI._fmt_pct(v),
+                            }
+                            for d, v in cov.items()
+                        ]))
+                        st.caption(
+                            "Data present = share of the disease's participants with "
+                            "at least one recorded value, at any visit."
+                        )
+
+                    # Disease applicability (dictionary flags), shown only when
+                    # there is no coverage snapshot to show the fuller picture
+                    disease_info = detail.get("diseases", {}) if not cov else {}
                     if disease_info:
                         st.markdown("**Disease Applicability**")
                         disease_badges = []

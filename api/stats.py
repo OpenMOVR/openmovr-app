@@ -115,6 +115,21 @@ class StatsAPI:
         """Get the study-wide health insurance breakdown."""
         return cls.get_community_profile().get('health_insurance', {})
 
+    AMBULATORY_PATH = Path(__file__).parent.parent / "stats" / "ambulatory_snapshot.json"
+
+    @classmethod
+    def get_ambulatory_profile(cls) -> Dict[str, Any]:
+        """Get ambulatory status by disease.
+
+        Produced in movr-clinical-analytics by
+        scripts/openmovr/generate_ambulatory_snapshot.py and copied here by
+        scripts/openmovr/export_to_app.py. Returns {} if the file is absent.
+        """
+        if not cls.AMBULATORY_PATH.exists():
+            return {}
+        with open(cls.AMBULATORY_PATH, 'r') as f:
+            return json.load(f)
+
     @classmethod
     def get_total_patients(cls) -> int:
         """Get total patient count."""

@@ -262,130 +262,10 @@
         "lgmd_type": "LGMD Type 2 (Recessive)"
       },
       {
-        "subtype": "LGMD1B (LMNA/Lamin A/C)",
-        "patients": 10,
-        "percentage": 4.8,
-        "lgmd_type": "LGMD Type 1 (Dominant)"
-      },
-      {
-        "subtype": "LGMD1A (MYOT/Myotilin)",
-        "patients": 9,
-        "percentage": 4.3,
-        "lgmd_type": "LGMD Type 1 (Dominant)"
-      },
-      {
-        "subtype": "LGMD2C (SGCG/Gamma-Sarcoglycan)",
-        "patients": 7,
-        "percentage": 3.3,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD2T (GMPPB/GDP-mannose pyrophosphorylase B)",
-        "patients": 7,
-        "percentage": 3.3,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD1I (CAPN3/Calpain-3)",
-        "patients": 5,
-        "percentage": 2.4,
-        "lgmd_type": "LGMD Type 1 (Dominant)"
-      },
-      {
-        "subtype": "LGMD2E (SGCB/Beta-Sarcoglycan)",
-        "patients": 5,
-        "percentage": 2.4,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD2D (SGCA/Alpha-Sarcoglycan)",
-        "patients": 4,
-        "percentage": 1.9,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD2S (TRAPPC11/transport protein particle complex 11)",
-        "patients": 3,
-        "percentage": 1.4,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD1F (TNPO3/Transportin 3)",
-        "patients": 3,
-        "percentage": 1.4,
-        "lgmd_type": "LGMD Type 1 (Dominant)"
-      },
-      {
-        "subtype": "LGMD1G (HNRNPDL/Heterogeneous nuclear ribonucleoprotein D-like)",
-        "patients": 2,
-        "percentage": 1.0,
-        "lgmd_type": "LGMD Type 1 (Dominant)"
-      },
-      {
-        "subtype": "LGMD1D (DNAJB6/HSP40)",
-        "patients": 2,
-        "percentage": 1.0,
-        "lgmd_type": "LGMD Type 1 (Dominant)"
-      },
-      {
-        "subtype": "LGMD2M (FKTN/Fukutin)",
-        "patients": 2,
-        "percentage": 1.0,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD2R (DES/Desmin)",
-        "patients": 2,
-        "percentage": 1.0,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD2N (POMT2/Protein-O-mannosyl transferase 2)",
-        "patients": 2,
-        "percentage": 1.0,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD2K (POMT1/Protein-O-mannosyl transferase 1)",
-        "patients": 2,
-        "percentage": 1.0,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD1C (CAV3/Caveolin-3)",
-        "patients": 1,
-        "percentage": 0.5,
-        "lgmd_type": "LGMD Type 1 (Dominant)"
-      },
-      {
-        "subtype": "LGMD2Y (TOR1AIP1/torsin 1A interaction protein 1)",
-        "patients": 1,
-        "percentage": 0.5,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD2U (ISPD/Isoprenoid synthase domain)",
-        "patients": 1,
-        "percentage": 0.5,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD2Q (PLEC1/Plectin)",
-        "patients": 1,
-        "percentage": 0.5,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
-      },
-      {
-        "subtype": "LGMD1E (DES/Desmin)",
-        "patients": 1,
-        "percentage": 0.5,
-        "lgmd_type": "LGMD Type 1 (Dominant)"
-      },
-      {
-        "subtype": "LGMD2G (TCAP/Telethonin)",
-        "patients": 1,
-        "percentage": 0.5,
-        "lgmd_type": "LGMD Type 2 (Recessive)"
+        "subtype": "Suppressed (combined small categories)",
+        "patients": 71,
+        "suppressed": true,
+        "percentage": 34.2
       }
     ],
     "all_subtypes": [
@@ -523,8 +403,7 @@
     "gender": {
       "distribution": {
         "Female": 109,
-        "Male": 100,
-        "Unspecified": 1
+        "Male (incl. categories under 11)": 101
       },
       "total": 210
     },
@@ -532,13 +411,7 @@
       "distribution": {
         "White": 155,
         "Black or African American": 21,
-        "Unknown": 9,
-        "Other": 9,
-        "Asian": 6,
-        "Not Reported": 6,
-        "American Indian / Alaska Native,White": 2,
-        "American Indian / Alaska Native,Black or African American,White": 1,
-        "American Indian / Alaska Native": 1
+        "Suppressed (combined small categories)": 34
       },
       "total": 210
     }
@@ -642,10 +515,7 @@
     "genetic_confirmation": {
       "distribution": {
         "Yes \u2013 Laboratory confirmation": 188,
-        "Yes \u2013 In a family member": 9,
-        "Attempted but unable to find mutation": 6,
-        "Unknown": 4,
-        "No": 3
+        "Suppressed (combined small categories)": 22
       },
       "confirmed_count": 197,
       "confirmed_percentage": 93.8
@@ -657,8 +527,7 @@
       "distribution": {
         "Yes": 114,
         "No": 56,
-        "Unknown": 38,
-        "": 2
+        "Unknown (incl. categories under 11)": 40
       }
     },
     "family_history": {
@@ -675,11 +544,7 @@
         "Other": 65,
         "Foot drop": 15,
         "Motor Delay": 14,
-        "Shortness of breath": 8,
-        "Scapular winging": 6,
-        "Limb contractures": 6,
-        "Trouble swallowing": 5,
-        "Scoliosis": 1
+        "Suppressed (combined small categories)": 26
       }
     }
   },
@@ -695,28 +560,19 @@
     "by_subtype": {
       "LGMD2A (CAPN3/Calpain-3)": {
         "Ambulatory with difficulty": 14,
-        "Ambulatory without difficulty": 8,
-        "Not ambulatory": 7
+        "Suppressed (combined small categories)": 15
       },
       "LGMD2I (FKRP/Fukutin-related protein)": {
-        "Ambulatory with difficulty": 8,
-        "Not ambulatory": 7,
-        "Ambulatory without difficulty": 5
+        "Suppressed (combined small categories)": 20
       },
       "Undetermined": {
-        "Ambulatory with difficulty": 13,
-        "Not ambulatory": 3,
-        "Ambulatory without difficulty": 2
+        "Ambulatory with difficulty (incl. categories under 11)": 18
       },
       "LGMD2B (DYSF/Dysferlin)": {
-        "Ambulatory with difficulty": 8,
-        "Not ambulatory": 5,
-        "Ambulatory without difficulty": 1
+        "Suppressed (combined small categories)": 14
       },
       "LGMD2J (TTN/Titin)": {
-        "Ambulatory with difficulty": 6,
-        "Not ambulatory": 2,
-        "Ambulatory without difficulty": 2
+        "Suppressed (combined small categories)": null
       }
     }
   },
@@ -752,182 +608,218 @@
       {
         "id": "1072",
         "name": "Louisiana State University Health Science Center",
-        "patients": 10
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1239",
         "name": "Carle Neuroscience Institute, Carle Foundation Hospital",
-        "patients": 9
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1411",
         "name": "Nemours Children's Hospital",
-        "patients": 9
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1254",
         "name": "University of Miami Kessenich Family Center",
-        "patients": 8
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1149",
         "name": "Ohio State University Wexner Medical Center",
-        "patients": 8
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1100",
         "name": "University of Missouri",
-        "patients": 7
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1383",
         "name": "Hospital for Special Care",
-        "patients": 7
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1162",
         "name": "Penn State Health",
-        "patients": 6
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1448",
         "name": "Yale University School of Medicine",
-        "patients": 6
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1021",
         "name": "Rady Children's Hospital- San Diego",
-        "patients": 5
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1430",
         "name": "Temple University Hospital",
-        "patients": 5
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1405",
         "name": "Children's Hospital Los Angeles",
-        "patients": 4
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1225",
         "name": "Children's Hospital of Wisconsin",
-        "patients": 4
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1234",
         "name": "University of Puerto Rico Medical Sciences",
-        "patients": 4
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1185",
         "name": "Vanderbilt University Medical Center",
-        "patients": 4
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1095",
         "name": "University of Minnesota",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "9001",
         "name": "Arkansas Children's Research Institute",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1433",
         "name": "University of Louisville (Pediatrics)",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1438",
         "name": "UCLA",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1226",
         "name": "Medical College of Wisconsin",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "9000",
         "name": "Idaho Physical Medicine & Rehabilitation",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1434",
         "name": "Children's Hospital of the King's Daughters",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1418",
         "name": "Beaumont Health, Royal Oak",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1347",
         "name": "UCSF Benioff Children's Hospital",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1165",
         "name": "Children's Hospital of Philadelphia",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1408",
         "name": "American Family Children Hospital",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1402",
         "name": "Le Bonheur Children's Hospital",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1259",
         "name": "Cook Children's Medical Center",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1449",
         "name": "UF Health Pediatrics",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1341",
         "name": "Southern Illinois University of Medicine",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1098",
         "name": "University of Mississippi Medical Center",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1109",
         "name": "Dartmouth-Hitchcock Medical Center",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1114",
         "name": "Rutgers New Jersey Medical School",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1298",
         "name": "Essentia Health of Duluth",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1378",
         "name": "Child Neurology Consultants of Austin",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1446",
         "name": "Geisinger Medical Center",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       }
     ]
   },

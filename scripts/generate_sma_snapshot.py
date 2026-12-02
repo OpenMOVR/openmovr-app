@@ -22,6 +22,7 @@ import numpy as np
 
 # Add src to Python path
 sys.path.insert(0, str(Path(__file__).parent.parent))
+from utils.suppression import pool_small, pool_small_rows, enforce_min_cell  # noqa: E402
 
 from src.analytics.cohorts import get_disease_cohort
 
@@ -60,16 +61,12 @@ def _suppress(count: int) -> dict:
 
 
 def _suppress_distribution(dist: dict, min_cell: int = SMALL_CELL) -> dict:
-    suppressed_total = 0
-    cleaned = {}
-    for label, count in dist.items():
-        if count < min_cell:
-            suppressed_total += count
-        else:
-            cleaned[label] = int(count)
-    if suppressed_total > 0:
-        cleaned["Suppressed (n<11)"] = int(suppressed_total)
-    return cleaned
+    """Pool small categories without publishing a count below min_cell.
+
+    See utils/suppression.py: a pooled bucket below min_cell, or one holding a
+    single category, used to publish exactly the count it was meant to hide.
+    """
+    return pool_small({k: int(v) for k, v in dist.items()}, min_cell)
 
 
 # ---------------------------------------------------------------------------
@@ -817,7 +814,7 @@ def generate_sma_snapshot() -> dict:
 def save_snapshot(snapshot: dict, output_path: Path):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w") as f:
-        json.dump(snapshot, f, indent=2, default=str)
+        json.dump(enforce_min_cell(json.loads(json.dumps(snapshot, default=str))), f, indent=2)
     print(f"\nSnapshot saved to: {output_path}")
 
 

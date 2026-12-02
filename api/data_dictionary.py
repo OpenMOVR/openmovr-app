@@ -18,6 +18,12 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from src.data_processing.data_dictionary import DataDictionary
 
 CURATED_SNAPSHOT_PATH = Path(__file__).parent.parent / "stats" / "curated_dictionary.json"
+# Produced in movr-clinical-analytics (scripts/openmovr/generate_field_coverage.py)
+# and copied here by scripts/openmovr/export_to_app.py.
+FIELD_COVERAGE_PATH = Path(__file__).parent.parent / "stats" / "field_coverage.json"
+
+# Coverage statuses that mean "this disease's participants have data in this field".
+_HAS_DATA = {"ok", "data_not_on_form"}
 
 
 # Known mislabeled fields - marked for wrong disease in data dictionary
@@ -260,11 +266,15 @@ class DataDictionaryAPI:
             if "Excel Tab" in df.columns:
                 df = df[df["Excel Tab"] == excel_tab_filter]
 
-        # Apply disease filter
+        # Apply disease filter. A field belongs to a disease if the dictionary
+        # marks it for that disease OR that disease's participants have data in
+        # it. The dictionary flags alone miss fields such as curramb (current
+        # ambulatory status), marked for Pompe only but recorded for every disease.
         if disease_filter and disease_filter != "All":
             if disease_filter in df.columns:
-                # Disease column has "Yes" for applicable fields
-                df = df[df[disease_filter] == "Yes"]
+                on_form = df[disease_filter] == "Yes"
+                has_data = cls._coverage_mask(df, disease_filter)
+                df = df[on_form | has_data]
 
         # Apply field type filter
         if field_type_filter and field_type_filter != "All":
@@ -277,6 +287,98 @@ class DataDictionaryAPI:
                 df = df[df["Clinical Domain"] == clinical_domain_filter]
 
         return df
+
+    # ------------------------------------------------------------------
+    # Field coverage (observed data, from the coverage snapshot)
+    # ------------------------------------------------------------------
+
+    _coverage: Optional[dict] = None
+    _coverage_index: Optional[dict] = None
+
+    @classmethod
+    def _load_coverage(cls) -> dict:
+        if cls._coverage is None:
+            if FIELD_COVERAGE_PATH.exists():
+                with open(FIELD_COVERAGE_PATH) as f:
+                    cls._coverage = json.load(f)
+            else:
+                cls._coverage = {}
+            cls._coverage_index = {
+                (e["field_name"], e["file_form"], e["excel_tab"]): e["coverage"]
+                for e in cls._coverage.get("fields", [])
+            }
+        return cls._coverage
+
+    @classmethod
+    def has_coverage(cls) -> bool:
+        return bool(cls._load_coverage())
+
+    @classmethod
+    def get_coverage_metadata(cls) -> dict:
+        return cls._load_coverage().get("metadata", {})
+
+    @classmethod
+    def get_coverage_summary(cls) -> dict:
+        return cls._load_coverage().get("summary", {})
+
+    @classmethod
+    def get_field_coverage(cls, field_name: str, file_form: str, excel_tab: str) -> dict:
+        """Per-disease {on_form, pct, status} for one field, or {}."""
+        cls._load_coverage()
+        return (cls._coverage_index or {}).get((field_name, file_form, excel_tab), {})
+
+    @classmethod
+    def _coverage_for_row(cls, row) -> dict:
+        return cls.get_field_coverage(
+            row.get("Field Name"), row.get("File/Form"), row.get("Excel Tab"))
+
+    @classmethod
+    def _coverage_mask(cls, df: pd.DataFrame, disease: str) -> pd.Series:
+        if not cls.has_coverage() or df.empty:
+            return pd.Series(False, index=df.index)
+        return df.apply(
+            lambda r: cls._coverage_for_row(r).get(disease, {}).get("status") in _HAS_DATA,
+            axis=1,
+        )
+
+    @classmethod
+    def add_coverage_columns(cls, df: pd.DataFrame, disease: Optional[str]) -> pd.DataFrame:
+        """
+        Add observed-coverage columns.
+
+        With a disease selected: 'On form' (dictionary flag), 'Data present'
+        (% of that disease's participants with any value) and 'Note' where the
+        two disagree. With no disease: 'Diseases with data'.
+        """
+        if not cls.has_coverage() or df.empty:
+            return df
+        df = df.copy()
+        cov = df.apply(cls._coverage_for_row, axis=1)
+        if disease and disease != "All":
+            c = cov.apply(lambda x: x.get(disease, {}))
+            df["On form"] = c.apply(lambda x: "Yes" if x.get("on_form") else "No")
+            df["Data present"] = c.apply(cls._fmt_pct)
+            df["Note"] = c.apply(lambda x: {
+                "data_not_on_form": "Has data, but the dictionary does not mark it for this disease",
+                "on_form_no_data": "On the form, never recorded",
+                "suppressed": "Recorded for fewer than 11 participants",
+                "not_in_extract": "Not in the data extract",
+            }.get(x.get("status"), ""))
+        else:
+            df["Diseases with data"] = cov.apply(
+                lambda x: ", ".join(d for d, v in x.items() if v.get("status") in _HAS_DATA))
+        return df
+
+    @staticmethod
+    def _fmt_pct(x: dict) -> str:
+        if not x:
+            return ""
+        if x.get("status") == "suppressed":
+            return "<11 participants"
+        if x.get("status") == "not_in_extract":
+            return "n/a"
+        p = x.get("pct")
+        return f"{p:.1f}%" if p is not None else ""
 
     @classmethod
     def get_field_detail(cls, field_name: str) -> Dict[str, Any]:
@@ -315,6 +417,9 @@ class DataDictionaryAPI:
         ]:
             if col in row.index:
                 detail[col] = row[col] if pd.notna(row[col]) else ""
+
+        detail["coverage"] = cls.get_field_coverage(
+            row.get("Field Name"), row.get("File/Form"), row.get("Excel Tab"))
 
         # Disease applicability
         diseases = cls.get_diseases()

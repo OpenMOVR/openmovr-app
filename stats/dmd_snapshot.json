@@ -15,8 +15,7 @@
       "distribution": {
         "Yes - Laboratory confirmation": 642,
         "Unknown": 19,
-        "Yes - In a family member": 17,
-        "Suppressed (n<11)": 10
+        "Yes - In a family member (incl. categories under 11)": 27
       },
       "confirmed_count": 659,
       "confirmed_percentage": 95.8
@@ -685,8 +684,7 @@
       "distribution": {
         "Not ambulatory": 272,
         "Ambulatory with difficulty": 119,
-        "Ambulatory without difficulty": 101,
-        "Suppressed (n<11)": 3
+        "Ambulatory without difficulty (incl. categories under 11)": 104
       },
       "total_reported": 495
     }
@@ -768,9 +766,7 @@
     },
     "gender": {
       "distribution": {
-        "Male": 680,
-        "Female": 7,
-        "Unspecified": 1
+        "Male (incl. categories under 11)": 688
       }
     }
   },
@@ -780,8 +776,7 @@
       "distribution": {
         "Not ambulatory": 273,
         "Ambulatory with difficulty": 119,
-        "Ambulatory without difficulty": 101,
-        "Suppressed (n<11)": 3
+        "Ambulatory without difficulty (incl. categories under 11)": 104
       }
     }
   },
@@ -892,117 +887,140 @@
       {
         "id": "1064",
         "name": "University of Kansas Medical Center",
-        "patients": 10
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1347",
         "name": "UCSF Benioff Children's Hospital",
-        "patients": 9
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1100",
         "name": "University of Missouri",
-        "patients": 7
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1254",
         "name": "University of Miami Kessenich Family Center",
-        "patients": 6
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1021",
         "name": "Rady Children's Hospital- San Diego",
-        "patients": 6
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1063",
         "name": "University of Iowa Hospitals & Clinics",
-        "patients": 6
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1114",
         "name": "Rutgers New Jersey Medical School",
-        "patients": 6
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1048",
         "name": "Georgetown University",
-        "patients": 5
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1448",
         "name": "Yale University School of Medicine",
-        "patients": 5
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1149",
         "name": "Ohio State University Wexner Medical Center",
-        "patients": 4
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1001",
         "name": "University of Alabama at Birmingham",
-        "patients": 4
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1444",
         "name": "Columbia University Medical Center",
-        "patients": 4
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1364",
         "name": "Prevea Health",
-        "patients": 4
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1239",
         "name": "Carle Neuroscience Institute, Carle Foundation Hospital",
-        "patients": 4
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1446",
         "name": "Geisinger Medical Center",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1184",
         "name": "Wesley Neurology Clinic",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1072",
         "name": "Louisiana State University Health Science Center",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1109",
         "name": "Dartmouth-Hitchcock Medical Center",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1226",
         "name": "Medical College of Wisconsin",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1341",
         "name": "Southern Illinois University of Medicine",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1234",
         "name": "University of Puerto Rico Medical Sciences",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1383",
         "name": "Hospital for Special Care",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "9000",
         "name": "Idaho Physical Medicine & Rehabilitation",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       }
     ]
   }

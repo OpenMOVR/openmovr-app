@@ -21,42 +21,22 @@ from components.tables import static_table
 
 
 def _render_enrollment_charts(disease: str):
-    """Render cumulative + monthly enrollment charts for a single disease."""
+    """Render cumulative + quarterly enrollment charts for a single disease."""
+    from components.enrollment import cumulative_chart, new_enrollment_chart, timeline_caption
     try:
         snapshot = StatsAPI.load_snapshot()
     except Exception:
         return
     tl = snapshot.get('enrollment_timeline', {})
-    by_dm = tl.get('by_disease_month', [])
-    ds_data = [r for r in by_dm if r.get('disease') == disease]
-    if not ds_data:
+    if not any(r.get('disease') == disease for r in tl.get('by_disease_quarter', [])):
         return
-
-    df = pd.DataFrame(ds_data)
-    df['month'] = pd.to_datetime(df['month'])
-    df = df.sort_values('month')
-    df['cumulative'] = df['count'].cumsum()
-
-    c1, c2 = st.columns(2)
     ds_key = disease.lower().replace(" ", "_")
+    c1, c2 = st.columns(2)
     with c1:
-        fig = px.line(
-            df, x='month', y='cumulative',
-            title=f'Cumulative {disease} Enrollment',
-            labels={'month': '', 'cumulative': 'Participants'},
-            color_discrete_sequence=['#1E88E5'],
-        )
-        fig.update_layout(height=350)
-        st.plotly_chart(fig, use_container_width=True, key=f"enroll_cumul_{ds_key}")
+        cumulative_chart(tl, disease=disease, height=350, key=f"enroll_cumul_{ds_key}")
     with c2:
-        fig = px.bar(
-            df, x='month', y='count',
-            title=f'Monthly New {disease} Enrollments',
-            labels={'month': '', 'count': 'New Participants'},
-            color_discrete_sequence=['#1E88E5'],
-        )
-        fig.update_layout(height=350)
-        st.plotly_chart(fig, use_container_width=True, key=f"enroll_monthly_{ds_key}")
+        new_enrollment_chart(tl, disease=disease, height=350, key=f"enroll_new_{ds_key}")
+    st.caption(timeline_caption(tl, snapshot.get('metadata')))
 
 
 # ======================================================================
@@ -864,10 +844,10 @@ def render_dmd_clinical_summary():
             mt = genetics.get("mutation_type", {})
             dist = mt.get("distribution", [])
             if dist:
+                # Suppressed categories are left out of the chart. The old code
+                # charted the NUMBER of suppressed categories as if it were a
+                # participant count.
                 items = [d for d in dist if not d.get("suppressed")]
-                suppressed = [d for d in dist if d.get("suppressed")]
-                if suppressed:
-                    items.append({"label": "Suppressed (n<11)", "count": len(suppressed)})
                 labels = [d["label"] for d in reversed(items)]
                 counts = [d["count"] for d in reversed(items)]
                 fig = go.Figure(go.Bar(

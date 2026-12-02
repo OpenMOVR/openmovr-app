@@ -838,8 +838,7 @@
     "gender": {
       "distribution": {
         "Male": 930,
-        "Female": 720,
-        "Unspecified": 2
+        "Female (incl. categories under 11)": 722
       }
     }
   },
@@ -849,8 +848,7 @@
       "distribution": {
         "Ambulatory with difficulty": 499,
         "Not ambulatory": 326,
-        "Ambulatory without difficulty": 119,
-        "Suppressed (n<11)": 6
+        "Ambulatory without difficulty (incl. categories under 11)": 125
       }
     }
   },
@@ -966,57 +964,68 @@
       {
         "id": "1149_legacy",
         "name": "Ohio State University Wexner Medical Center",
-        "patients": 10
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1239",
         "name": "Carle Neuroscience Institute, Carle Foundation Hospital",
-        "patients": 9
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1206",
         "name": "University of Vermont Medical Center",
-        "patients": 7
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1114",
         "name": "Rutgers New Jersey Medical School",
-        "patients": 7
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1176",
         "name": "Medical University of South Carolina",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1448",
         "name": "Yale University School of Medicine",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1431",
         "name": "Las Vegas Clinic",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1234",
         "name": "University of Puerto Rico Medical Sciences",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1364",
         "name": "Prevea Health",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1446",
         "name": "Geisinger Medical Center",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "9000",
         "name": "Idaho Physical Medicine & Rehabilitation",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       }
     ]
   },
@@ -1028,10 +1037,12 @@
         "issue": "out_of_range",
         "negative_values": 1,
         "over_110_values": 0,
-        "excluded_total": 1,
-        "note": "1 record(s) excluded from analytics: 1 negative, 0 over 110."
+        "excluded_total": null,
+        "note": "1 record(s) excluded from analytics: 1 negative, 0 over 110.",
+        "suppressed": true
       }
     ],
-    "total_flags": 1
+    "total_flags": null,
+    "suppressed": true
   }
 }

@@ -37,8 +37,7 @@
       "distribution": {
         "Yes": 493,
         "No": 14,
-        "Unknown": 12,
-        "Suppressed (n<11)": 2
+        "Unknown (incl. categories under 11)": 14
       },
       "confirmed_percentage": 94.1
     },
@@ -83,8 +82,7 @@
         "Unknown": 52,
         "4": 45,
         "\u2265 4": 20,
-        "Not Done": 12,
-        "Suppressed (n<11)": 4
+        "Not Done (incl. categories under 11)": 16
       },
       "total_reported": 519
     },
@@ -93,17 +91,15 @@
         "0": 404,
         "Not Applicable": 34,
         "Not Done": 17,
-        "1": 16,
-        "Suppressed (n<11)": 10
+        "1 (incl. categories under 11)": 26
       },
       "total_reported": 481
     },
     "smn2_by_sma_type": {
       "Pre-symptomatic": {
         "3": 16,
-        "4": 11,
         "2": 11,
-        "Suppressed (n<11)": 4
+        "4 (incl. categories under 11)": 15
       },
       "SMA - Type 0 (symptoms present at birth)": {
         "Suppressed (n<11)": 14
@@ -116,8 +112,7 @@
       "SMA - Type 2 (symptoms present between 7 and 18 months, can sit unassisted but does not stand or walk independently)": {
         "3": 117,
         "Unknown": 18,
-        "2": 14,
-        "Suppressed (n<11)": 10
+        "2 (incl. categories under 11)": 24
       },
       "SMA - Type 3 (symptoms present after 18 months, can stand and walk independently)": {
         "3": 53,
@@ -140,7 +135,7 @@
     },
     "non_smn_sma": {
       "distribution": {
-        "Suppressed (n<11)": 3
+        "Suppressed (combined small categories)": null
       }
     }
   },
@@ -576,8 +571,9 @@
         "Spinraza (nusinersen)": 0,
         "Evrysdi (risdiplam)": 0,
         "Zolgensma (onasemnogene)": 0,
-        "total_on_therapy": 6,
-        "total_patients": 14
+        "total_on_therapy": null,
+        "total_patients": 14,
+        "suppressed": true
       },
       "SMA - Type 1 (symptoms present by 6 months, does not sit unassisted)": {
         "Spinraza (nusinersen)": 40,
@@ -604,8 +600,9 @@
         "Spinraza (nusinersen)": 0,
         "Evrysdi (risdiplam)": 0,
         "Zolgensma (onasemnogene)": 0,
-        "total_on_therapy": 1,
-        "total_patients": 14
+        "total_on_therapy": null,
+        "total_patients": 14,
+        "suppressed": true
       }
     },
     "spinraza_maintenance": {
@@ -737,8 +734,7 @@
       "distribution": {
         "Not ambulatory": 252,
         "Ambulatory without difficulty": 85,
-        "Ambulatory with difficulty": 49,
-        "Suppressed (n<11)": 5
+        "Ambulatory with difficulty (incl. categories under 11)": 54
       },
       "total_reported": 391
     }
@@ -868,8 +864,7 @@
     "gender": {
       "distribution": {
         "Male": 277,
-        "Female": 245,
-        "Non-binary": 2
+        "Female (incl. categories under 11)": 247
       }
     }
   },
@@ -879,8 +874,7 @@
       "distribution": {
         "Not ambulatory": 252,
         "Ambulatory without difficulty": 85,
-        "Ambulatory with difficulty": 49,
-        "Suppressed (n<11)": 5
+        "Ambulatory with difficulty (incl. categories under 11)": 54
       }
     }
   },
@@ -961,157 +955,188 @@
       {
         "id": "1149",
         "name": "Ohio State University Wexner Medical Center",
-        "patients": 9
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1229",
         "name": "Children's Hospital of Colorado",
-        "patients": 9
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1328",
         "name": "Cincinnati Children's Hospital Medical Center",
-        "patients": 9
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1347",
         "name": "UCSF Benioff Children's Hospital",
-        "patients": 9
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1402",
         "name": "Le Bonheur Children's Hospital",
-        "patients": 8
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1184",
         "name": "Wesley Neurology Clinic",
-        "patients": 7
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1449",
         "name": "UF Health Pediatrics",
-        "patients": 7
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1364",
         "name": "Prevea Health",
-        "patients": 6
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1430",
         "name": "Temple University Hospital",
-        "patients": 6
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1100",
         "name": "University of Missouri",
-        "patients": 6
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1239",
         "name": "Carle Neuroscience Institute, Carle Foundation Hospital",
-        "patients": 5
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1048",
         "name": "Georgetown University",
-        "patients": 5
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1378",
         "name": "Child Neurology Consultants of Austin",
-        "patients": 5
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1063",
         "name": "University of Iowa Hospitals & Clinics",
-        "patients": 4
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1001",
         "name": "University of Alabama at Birmingham",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1448",
         "name": "Yale University School of Medicine",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1282",
         "name": "Children's Healthcare of Atlanta / Emory Healthcare",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1072",
         "name": "Louisiana State University Health Science Center",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1021",
         "name": "Rady Children's Hospital- San Diego",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1298",
         "name": "Essentia Health of Duluth",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1325",
         "name": "UC Irvine Center for Clinical Research",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1431",
         "name": "Las Vegas Clinic",
-        "patients": 3
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "9001",
         "name": "Arkansas Children's Research Institute",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1441",
         "name": "Massachusetts General Hospital",
-        "patients": 2
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1114",
         "name": "Rutgers New Jersey Medical School",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1194",
         "name": "Houston Methodist Neurological Institute",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1282_legacy",
         "name": "Children's Healthcare of Atlanta / Emory Healthcare",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1392",
         "name": "HSS - Hospital for Special Surgery",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1383",
         "name": "Hospital for Special Care",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "1446",
         "name": "Geisinger Medical Center",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       },
       {
         "id": "9000",
         "name": "Idaho Physical Medicine & Rehabilitation",
-        "patients": 1
+        "patients": null,
+        "suppressed": true
       }
     ]
   }
