@@ -82,13 +82,25 @@ class MOVRCohortManager:
         self.loader = get_loader()
         self._base_cohort = None
         self._base_cohort_include_usndr = None
+        self._base_cohort_definition = None
         self._disease_cohorts = {}
         self._disease_counts = None
         self._available_diseases = None
         
-    def get_base_cohort(self, force_refresh: bool = False, include_usndr: bool = False) -> Dict[str, Any]:
+    def get_base_cohort(self, force_refresh: bool = False, include_usndr: bool = False,
+                        definition: str = "data_hub_2019") -> Dict[str, Any]:
         """
         Get the standard MOVR base cohort (enrollment validated + optionally USNDR).
+
+        definition (ignored when include_usndr=True):
+            "data_hub_2019" (default, official from 2026-12-02): the MOVR Data Hub is
+                every validated participant with a visit on or after 2019-01-01,
+                including participants carried over from USNDR. Earlier visits are
+                USNDR-protocol data, kept for those participants. Classified from each
+                participant's own visits (src/analytics/participation.py), because the
+                usndr flag is wrong in both directions (KNOWN_ISSUES SCHEMA-018).
+            "usndr_flag": the pre-2026-12-02 definition, everyone without the usndr
+                flag. Kept so figures published before then can be reproduced.
         
         This is your starting point for all analyses.
         Cached for performance - only loads once per session.
@@ -116,6 +128,7 @@ class MOVRCohortManager:
             self._base_cohort is None
             or force_refresh
             or self._base_cohort_include_usndr != include_usndr
+            or self._base_cohort_definition != definition
         )
 
         if rebuild:
@@ -146,8 +159,22 @@ class MOVRCohortManager:
                     'encounters': validated['encounters']
                 }
                 movr_result = None  # No MOVR filtering applied
-            else:
-                # Apply MOVR study filter (exclude USNDR)
+            elif definition == "data_hub_2019":
+                from .participation import classify_participation, summarize
+                participation = classify_participation(
+                    validated['demographics'], validated['encounters'])
+                cohort_patient_ids = list(participation.index[participation['in_data_hub']])
+                movr_result = {'stats': summarize(participation)}
+                final_datasets = apply_patient_filter_to_datasets(
+                    {
+                        'demographics': validated['demographics'],
+                        'diagnosis': validated['diagnosis'],
+                        'encounters': validated['encounters']
+                    },
+                    cohort_patient_ids
+                )
+            elif definition == "usndr_flag":
+                # Legacy definition: exclude everyone carrying the usndr flag
                 movr_result = filter_movr_study(validated['demographics'])
                 cohort_patient_ids = movr_result['patient_ids']
                 
@@ -161,6 +188,9 @@ class MOVRCohortManager:
                     cohort_patient_ids
                 )
             
+            if not include_usndr and definition not in ("data_hub_2019", "usndr_flag"):
+                raise ValueError(f"Unknown cohort definition: {definition!r}")
+
             # Load and filter medications separately (not part of enrollment validation)
             medications = self.loader.load_medications()
             medications_filtered = apply_patient_filter_to_datasets(
@@ -190,9 +220,12 @@ class MOVRCohortManager:
                     'movr_stats': movr_result['stats'] if movr_result else None
                 },
                 'count': len(cohort_patient_ids),
-                'include_usndr': include_usndr  # Track whether USNDR is included
+                'include_usndr': include_usndr,  # Track whether USNDR is included
+                'definition': None if include_usndr else definition,
+                'participation': participation if (not include_usndr and definition == "data_hub_2019") else None,
             }
             self._base_cohort_include_usndr = include_usndr
+            self._base_cohort_definition = definition
             
             cohort_label = "patients (MOVR + USNDR)" if include_usndr else "MOVR patients"
             print(f"✅ Base cohort ready: {len(cohort_patient_ids):,} {cohort_label}")
@@ -974,7 +1007,8 @@ def get_cohort_manager() -> MOVRCohortManager:
 
 
 # Convenience functions for easy notebook usage
-def get_base_cohort(force_refresh: bool = False, include_usndr: bool = False) -> Dict[str, Any]:
+def get_base_cohort(force_refresh: bool = False, include_usndr: bool = False,
+                    definition: str = "data_hub_2019") -> Dict[str, Any]:
     """
     Get the standard MOVR base cohort (enrollment validated + optionally USNDR).
     
@@ -983,8 +1017,9 @@ def get_base_cohort(force_refresh: bool = False, include_usndr: bool = False) ->
     Args:
         force_refresh: Force reload even if cached
         include_usndr: Include USNDR legacy patients (default: False, MOVR only)
+        definition: "data_hub_2019" (default) or "usndr_flag"; see the method docstring
     """
-    return get_cohort_manager().get_base_cohort(force_refresh, include_usndr)
+    return get_cohort_manager().get_base_cohort(force_refresh, include_usndr, definition)
 
 
 def get_disease_counts(base_cohort: Optional[Dict] = None) -> pd.DataFrame:

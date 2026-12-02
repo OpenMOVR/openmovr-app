@@ -55,8 +55,8 @@ SMA_DRUGS = {
 # ---------------------------------------------------------------------------
 
 def _suppress(count: int) -> dict:
-    if count < SMALL_CELL:
-        return {"count": 0, "suppressed": True}
+    if 0 < count < SMALL_CELL:
+        return {"count": None, "suppressed": True}  # 1 to 10: withheld, never shown as 0
     return {"count": int(count), "suppressed": False}
 
 

@@ -1,20 +1,20 @@
 {
   "metadata": {
-    "generated_at": "2026-02-09T22:03:01.290604",
-    "generated_timestamp": "2026-02-09 22:03:01",
+    "generated_at": "2026-12-02T16:30:23.732057",
+    "generated_timestamp": "2026-12-02 16:30:23",
     "disease": "ALS",
     "description": "Amyotrophic Lateral Sclerosis Clinical Summary Statistics"
   },
   "summary": {
-    "total_patients": 1652,
+    "total_patients": 1786,
     "total_facilities": 32
   },
   "alsfrs": {
     "available": true,
     "total_score": {
-      "count": 1461,
+      "count": 1597,
       "median": 27.0,
-      "mean": 27.0,
+      "mean": 26.4,
       "min": 0.0,
       "max": 48.0,
       "histogram": {
@@ -33,53 +33,53 @@
           "44-48"
         ],
         "counts": [
-          13,
-          26,
-          59,
-          105,
-          152,
-          180,
-          198,
-          197,
-          214,
-          152,
-          111,
+          18,
+          35,
+          74,
+          118,
+          173,
+          202,
+          212,
+          209,
+          226,
+          163,
+          113,
           54
         ]
       },
       "by_age_band": {
         "<40": {
-          "count": 40,
-          "median": 24.5,
-          "mean": 25.6,
+          "count": 47,
+          "median": 24.0,
+          "mean": 25.0,
           "min": 1.0,
           "max": 46.0
         },
         "40-49": {
-          "count": 105,
-          "median": 27.0,
-          "mean": 26.9,
-          "min": 3.0,
+          "count": 111,
+          "median": 25.0,
+          "mean": 26.3,
+          "min": 0.0,
           "max": 48.0
         },
         "50-59": {
-          "count": 336,
+          "count": 361,
           "median": 27.0,
-          "mean": 26.2,
+          "mean": 26.0,
           "min": 0.0,
           "max": 48.0
         },
         "60-69": {
-          "count": 534,
-          "median": 28.0,
-          "mean": 27.5,
+          "count": 577,
+          "median": 27.0,
+          "mean": 26.9,
           "min": 1.0,
           "max": 48.0
         },
         "70+": {
-          "count": 436,
-          "median": 28.0,
-          "mean": 27.2,
+          "count": 465,
+          "median": 27.0,
+          "mean": 26.9,
           "min": 4.0,
           "max": 48.0
         }
@@ -88,188 +88,195 @@
         {
           "year": 0,
           "median": 32.0,
-          "q1": 25.0,
+          "q1": 24.0,
           "q3": 38.0,
-          "n": 3095
+          "n": 3663
         },
         {
           "year": 1,
-          "median": 27.0,
+          "median": 26.0,
           "q1": 19.0,
           "q3": 34.0,
-          "n": 638
+          "n": 709
         },
         {
           "year": 2,
-          "median": 25.0,
+          "median": 24.0,
           "q1": 17.0,
           "q3": 31.0,
-          "n": 269
+          "n": 291
         },
         {
           "year": 3,
-          "median": 24.0,
-          "q1": 18.8,
-          "q3": 30.2,
-          "n": 128
+          "median": 23.5,
+          "q1": 18.0,
+          "q3": 30.0,
+          "n": 146
         },
         {
           "year": 4,
           "median": 22.0,
           "q1": 15.0,
-          "q3": 33.5,
-          "n": 46
+          "q3": 31.2,
+          "n": 64
+        },
+        {
+          "year": 5,
+          "median": 27.5,
+          "q1": 20.0,
+          "q3": 33.2,
+          "n": 20
         }
       ]
     },
     "severity_bands": [
       {
         "label": "Very Severe (0-11)",
-        "count": 98,
+        "count": 127,
         "suppressed": false,
-        "percentage": 6.7
+        "percentage": 8.0
       },
       {
         "label": "Severe (12-23)",
-        "count": 437,
+        "count": 493,
         "suppressed": false,
-        "percentage": 29.9
+        "percentage": 30.9
       },
       {
         "label": "Moderate (24-35)",
-        "count": 609,
+        "count": 647,
         "suppressed": false,
-        "percentage": 41.7
+        "percentage": 40.5
       },
       {
         "label": "Mild (36-48)",
-        "count": 317,
+        "count": 330,
         "suppressed": false,
-        "percentage": 21.7
+        "percentage": 20.7
       }
     ],
-    "patients_with_longitudinal": 908,
+    "patients_with_longitudinal": 1036,
     "sub_scores": {
       "speech": {
         "label": "Speech",
         "distribution": {
-          "3 - Detectable speech with disturbances": 412,
-          "4 - Normal speech processes": 348,
-          "2 - Intelligible with repeating": 243,
-          "0 - Loss of useful speech": 213,
-          "1 - Speech combined with non-vocal communication": 163
+          "3 - Detectable speech with disturbances": 442,
+          "4 - Normal speech processes": 371,
+          "2 - Intelligible with repeating": 275,
+          "0 - Loss of useful speech": 242,
+          "1 - Speech combined with non-vocal communication": 179
         },
-        "total_reported": 1379
+        "total_reported": 1509
       },
       "slvatn": {
         "label": "Salivation",
         "distribution": {
-          "4 - Normal": 587,
-          "3 - Slight but definite excessive saliva; may have nighttime drooling": 322,
-          "2 - Moderately excessive saliva; may have minimal drooling": 213,
-          "0 - Marked drooling; requires constant tissue or handkerchief": 170,
-          "1 - Marked excess of saliva with some drooling": 87
+          "4 - Normal": 634,
+          "3 - Slight but definite excessive saliva; may have nighttime drooling": 353,
+          "2 - Moderately excessive saliva; may have minimal drooling": 232,
+          "0 - Marked drooling; requires constant tissue or handkerchief": 190,
+          "1 - Marked excess of saliva with some drooling": 100
         },
-        "total_reported": 1379
+        "total_reported": 1509
       },
       "swallow": {
         "label": "Swallowing",
         "distribution": {
-          "4 - Normal eating habits": 433,
-          "2 - Dietary consistency changes": 333,
-          "3 - Early eating problems; occasional choking": 332,
-          "0 - NPO (exclusively parenteral or enteral feeding)": 152,
-          "1 - Needs supplemental feeding tube": 129
+          "4 - Normal eating habits": 461,
+          "3 - Early eating problems; occasional choking": 369,
+          "2 - Dietary consistency changes": 356,
+          "0 - NPO (exclusively parenteral or enteral feeding)": 174,
+          "1 - Needs supplemental feeding tube": 149
         },
-        "total_reported": 1379
+        "total_reported": 1509
       },
       "handwrit": {
         "label": "Handwriting",
         "distribution": {
-          "3 - Slow or sloppy; all words are legible": 461,
-          "0 - Unable to grip pen": 313,
-          "4 - Normal": 226,
-          "2 - Not all words are legible": 214,
-          "1 - Able to grip pen but unable to write": 164
+          "3 - Slow or sloppy; all words are legible": 490,
+          "0 - Unable to grip pen": 372,
+          "4 - Normal": 237,
+          "2 - Not all words are legible": 231,
+          "1 - Able to grip pen but unable to write": 178
         },
-        "total_reported": 1378
+        "total_reported": 1508
       },
       "drshygn": {
         "label": "Dressing & Hygiene",
         "distribution": {
-          "2 - Intermittent assistance or substitute methods": 368,
-          "0 - Total dependence": 310,
-          "1 - Needs attendant for self-care": 292,
-          "3 - Independent and complete self-care with effort or decreased efficiency": 281,
-          "4 - Normal function": 127
+          "2 - Intermittent assistance or substitute methods": 398,
+          "0 - Total dependence": 371,
+          "1 - Needs attendant for self-care": 310,
+          "3 - Independent and complete self-care with effort or decreased efficiency": 299,
+          "4 - Normal function": 130
         },
-        "total_reported": 1378
+        "total_reported": 1508
       },
       "turnbed": {
         "label": "Turning in Bed",
         "distribution": {
-          "3 - Somewhat slow and clumsy, but no help needed": 346,
-          "2 - Can turn alone or adjust sheets, but with great difficulty": 310,
-          "0 - \"Helpless\" - Not able to initiate or assist": 248,
-          "4 - Normal": 248,
-          "1 - Can initiate, but not turn or adjust sheets alone": 226
+          "3 - Somewhat slow and clumsy, but no help needed": 367,
+          "2 - Can turn alone or adjust sheets, but with great difficulty": 340,
+          "0 - \"Helpless\" - Not able to initiate or assist": 297,
+          "4 - Normal": 255,
+          "1 - Can initiate, but not turn or adjust sheets alone": 249
         },
-        "total_reported": 1378
+        "total_reported": 1508
       },
       "walking": {
         "label": "Walking",
         "distribution": {
-          "2 - Walks with assistance": 536,
-          "1 - Non-ambulatory functional movement only": 240,
-          "3 - Early ambulation difficulties": 232,
-          "0 - No purposeful leg movement": 204,
-          "4 - Normal": 167
+          "2 - Walks with assistance": 582,
+          "1 - Non-ambulatory functional movement only": 266,
+          "0 - No purposeful leg movement": 248,
+          "3 - Early ambulation difficulties": 240,
+          "4 - Normal": 173
         },
-        "total_reported": 1379
+        "total_reported": 1509
       },
       "clmbstrs": {
         "label": "Climbing Stairs",
         "distribution": {
-          "0 - Cannot do": 289,
-          "1 - Needs assistance": 130,
-          "4 - Normal": 70,
-          "3 - Slow": 58,
-          "2 - Mild unsteadiness or fatigue": 47
+          "0 - Cannot do": 381,
+          "1 - Needs assistance": 142,
+          "4 - Normal": 74,
+          "3 - Slow": 66,
+          "2 - Mild unsteadiness or fatigue": 50
         },
-        "total_reported": 594
+        "total_reported": 713
       },
       "dyspnea": {
         "label": "Dyspnea",
         "distribution": {
-          "4 - None": 593,
-          "2 - Occurs with one or more of the following:  eating, bathing, dressing": 322,
-          "3 - Occurs when walking": 231,
-          "1 - Occurs at rest; difficulty breathing when either sitting or lying": 184,
-          "0 - Significant difficulty; considering using mechanical respiratory support": 49
+          "4 - None": 635,
+          "2 - Occurs with one or more of the following:  eating, bathing, dressing": 352,
+          "3 - Occurs when walking": 242,
+          "1 - Occurs at rest; difficulty breathing when either sitting or lying": 219,
+          "0 - Significant difficulty; considering using mechanical respiratory support": 61
         },
-        "total_reported": 1379
+        "total_reported": 1509
       },
       "orthpnea": {
         "label": "Orthopnea",
         "distribution": {
-          "4 - None": 685,
-          "2 - Needs extra pillow in order to sleep (more than two)": 248,
-          "3 - Some difficulty sleeping at night due to shortness of breath; does not routinely use more than two pillows": 168,
-          "0 - Unable to sleep": 164,
-          "1 - Can only sleep sitting up": 113
+          "4 - None": 729,
+          "2 - Needs extra pillow in order to sleep (more than two)": 265,
+          "0 - Unable to sleep": 199,
+          "3 - Some difficulty sleeping at night due to shortness of breath; does not routinely use more than two pillows": 193,
+          "1 - Can only sleep sitting up": 122
         },
-        "total_reported": 1378
+        "total_reported": 1508
       },
       "respinsf": {
         "label": "Respiratory Insufficiency",
         "distribution": {
-          "4 - None": 768,
-          "2 - Continuous use of NIPPV during the night": 346,
-          "3 - Intermittent use of NIPPV": 175,
-          "1 - Continuous use of NIPPV during the night and day": 70,
-          "0 - Invasive mechanical ventilation by intubation or tracheostomy": 19
+          "4 - None": 811,
+          "2 - Continuous use of NIPPV during the night": 388,
+          "3 - Intermittent use of NIPPV": 196,
+          "1 - Continuous use of NIPPV during the night and day": 91,
+          "0 - Invasive mechanical ventilation by intubation or tracheostomy": 22
         },
-        "total_reported": 1378
+        "total_reported": 1508
       }
     }
   },
@@ -277,63 +284,63 @@
     "available": true,
     "el_escorial": {
       "distribution": {
-        "Definite": 628,
-        "Probable": 314,
-        "Lab Supported - Probable": 275,
-        "Possible": 113,
-        "Familial": 19
+        "Definite": 705,
+        "Probable": 334,
+        "Lab Supported - Probable": 298,
+        "Possible": 124,
+        "Familial": 21
       },
-      "total_reported": 1349
+      "total_reported": 1482
     },
     "body_region_onset": {
       "distribution": {
-        "LE (Lower Extremity)": 507,
-        "UE (Upper Extremity)": 473,
-        "Bulbar": 341,
-        "LE (Lower Extremity),UE (Upper Extremity)": 86,
+        "LE (Lower Extremity)": 547,
+        "UE (Upper Extremity)": 528,
+        "Bulbar": 371,
+        "LE (Lower Extremity),UE (Upper Extremity)": 88,
         "Bulbar,UE (Upper Extremity)": 28,
+        "Other": 21,
         "Trunk": 19,
-        "Bulbar,LE (Lower Extremity),UE (Upper Extremity)": 17,
         "Respiratory": 17,
+        "Bulbar,LE (Lower Extremity),UE (Upper Extremity)": 17,
         "LE (Lower Extremity),Trunk": 16,
-        "Other": 16,
         "Bulbar,LE (Lower Extremity)": 13,
         "LE (Lower Extremity),Trunk,UE (Upper Extremity)": 12,
-        "Suppressed (n<11)": 106
+        "Suppressed (combined small categories)": 108
       },
-      "total_reported": 1651
+      "total_reported": 1785
     },
     "gene_mutation": {
       "distribution": {
-        "Not Tested": 708,
-        "Unknown": 461,
+        "Not Tested": 812,
+        "Unknown": 488,
         "Tested, no mutation found": 293,
-        "Other": 80,
-        "C90RF72": 76,
+        "Other": 81,
+        "C90RF72": 78,
         "SOD1": 21,
-        "Suppressed (n<11)": 11
+        "Suppressed (combined small categories)": 11
       },
-      "total_reported": 1650,
-      "tested_count": 481,
-      "tested_percentage": 29.1
+      "total_reported": 1784,
+      "tested_count": 484,
+      "tested_percentage": 27.1
     },
     "family_history": {
       "distribution": {
-        "No": 1234,
-        "Unknown": 257,
-        "Yes": 159
+        "No": 1358,
+        "Unknown": 260,
+        "Yes": 166
       },
-      "total_reported": 1650,
-      "familial_count": 159,
-      "familial_percentage": 9.6
+      "total_reported": 1784,
+      "familial_count": 166,
+      "familial_percentage": 9.3
     }
   },
   "milestones": {
     "available": true,
     "onset_age": {
-      "count": 1526,
-      "median": 61.8,
-      "mean": 61.2,
+      "count": 1661,
+      "median": 61.5,
+      "mean": 60.8,
       "min": 9.6,
       "max": 92.4,
       "histogram": {
@@ -365,28 +372,28 @@
           0,
           0,
           5,
-          11,
-          24,
-          38,
-          54,
-          101,
-          170,
-          239,
-          280,
-          241,
-          204,
-          108,
-          38,
-          11,
+          13,
+          31,
+          40,
+          62,
+          113,
+          196,
+          258,
+          306,
+          260,
+          213,
+          110,
+          40,
+          12,
           1,
           0
         ]
       }
     },
     "diagnosis_age": {
-      "count": 1616,
-      "median": 63.3,
-      "mean": 62.9,
+      "count": 1751,
+      "median": 63.1,
+      "mean": 62.6,
       "min": 20.9,
       "max": 92.9,
       "histogram": {
@@ -418,26 +425,26 @@
           0,
           0,
           4,
-          7,
-          19,
-          30,
-          50,
-          81,
-          165,
-          234,
-          309,
-          269,
-          232,
-          140,
-          53,
-          21,
+          9,
+          22,
+          35,
+          58,
+          87,
+          180,
+          263,
+          335,
+          289,
+          244,
+          146,
+          55,
+          22,
           2,
           0
         ]
       }
     },
     "diagnostic_delay": {
-      "count": 1505,
+      "count": 1639,
       "median": 1.1,
       "mean": 1.7,
       "min": 0.0,
@@ -454,52 +461,52 @@
           "20-30"
         ],
         "counts": [
-          182,
-          447,
-          475,
-          199,
-          132,
-          52,
-          12,
+          193,
+          474,
+          524,
+          219,
+          154,
+          55,
+          14,
           6
         ]
       }
     },
     "loss_of_ambulation": {
       "distribution": {
-        "No": 1109,
-        "Yes": 540
+        "No": 1169,
+        "Yes": 614
       },
-      "total_reported": 1649
+      "total_reported": 1783
     },
     "loss_of_speech": {
       "distribution": {
-        "No": 1349,
-        "Yes": 299
+        "No": 1451,
+        "Yes": 331
       },
-      "total_reported": 1648
+      "total_reported": 1782
     },
     "gastrostomy": {
       "distribution": {
-        "No": 1281,
-        "Yes": 368
+        "No": 1363,
+        "Yes": 420
       },
-      "total_reported": 1649
+      "total_reported": 1783
     },
     "niv_initiation": {
       "distribution": {
-        "No": 1040,
-        "Yes": 609
+        "No": 1078,
+        "Yes": 705
       },
-      "total_reported": 1649
+      "total_reported": 1783
     }
   },
   "respiratory": {
     "available": true,
     "fvc_pct": {
-      "count": 1311,
+      "count": 1443,
       "median": 58.0,
-      "mean": 59.2,
+      "mean": 58.4,
       "min": 1.0,
       "max": 139.0,
       "histogram": {
@@ -522,18 +529,18 @@
         ],
         "counts": [
           8,
-          47,
-          111,
-          166,
-          181,
-          161,
-          158,
-          185,
-          128,
-          88,
-          51,
-          22,
-          3,
+          61,
+          136,
+          180,
+          200,
+          172,
+          170,
+          199,
+          137,
+          94,
+          55,
+          25,
+          4,
           2,
           0
         ]
@@ -541,160 +548,167 @@
       "longitudinal": [
         {
           "year": 0,
-          "median": 68.0,
+          "median": 69.0,
           "q1": 49.0,
-          "q3": 84.0,
-          "n": 2460
+          "q3": 85.0,
+          "n": 2892
         },
         {
           "year": 1,
-          "median": 63.0,
-          "q1": 44.0,
+          "median": 61.0,
+          "q1": 43.0,
           "q3": 81.0,
-          "n": 454
+          "n": 509
         },
         {
           "year": 2,
-          "median": 63.0,
-          "q1": 44.0,
+          "median": 62.0,
+          "q1": 41.0,
           "q3": 78.0,
-          "n": 207
+          "n": 225
         },
         {
           "year": 3,
           "median": 60.0,
-          "q1": 42.5,
+          "q1": 42.0,
           "q3": 80.0,
-          "n": 95
+          "n": 105
         },
         {
           "year": 4,
-          "median": 71.5,
-          "q1": 41.8,
-          "q3": 77.2,
-          "n": 32
+          "median": 71.0,
+          "q1": 41.5,
+          "q3": 76.5,
+          "n": 43
+        },
+        {
+          "year": 5,
+          "median": 70.0,
+          "q1": 61.0,
+          "q3": 74.0,
+          "n": 15
         }
       ]
     },
     "niv_status": {
       "distribution": {
-        "No": 1006,
-        "Yes": 643
+        "No": 1044,
+        "Yes": 739
       },
-      "total_reported": 1649
+      "total_reported": 1783
     },
     "trach_status": {
       "distribution": {
-        "No": 1588,
-        "Yes": 31
+        "No": 1720,
+        "Yes": 33
       },
-      "total_reported": 1619
+      "total_reported": 1753
     }
   },
   "medications": {
     "available": true,
     "als_drugs": {
       "Riluzole": {
-        "count": 488,
+        "count": 575,
         "suppressed": false,
-        "percentage": 29.5
+        "percentage": 32.2
       },
       "Radicava (edaravone)": {
-        "count": 96,
+        "count": 129,
         "suppressed": false,
-        "percentage": 5.8
+        "percentage": 7.2
       },
       "Nuedexta": {
-        "count": 126,
+        "count": 158,
         "suppressed": false,
-        "percentage": 7.6
+        "percentage": 8.8
       },
       "Relyvrio": {
         "count": 0,
-        "suppressed": true,
+        "suppressed": false,
         "percentage": 0.0
       },
       "Qalsody (tofersen)": {
         "count": 0,
-        "suppressed": true,
+        "suppressed": false,
         "percentage": 0.0
       }
     },
     "top_drugs": [
       {
         "drug": "Riluzole",
-        "patients": 488,
-        "percentage": 29.5
+        "patients": 575,
+        "percentage": 32.2
       },
       {
         "drug": "Baclofen",
-        "patients": 127,
-        "percentage": 7.7
+        "patients": 171,
+        "percentage": 9.6
       },
       {
         "drug": "Nuedexta",
-        "patients": 126,
-        "percentage": 7.6
+        "patients": 158,
+        "percentage": 8.8
       },
       {
         "drug": "Radicava",
-        "patients": 96,
-        "percentage": 5.8
+        "patients": 129,
+        "percentage": 7.2
       },
       {
         "drug": "Glycopyrrolate",
-        "patients": 89,
-        "percentage": 5.4
+        "patients": 116,
+        "percentage": 6.5
       },
       {
         "drug": "Gabapentin",
-        "patients": 70,
-        "percentage": 4.2
+        "patients": 95,
+        "percentage": 5.3
       },
       {
         "drug": "Lisinopril",
-        "patients": 60,
-        "percentage": 3.6
+        "patients": 83,
+        "percentage": 4.6
       },
       {
         "drug": "Losartan",
-        "patients": 46,
-        "percentage": 2.8
+        "patients": 53,
+        "percentage": 3.0
       },
       {
         "drug": "Lexapro (SSRI)",
-        "patients": 36,
-        "percentage": 2.2
+        "patients": 43,
+        "percentage": 2.4
       },
       {
         "drug": "Lipitor",
-        "patients": 33,
-        "percentage": 2.0
+        "patients": 40,
+        "percentage": 2.2
       },
       {
         "drug": "Zoloft (SSRI)",
-        "patients": 31,
-        "percentage": 1.9
+        "patients": 35,
+        "percentage": 2.0
       },
       {
         "drug": "Albuterol inhaled",
-        "patients": 29,
-        "percentage": 1.8
+        "patients": 34,
+        "percentage": 1.9
       },
       {
         "drug": "Amitriptyline",
-        "patients": 22,
-        "percentage": 1.3
+        "patients": 28,
+        "percentage": 1.6
       },
       {
         "drug": "Xanax",
-        "patients": 22,
-        "percentage": 1.3
+        "patients": 26,
+        "percentage": 1.5
       },
       {
         "drug": "Crestor",
         "patients": 20,
-        "percentage": 1.2
+        "percentage": 1.1
       }
     ]
   },
@@ -704,7 +718,7 @@
     "states": [
       {
         "state": "TX",
-        "total": 587
+        "total": 696
       },
       {
         "state": "CA",
@@ -719,6 +733,10 @@
         "total": 93
       },
       {
+        "state": "TN",
+        "total": 87
+      },
+      {
         "state": "CT",
         "total": 82
       },
@@ -731,16 +749,12 @@
         "total": 68
       },
       {
-        "state": "TN",
-        "total": 60
-      },
-      {
         "state": "MA",
         "total": 56
       },
       {
         "state": "MO",
-        "total": 54
+        "total": 52
       },
       {
         "state": "DC",
@@ -783,9 +797,9 @@
   "demographics": {
     "available": true,
     "diagnosis_age": {
-      "count": 1616,
-      "median": 63.3,
-      "mean": 62.9,
+      "count": 1751,
+      "median": 63.1,
+      "mean": 62.6,
       "min": 20.9,
       "max": 92.9,
       "histogram": {
@@ -817,19 +831,19 @@
           0,
           0,
           4,
-          7,
-          19,
-          30,
-          50,
-          81,
-          165,
-          234,
-          309,
-          269,
-          232,
-          140,
-          53,
-          21,
+          9,
+          22,
+          35,
+          58,
+          87,
+          180,
+          263,
+          335,
+          289,
+          244,
+          146,
+          55,
+          22,
           2,
           0
         ]
@@ -837,8 +851,8 @@
     },
     "gender": {
       "distribution": {
-        "Male": 930,
-        "Female (incl. categories under 11)": 722
+        "Male": 1005,
+        "Female (incl. categories under 11)": 781
       }
     }
   },
@@ -846,9 +860,9 @@
     "available": true,
     "current_status": {
       "distribution": {
-        "Ambulatory with difficulty": 499,
-        "Not ambulatory": 326,
-        "Ambulatory without difficulty (incl. categories under 11)": 125
+        "Ambulatory with difficulty": 504,
+        "Not ambulatory": 330,
+        "Ambulatory without difficulty (incl. categories under 11)": 127
       }
     }
   },
@@ -859,12 +873,12 @@
       {
         "id": "1349",
         "name": "Texas Neurology",
-        "patients": 390
+        "patients": 446
       },
       {
         "id": "1194",
         "name": "Houston Methodist Neurological Institute",
-        "patients": 197
+        "patients": 250
       },
       {
         "id": "1379",
@@ -885,6 +899,11 @@
         "id": "1383",
         "name": "Hospital for Special Care",
         "patients": 79
+      },
+      {
+        "id": "1184",
+        "name": "Wesley Neurology Clinic",
+        "patients": 75
       },
       {
         "id": "1325",
@@ -909,17 +928,12 @@
       {
         "id": "1100",
         "name": "University of Missouri",
-        "patients": 54
+        "patients": 52
       },
       {
         "id": "1048",
         "name": "Georgetown University",
         "patients": 51
-      },
-      {
-        "id": "1184",
-        "name": "Wesley Neurology Clinic",
-        "patients": 48
       },
       {
         "id": "1226",

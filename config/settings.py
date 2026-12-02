@@ -9,7 +9,7 @@ from pathlib import Path
 # App metadata
 APP_TITLE = "OpenMOVR App"
 APP_ICON = ""  # No icon in titles
-APP_VERSION = "0.4.0"
+APP_VERSION = "0.5.0"
 
 # Layout settings
 LAYOUT = "wide"
@@ -64,9 +64,11 @@ HISTORY_SOURCE_URL = "https://openmovr.github.io/"
 USNDR_DEFINITION = (
     "USNDR is the United States Neuromuscular Disease Registry (2013 to 2018), MDA's "
     "foundation study across 26 sites and 4 diseases, which preceded the MOVR Data Hub. "
-    "USNDR legacy participants are people enrolled under USNDR whose records carried "
-    "into the MOVR Data Hub. Published figures exclude them by default so that they "
-    "describe the MOVR Data Hub Study alone."
+    "Participants first followed under USNDR who have data from January 1, 2019 on are "
+    "MOVR Data Hub participants and are included in every figure, with their earlier "
+    "USNDR visits. Participants with data only from before 2019 are USNDR participants "
+    "and are not included. Membership is decided from each participant's own visit "
+    "dates, not from the USNDR flag in the data, because that flag is unreliable."
 )
 RETROSPECTIVE_NOTE = (
     "The MOVR Data Hub protocol allowed participating sites to enter retrospective data in "

@@ -80,8 +80,8 @@ SMALL_CELL = 11
 
 def _suppress(count: int) -> dict:
     """Return count with suppression flag if below HIPAA threshold."""
-    if count < SMALL_CELL:
-        return {"count": 0, "suppressed": True}
+    if 0 < count < SMALL_CELL:
+        return {"count": None, "suppressed": True}  # 1 to 10: withheld, never shown as 0
     return {"count": int(count), "suppressed": False}
 
 
@@ -561,7 +561,7 @@ def _compute_functional_scores(
             if len(subset) >= SMALL_CELL:
                 bands[label] = _score_stats(subset)
             elif len(subset) > 0:
-                bands[label] = {"count": 0, "suppressed": True}
+                bands[label] = {"count": None, "suppressed": True}
         return bands
 
     # =====================================================================

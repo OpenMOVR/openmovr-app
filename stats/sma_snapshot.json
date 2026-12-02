@@ -1,49 +1,49 @@
 {
   "metadata": {
-    "generated_at": "2026-02-09T21:57:37.140949",
-    "generated_timestamp": "2026-02-09 21:57:37",
+    "generated_at": "2026-12-02T16:30:32.918033",
+    "generated_timestamp": "2026-12-02 16:30:32",
     "disease": "SMA",
     "description": "Spinal Muscular Atrophy Clinical Summary Statistics"
   },
   "summary": {
-    "total_patients": 524,
+    "total_patients": 555,
     "total_facilities": 45
   },
   "classification": {
     "available": true,
     "sma_type": {
       "distribution": {
-        "SMA - Type 2 (symptoms present between 7 and 18 months, can sit unassisted but does not stand or walk independently)": 160,
-        "SMA - Type 1 (symptoms present by 6 months, does not sit unassisted)": 160,
-        "SMA - Type 3 (symptoms present after 18 months, can stand and walk independently)": 109,
+        "SMA - Type 2 (symptoms present between 7 and 18 months, can sit unassisted but does not stand or walk independently)": 173,
+        "SMA - Type 1 (symptoms present by 6 months, does not sit unassisted)": 166,
+        "SMA - Type 3 (symptoms present after 18 months, can stand and walk independently)": 120,
         "Pre-symptomatic": 42,
         "SMA - Type 0 (symptoms present at birth)": 14,
         "Unknown": 14,
-        "Suppressed (n<11)": 24
+        "Suppressed (combined small categories)": 25
       },
-      "total_reported": 523
+      "total_reported": 554
     },
     "diagnosis_method": {
       "distribution": {
-        "Clinical presentation of symptoms": 331,
+        "Clinical presentation of symptoms": 340,
         "Newborn Screening": 102,
-        "Unknown": 33,
+        "Unknown": 55,
         "Genetic screening based upon sibling diagnosis": 33,
         "Prenatal Screening": 25
       },
-      "total_reported": 524
+      "total_reported": 555
     },
     "genetic_confirmation": {
       "distribution": {
-        "Yes": 493,
-        "No": 14,
-        "Unknown (incl. categories under 11)": 14
+        "Yes": 520,
+        "Unknown": 16,
+        "No (incl. categories under 11)": 16
       },
-      "confirmed_percentage": 94.1
+      "confirmed_percentage": 93.7
     },
     "diagnosis_age": {
-      "count": 461,
-      "median": 1.0,
+      "count": 487,
+      "median": 1.1,
       "mean": 4.2,
       "min": 0.0,
       "max": 61.0,
@@ -60,13 +60,13 @@
           "50-80"
         ],
         "counts": [
-          169,
-          56,
-          89,
-          67,
-          27,
-          21,
-          13,
+          174,
+          57,
+          96,
+          74,
+          30,
+          23,
+          14,
           13,
           6
         ]
@@ -77,23 +77,23 @@
     "available": true,
     "smn2_copy_number": {
       "distribution": {
-        "3": 225,
-        "2": 161,
-        "Unknown": 52,
+        "3": 236,
+        "2": 167,
+        "Unknown": 58,
         "4": 45,
-        "\u2265 4": 20,
-        "Not Done (incl. categories under 11)": 16
+        "\u2265 4": 23,
+        "Not Done (incl. categories under 11)": 18
       },
-      "total_reported": 519
+      "total_reported": 547
     },
     "smn1_copy_number": {
       "distribution": {
-        "0": 404,
+        "0": 425,
         "Not Applicable": 34,
-        "Not Done": 17,
-        "1 (incl. categories under 11)": 26
+        "1": 17,
+        "Not Done (incl. categories under 11)": 27
       },
-      "total_reported": 481
+      "total_reported": 503
     },
     "smn2_by_sma_type": {
       "Pre-symptomatic": {
@@ -102,36 +102,38 @@
         "4 (incl. categories under 11)": 15
       },
       "SMA - Type 0 (symptoms present at birth)": {
-        "Suppressed (n<11)": 14
+        "Suppressed (combined small categories)": 14
       },
       "SMA - Type 1 (symptoms present by 6 months, does not sit unassisted)": {
-        "2": 118,
+        "2": 124,
         "3": 26,
-        "Suppressed (n<11)": 16
+        "Suppressed (combined small categories)": 16
       },
       "SMA - Type 2 (symptoms present between 7 and 18 months, can sit unassisted but does not stand or walk independently)": {
-        "3": 117,
-        "Unknown": 18,
-        "2 (incl. categories under 11)": 24
+        "3": 126,
+        "Unknown": 21,
+        "2": 14,
+        "Suppressed (combined small categories)": 11
       },
       "SMA - Type 3 (symptoms present after 18 months, can stand and walk independently)": {
-        "3": 53,
+        "3": 55,
         "4": 23,
-        "Unknown": 11,
-        "Suppressed (n<11)": 22
+        "Unknown": 14,
+        "\u2265 4": 13,
+        "Suppressed (combined small categories)": 13
       },
       "Unknown": {
-        "Suppressed (n<11)": 14
+        "Suppressed (combined small categories)": 14
       }
     },
     "family_history": {
       "distribution": {
-        "No": 300,
-        "Unknown": 104,
-        "Yes": 102
+        "No": 309,
+        "Unknown": 110,
+        "Yes": 105
       },
-      "familial_count": 102,
-      "familial_percentage": 19.5
+      "familial_count": 105,
+      "familial_percentage": 18.9
     },
     "non_smn_sma": {
       "distribution": {
@@ -144,7 +146,7 @@
     "hfmse": {
       "available": true,
       "total_score": {
-        "count": 276,
+        "count": 290,
         "median": 18.0,
         "mean": 24.1,
         "min": 0.0,
@@ -166,19 +168,19 @@
             "60-65"
           ],
           "counts": [
-            71,
-            36,
+            72,
+            39,
+            21,
             19,
-            18,
-            14,
-            18,
+            15,
+            20,
             13,
             8,
-            15,
-            10,
-            12,
             16,
-            22
+            10,
+            14,
+            16,
+            23
           ]
         }
       },
@@ -191,53 +193,53 @@
           "max": 66.0
         },
         "SMA - Type 1 (symptoms present by 6 months, does not sit unassisted)": {
-          "count": 71,
-          "median": 16.0,
-          "mean": 18.5,
+          "count": 72,
+          "median": 15.5,
+          "mean": 18.4,
           "min": 0.0,
           "max": 66.0
         },
         "SMA - Type 2 (symptoms present between 7 and 18 months, can sit unassisted but does not stand or walk independently)": {
-          "count": 97,
-          "median": 5.0,
-          "mean": 14.6,
+          "count": 105,
+          "median": 6.0,
+          "mean": 14.8,
           "min": 0.0,
           "max": 60.0
         },
         "SMA - Type 3 (symptoms present after 18 months, can stand and walk independently)": {
-          "count": 64,
+          "count": 69,
           "median": 27.0,
-          "mean": 30.5,
+          "mean": 31.1,
           "min": 0.0,
           "max": 65.0
         }
       },
       "by_age_band": {
         "0-2": {
-          "count": 60,
+          "count": 61,
           "median": 40.0,
-          "mean": 39.5,
+          "mean": 39.0,
           "min": 0.0,
           "max": 66.0
         },
         "2-5": {
-          "count": 48,
-          "median": 23.5,
-          "mean": 29.4,
+          "count": 49,
+          "median": 23.0,
+          "mean": 28.9,
           "min": 0.0,
           "max": 66.0
         },
         "5-10": {
-          "count": 50,
-          "median": 19.5,
-          "mean": 24.6,
+          "count": 56,
+          "median": 22.5,
+          "mean": 24.9,
           "min": 0.0,
           "max": 66.0
         },
         "10-18": {
-          "count": 56,
+          "count": 60,
           "median": 7.0,
-          "mean": 16.3,
+          "mean": 17.2,
           "min": 0.0,
           "max": 64.0
         },
@@ -256,52 +258,52 @@
           "max": 64.0
         }
       },
-      "patients_with_longitudinal": 155,
-      "total_data_points": 647,
+      "patients_with_longitudinal": 159,
+      "total_data_points": 690,
       "longitudinal": [
         {
           "year": 0,
-          "median": 19.0,
-          "q1": 5.0,
+          "median": 18.5,
+          "q1": 6.0,
           "q3": 43.0,
-          "n": 337
+          "n": 354
         },
         {
           "year": 1,
-          "median": 28.0,
+          "median": 25.0,
           "q1": 8.0,
           "q3": 48.0,
-          "n": 135
+          "n": 141
         },
         {
           "year": 2,
-          "median": 19.0,
-          "q1": 3.8,
-          "q3": 49.2,
-          "n": 104
+          "median": 15.0,
+          "q1": 4.0,
+          "q3": 48.5,
+          "n": 111
         },
         {
           "year": 3,
-          "median": 48.0,
-          "q1": 6.2,
-          "q3": 59.8,
-          "n": 50
+          "median": 42.0,
+          "q1": 5.8,
+          "q3": 59.0,
+          "n": 56
         },
         {
           "year": 4,
-          "median": 7.0,
-          "q1": 0.0,
-          "q3": 23.0,
-          "n": 17
+          "median": 5.0,
+          "q1": 0.5,
+          "q3": 22.5,
+          "n": 19
         }
       ]
     },
     "chop_intend": {
       "available": true,
       "total_score": {
-        "count": 165,
+        "count": 169,
         "median": 47.0,
-        "mean": 42.4,
+        "mean": 42.1,
         "min": 0.0,
         "max": 64.0,
         "histogram": {
@@ -326,19 +328,19 @@
           "counts": [
             9,
             4,
-            4,
+            5,
             3,
             6,
             8,
-            8,
+            9,
             5,
             6,
-            6,
+            7,
             16,
             9,
             12,
             14,
-            15,
+            16,
             40
           ]
         }
@@ -352,39 +354,39 @@
           "max": 64.0
         },
         "SMA - Type 1 (symptoms present by 6 months, does not sit unassisted)": {
-          "count": 96,
-          "median": 42.5,
-          "mean": 37.8,
+          "count": 99,
+          "median": 42.0,
+          "mean": 37.6,
           "min": 0.0,
           "max": 64.0
         },
         "SMA - Type 2 (symptoms present between 7 and 18 months, can sit unassisted but does not stand or walk independently)": {
-          "count": 22,
-          "median": 30.5,
-          "mean": 33.5,
+          "count": 23,
+          "median": 32.0,
+          "mean": 33.7,
           "min": 3.0,
           "max": 64.0
         }
       },
       "by_age_band": {
         "0-2": {
-          "count": 87,
+          "count": 88,
           "median": 58.0,
           "mean": 54.4,
           "min": 12.0,
           "max": 64.0
         },
         "2-5": {
-          "count": 27,
+          "count": 28,
           "median": 43.0,
-          "mean": 39.4,
+          "mean": 38.4,
           "min": 7.0,
           "max": 62.0
         },
         "5-10": {
-          "count": 24,
-          "median": 29.5,
-          "mean": 29.7,
+          "count": 25,
+          "median": 31.0,
+          "mean": 30.1,
           "min": 0.0,
           "max": 61.0
         },
@@ -396,45 +398,45 @@
           "max": 41.0
         }
       },
-      "patients_with_longitudinal": 85,
-      "total_data_points": 348,
+      "patients_with_longitudinal": 87,
+      "total_data_points": 366,
       "longitudinal": [
         {
           "year": 0,
-          "median": 45.0,
-          "q1": 32.0,
+          "median": 45.5,
+          "q1": 31.8,
           "q3": 56.0,
-          "n": 249
+          "n": 256
         },
         {
           "year": 1,
-          "median": 42.0,
+          "median": 42.5,
           "q1": 30.0,
-          "q3": 51.8,
-          "n": 54
+          "q3": 55.5,
+          "n": 58
         },
         {
           "year": 2,
           "median": 42.0,
           "q1": 28.0,
-          "q3": 49.0,
-          "n": 29
+          "q3": 49.8,
+          "n": 34
         },
         {
           "year": 3,
-          "median": 58.0,
-          "q1": 43.0,
-          "q3": 64.0,
-          "n": 13
+          "median": 55.0,
+          "q1": 36.5,
+          "q3": 63.0,
+          "n": 15
         }
       ]
     },
     "rulm": {
       "available": true,
       "total_score": {
-        "count": 79,
+        "count": 87,
         "median": 16.0,
-        "mean": 16.4,
+        "mean": 16.9,
         "min": 0.0,
         "max": 37.0,
         "histogram": {
@@ -457,49 +459,49 @@
             5,
             9,
             8,
+            9,
             8,
-            6,
-            7,
-            10,
+            8,
+            11,
             7,
             7,
             0,
+            4,
             3,
-            3,
-            6
+            8
           ]
         }
       },
       "by_sma_type": {
         "SMA - Type 1 (symptoms present by 6 months, does not sit unassisted)": {
-          "count": 17,
-          "median": 8.0,
-          "mean": 10.4,
+          "count": 18,
+          "median": 9.0,
+          "mean": 10.3,
           "min": 0.0,
           "max": 24.0
         },
         "SMA - Type 2 (symptoms present between 7 and 18 months, can sit unassisted but does not stand or walk independently)": {
-          "count": 33,
+          "count": 37,
           "median": 13.0,
-          "mean": 13.7,
+          "mean": 13.8,
           "min": 0.0,
           "max": 37.0
         },
         "SMA - Type 3 (symptoms present after 18 months, can stand and walk independently)": {
-          "count": 24,
-          "median": 21.0,
-          "mean": 22.1,
+          "count": 27,
+          "median": 22.0,
+          "mean": 23.6,
           "min": 7.0,
           "max": 37.0
         }
       },
       "by_age_band": {
         "10-18": {
-          "count": 23,
-          "median": 17.0,
-          "mean": 14.7,
+          "count": 25,
+          "median": 18.0,
+          "mean": 15.8,
           "min": 0.0,
-          "max": 36.0
+          "max": 37.0
         },
         "18-30": {
           "count": 20,
@@ -516,22 +518,22 @@
           "max": 37.0
         }
       },
-      "patients_with_longitudinal": 25,
-      "total_data_points": 122,
+      "patients_with_longitudinal": 29,
+      "total_data_points": 139,
       "longitudinal": [
         {
           "year": 0,
-          "median": 17.5,
-          "q1": 9.5,
+          "median": 18.0,
+          "q1": 10.0,
           "q3": 24.0,
-          "n": 92
+          "n": 93
         },
         {
           "year": 1,
-          "median": 15.5,
-          "q1": 9.2,
+          "median": 13.0,
+          "q1": 10.0,
           "q3": 21.0,
-          "n": 20
+          "n": 21
         }
       ]
     }
@@ -540,24 +542,24 @@
     "available": true,
     "sma_drugs": {
       "Spinraza (nusinersen)": {
-        "count": 117,
+        "count": 137,
         "suppressed": false,
-        "percentage": 22.3
+        "percentage": 24.7
       },
       "Evrysdi (risdiplam)": {
-        "count": 31,
+        "count": 33,
         "suppressed": false,
         "percentage": 5.9
       },
       "Zolgensma (onasemnogene)": {
         "count": 39,
         "suppressed": false,
-        "percentage": 7.4
+        "percentage": 7.0
       }
     },
     "total_on_therapy": {
-      "count": 160,
-      "percentage": 30.5
+      "count": 181,
+      "percentage": 32.6
     },
     "therapy_by_sma_type": {
       "Pre-symptomatic": {
@@ -576,25 +578,25 @@
         "suppressed": true
       },
       "SMA - Type 1 (symptoms present by 6 months, does not sit unassisted)": {
-        "Spinraza (nusinersen)": 40,
-        "Evrysdi (risdiplam)": 0,
+        "Spinraza (nusinersen)": 45,
+        "Evrysdi (risdiplam)": 11,
         "Zolgensma (onasemnogene)": 18,
-        "total_on_therapy": 52,
-        "total_patients": 160
+        "total_on_therapy": 57,
+        "total_patients": 166
       },
       "SMA - Type 2 (symptoms present between 7 and 18 months, can sit unassisted but does not stand or walk independently)": {
-        "Spinraza (nusinersen)": 33,
+        "Spinraza (nusinersen)": 41,
         "Evrysdi (risdiplam)": 11,
         "Zolgensma (onasemnogene)": 0,
-        "total_on_therapy": 43,
-        "total_patients": 160
+        "total_on_therapy": 51,
+        "total_patients": 173
       },
       "SMA - Type 3 (symptoms present after 18 months, can stand and walk independently)": {
-        "Spinraza (nusinersen)": 31,
+        "Spinraza (nusinersen)": 38,
         "Evrysdi (risdiplam)": 0,
         "Zolgensma (onasemnogene)": 0,
-        "total_on_therapy": 36,
-        "total_patients": 109
+        "total_on_therapy": 44,
+        "total_patients": 120
       },
       "Unknown": {
         "Spinraza (nusinersen)": 0,
@@ -606,48 +608,53 @@
       }
     },
     "spinraza_maintenance": {
-      "total_records": 7783,
-      "unique_patients": 253
+      "total_records": 8044,
+      "unique_patients": 269
     },
     "top_drugs": [
       {
         "drug": "Spinraza",
-        "patients": 117,
-        "percentage": 22.3
+        "patients": 137,
+        "percentage": 24.7
       },
       {
         "drug": "Zyprexa",
-        "patients": 54,
-        "percentage": 10.3
+        "patients": 73,
+        "percentage": 13.2
       },
       {
         "drug": "Albuterol",
-        "patients": 38,
-        "percentage": 7.3
+        "patients": 48,
+        "percentage": 8.6
       },
       {
         "drug": "Zolgensma",
         "patients": 39,
-        "percentage": 7.4
+        "percentage": 7.0
       },
       {
         "drug": "Albuterol inhaled",
-        "patients": 29,
-        "percentage": 5.5
+        "patients": 31,
+        "percentage": 5.6
       },
       {
         "drug": "Budesonide",
-        "patients": 20,
-        "percentage": 3.8
+        "patients": 22,
+        "percentage": 4.0
       },
       {
         "drug": "Prednisone",
         "patients": 17,
-        "percentage": 3.2
+        "percentage": 3.1
+      },
+      {
+        "drug": "Gabapentin",
+        "patients": 13,
+        "percentage": 2.3
       },
       {
         "drug": "Evrysdi",
-        "patients": 31,
+        "patients": 33,
         "percentage": 5.9
       }
     ]
@@ -655,9 +662,9 @@
   "respiratory": {
     "available": true,
     "fvc_pct": {
-      "count": 162,
-      "median": 65.0,
-      "mean": 65.4,
+      "count": 181,
+      "median": 67.0,
+      "mean": 66.7,
       "min": 6.0,
       "max": 130.0,
       "histogram": {
@@ -680,50 +687,57 @@
         ],
         "counts": [
           2,
-          8,
-          13,
-          12,
-          19,
-          13,
-          22,
-          17,
-          17,
-          16,
           9,
+          14,
+          13,
+          19,
+          15,
+          23,
+          22,
+          18,
+          18,
           10,
-          2,
-          2,
+          12,
+          3,
+          3,
           0
         ]
       },
       "longitudinal": [
         {
           "year": 0,
-          "median": 65.0,
-          "q1": 42.0,
-          "q3": 90.5,
-          "n": 143
+          "median": 69.0,
+          "q1": 44.0,
+          "q3": 93.8,
+          "n": 158
         },
         {
           "year": 1,
-          "median": 58.0,
-          "q1": 30.0,
-          "q3": 79.2,
-          "n": 48
+          "median": 61.5,
+          "q1": 36.8,
+          "q3": 80.0,
+          "n": 56
         },
         {
           "year": 2,
-          "median": 61.0,
-          "q1": 37.0,
-          "q3": 81.0,
-          "n": 49
+          "median": 62.0,
+          "q1": 41.5,
+          "q3": 81.8,
+          "n": 54
         },
         {
           "year": 3,
-          "median": 48.0,
-          "q1": 30.5,
-          "q3": 92.5,
-          "n": 19
+          "median": 58.5,
+          "q1": 31.0,
+          "q3": 85.8,
+          "n": 24
+        },
+        {
+          "year": 4,
+          "median": 72.0,
+          "q1": 48.5,
+          "q3": 88.5,
+          "n": 11
         }
       ]
     }
@@ -732,11 +746,11 @@
     "available": true,
     "ambulatory_status": {
       "distribution": {
-        "Not ambulatory": 252,
+        "Not ambulatory": 261,
         "Ambulatory without difficulty": 85,
-        "Ambulatory with difficulty (incl. categories under 11)": 54
+        "Ambulatory with difficulty (incl. categories under 11)": 57
       },
-      "total_reported": 391
+      "total_reported": 403
     }
   },
   "state_distribution": {
@@ -745,15 +759,15 @@
     "states": [
       {
         "state": "FL",
-        "total": 91
+        "total": 93
+      },
+      {
+        "state": "CA",
+        "total": 53
       },
       {
         "state": "MN",
         "total": 51
-      },
-      {
-        "state": "CA",
-        "total": 47
       },
       {
         "state": "PA",
@@ -772,6 +786,10 @@
         "total": 27
       },
       {
+        "state": "TN",
+        "total": 27
+      },
+      {
         "state": "TX",
         "total": 25
       },
@@ -780,12 +798,12 @@
         "total": 21
       },
       {
-        "state": "OH",
-        "total": 18
+        "state": "CO",
+        "total": 20
       },
       {
-        "state": "TN",
-        "total": 15
+        "state": "OH",
+        "total": 18
       },
       {
         "state": "MT",
@@ -797,15 +815,15 @@
       },
       {
         "state": "Other States (n<11 each)",
-        "total": 52
+        "total": 43
       }
     ]
   },
   "demographics": {
     "available": true,
     "diagnosis_age": {
-      "count": 461,
-      "median": 1.0,
+      "count": 487,
+      "median": 1.1,
       "mean": 4.2,
       "min": 0.0,
       "max": 61.0,
@@ -822,21 +840,21 @@
           "50-80"
         ],
         "counts": [
-          169,
-          56,
-          89,
-          67,
-          27,
-          21,
-          13,
+          174,
+          57,
+          96,
+          74,
+          30,
+          23,
+          14,
           13,
           6
         ]
       }
     },
     "enrollment_age": {
-      "count": 523,
-      "median": 9.5,
+      "count": 542,
+      "median": 9.6,
       "mean": 15.5,
       "min": 0.0,
       "max": 74.0,
@@ -851,20 +869,20 @@
           "50-80"
         ],
         "counts": [
-          96,
-          73,
-          98,
-          95,
-          65,
-          69,
-          27
+          97,
+          74,
+          105,
+          102,
+          66,
+          70,
+          28
         ]
       }
     },
     "gender": {
       "distribution": {
-        "Male": 277,
-        "Female (incl. categories under 11)": 247
+        "Male": 290,
+        "Female (incl. categories under 11)": 265
       }
     }
   },
@@ -872,9 +890,9 @@
     "available": true,
     "current_status": {
       "distribution": {
-        "Not ambulatory": 252,
+        "Not ambulatory": 261,
         "Ambulatory without difficulty": 85,
-        "Ambulatory with difficulty (incl. categories under 11)": 54
+        "Ambulatory with difficulty (incl. categories under 11)": 57
       }
     }
   },
@@ -885,7 +903,7 @@
       {
         "id": "1411",
         "name": "Nemours Children's Hospital",
-        "patients": 62
+        "patients": 64
       },
       {
         "id": "1095",
@@ -933,9 +951,19 @@
         "patients": 21
       },
       {
+        "id": "1229",
+        "name": "Children's Hospital of Colorado",
+        "patients": 20
+      },
+      {
         "id": "1259",
         "name": "Cook Children's Medical Center",
         "patients": 19
+      },
+      {
+        "id": "1402",
+        "name": "Le Bonheur Children's Hospital",
+        "patients": 18
       },
       {
         "id": "1359",
@@ -946,6 +974,11 @@
         "id": "1064",
         "name": "University of Kansas Medical Center",
         "patients": 13
+      },
+      {
+        "id": "1347",
+        "name": "UCSF Benioff Children's Hospital",
+        "patients": 12
       },
       {
         "id": "1438",
@@ -959,32 +992,14 @@
         "suppressed": true
       },
       {
-        "id": "1229",
-        "name": "Children's Hospital of Colorado",
+        "id": "1184",
+        "name": "Wesley Neurology Clinic",
         "patients": null,
         "suppressed": true
       },
       {
         "id": "1328",
         "name": "Cincinnati Children's Hospital Medical Center",
-        "patients": null,
-        "suppressed": true
-      },
-      {
-        "id": "1347",
-        "name": "UCSF Benioff Children's Hospital",
-        "patients": null,
-        "suppressed": true
-      },
-      {
-        "id": "1402",
-        "name": "Le Bonheur Children's Hospital",
-        "patients": null,
-        "suppressed": true
-      },
-      {
-        "id": "1184",
-        "name": "Wesley Neurology Clinic",
         "patients": null,
         "suppressed": true
       },
@@ -1003,6 +1018,12 @@
       {
         "id": "1430",
         "name": "Temple University Hospital",
+        "patients": null,
+        "suppressed": true
+      },
+      {
+        "id": "1021",
+        "name": "Rady Children's Hospital- San Diego",
         "patients": null,
         "suppressed": true
       },
@@ -1037,12 +1058,6 @@
         "suppressed": true
       },
       {
-        "id": "1001",
-        "name": "University of Alabama at Birmingham",
-        "patients": null,
-        "suppressed": true
-      },
-      {
         "id": "1448",
         "name": "Yale University School of Medicine",
         "patients": null,
@@ -1061,8 +1076,8 @@
         "suppressed": true
       },
       {
-        "id": "1021",
-        "name": "Rady Children's Hospital- San Diego",
+        "id": "1001",
+        "name": "University of Alabama at Birmingham",
         "patients": null,
         "suppressed": true
       },

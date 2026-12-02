@@ -108,8 +108,7 @@ st.caption(
     f"{cohort.get('facilities', 0)} clinical sites, {STUDY_FULL_NAME}. Enrollment "
     f"{STUDY_START} to {cohort.get('enrollment_last', 'n/a')}. Some records also include "
     f"earlier USNDR visits. "
-    f"Cohort: {cohort.get('cohort_definition', '')}, excluding USNDR legacy "
-    f"participants (see Methods)."
+    f"Cohort: {cohort.get('cohort_definition', '')} (see Methods)."
 )
 
 # --------------------------------------------------------------------------
@@ -517,9 +516,8 @@ def render_insurance():
 
     **Data from before 2019.** {RETROSPECTIVE_NOTE}
 
-    **Cohort.** {cohort.get('cohort_definition', '')}. USNDR legacy participants
-    are excluded, consistent with every other figure published in this app.
-    {USNDR_DEFINITION}
+    **Cohort.** {cohort.get('cohort_definition', '')}. The same cohort is used
+    for every figure published in this app. {USNDR_DEFINITION}
 
     **Not a prevalence estimate.** MOVR is a clinic-based registry of participants
     enrolled at {cohort.get('facilities', 0)} participating neuromuscular centers.
