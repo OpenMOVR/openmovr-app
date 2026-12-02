@@ -227,7 +227,23 @@ st.caption(
 
 st.markdown(
     f"""
-    **v{APP_VERSION}** — released 2026-09-28 (current)
+    **v{APP_VERSION}** — released 2026-12-02 (current)
+    - **Small counts protected everywhere.** No published figure shows 1 to 10
+      participants. Small categories are combined, neighbouring age bands
+      merged, and small site counts hidden in groups
+    - **Ambulatory status** on the Community Snapshot: status at each
+      participant's last assessed visit, using current ambulatory status first
+      and other fields where it is blank, with how each is derived, how well
+      it agrees, and known data quality issues
+    - **Data Dictionary** shows, for each field and disease, whether it is on
+      the form and how many participants have data
+    - **Enrollment over time** by disease and quarter; state-level enrollment
+      is no longer published
+    - **58 sites**: five sites were counted twice under a second facility ID
+    - **Study dates and definitions**: MOVR Data Hub Study from January 1,
+      2019; USNDR defined and cited; how retrospective data was entered
+
+    **v0.3.0** — released 2026-09-28
     - **Community Snapshot** page: study-wide demographics, health insurance
       and minimum diagnosis elements across all seven disease types
     - Health insurance reported four ways — overall, by disease, by disease
@@ -244,7 +260,7 @@ st.markdown(
     - Disease Explorer with demographic breakdowns, diagnosis profiles, and Clinical Summary Preview
     - Clinical Analytics for DMD, LGMD, ALS, and SMA organized by clinical domains (DUA required)
     - Curated Data Dictionary with 1,024 fields classified into 19 clinical domains
-    - Anonymized site map with per-disease filtering across 58 participating sites
+    - Anonymized site map with per-disease filtering across 60+ participating sites
     - Disease-specific therapies tracking (gene therapy, antisense, ERT, disease-modifying)
     - Cumulative and monthly enrollment charts per disease and across registry
     - Site Analytics with site-vs-overall comparisons (DUA required)

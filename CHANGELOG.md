@@ -7,7 +7,7 @@ Dates are release dates. They are not the date of the underlying data — every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
-## Unreleased (v0.4.0 in progress)
+## v0.4.0 — 2026-12-02
 
 - **Small counts, every shape.** A scan of all published snapshots found participant counts
   from 1 to 10 well beyond the pooled buckets: open categories (education, insurance, diagnosis

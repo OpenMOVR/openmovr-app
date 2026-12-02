@@ -201,6 +201,10 @@ is the grouping that resolved it.
 - Prototype banner replaced with a provenance banner carrying the data
   extract date, statistics generation date and app version
 - v0.3.0, `CHANGELOG.md` added, About page keeps prior releases
+- v0.4.0 (2026-12-02), `utils/suppression.enforce_min_cell()` runs on every
+  snapshot; ambulatory status and field coverage come from movr-clinical-analytics;
+  enrollment timeline by disease and quarter; `_legacy` site IDs merged (58 sites);
+  study dated from 2019-01-01
 - Fixed: snapshot generator no longer wipes site coordinates without
   pgeocode; sidebar CSS no longer hardcodes the version
 
