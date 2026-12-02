@@ -241,70 +241,14 @@ st.subheader("Recruitment Over Time")
 try:
     _snapshot = get_cached_snapshot()
     timeline = _snapshot.get('enrollment_timeline', {})
-    by_sdm = timeline.get('by_state_disease_month', [])
-
-    if by_sdm:
-        recruit_df = pd.DataFrame(by_sdm)
-        recruit_df['month'] = pd.to_datetime(recruit_df['month'])
-
-        # State selector
-        all_states = sorted(recruit_df['state'].unique())
-        selected_states = st.multiselect(
-            "Filter by State",
-            options=all_states,
-            default=None,
-            key="recruit_state_filter",
-            help="Leave empty to show all states"
-        )
-
-        if selected_states:
-            plot_df = recruit_df[recruit_df['state'].isin(selected_states)]
-        else:
-            plot_df = recruit_df
-
-        # Aggregate by month + disease (across selected states)
-        agg_df = plot_df.groupby(['month', 'disease'], as_index=False)['count'].sum()
-        agg_df = agg_df.sort_values(['disease', 'month'])
-        agg_df['cumulative'] = agg_df.groupby('disease')['count'].cumsum()
-
-        title_suffix = f" ({', '.join(selected_states)})" if selected_states else " (All States)"
-
-        col_cumul, col_monthly = st.columns(2)
+    if timeline.get('by_disease_quarter'):
+        from components.enrollment import cumulative_chart, new_enrollment_chart, timeline_caption
+        col_cumul, col_new = st.columns(2)
         with col_cumul:
-            fig = px.line(
-                agg_df,
-                x='month',
-                y='cumulative',
-                color='disease',
-                title=f'Cumulative Recruitment{title_suffix}',
-                labels={'month': '', 'cumulative': 'Cumulative Participants', 'disease': 'Disease'},
-            )
-            fig.update_layout(height=450, legend=dict(orientation='h', y=-0.15))
-            st.plotly_chart(fig, use_container_width=True)
-
-        with col_monthly:
-            monthly_df = plot_df.groupby('month', as_index=False)['count'].sum()
-            fig_m = px.bar(
-                monthly_df,
-                x='month',
-                y='count',
-                title=f'Monthly New Enrollments{title_suffix}',
-                labels={'month': '', 'count': 'New Participants'},
-                color_discrete_sequence=['#1E88E5'],
-            )
-            fig_m.update_layout(height=450)
-            st.plotly_chart(fig_m, use_container_width=True)
-
-        # Notes
-        notes = []
-        missing = timeline.get('missing_date_count', 0)
-        clamped = timeline.get('pre_study_clamped', 0)
-        if missing > 0:
-            notes.append(f"{missing} participants with missing enrollment dates defaulted to first encounter or study start (Nov 2018)")
-        if clamped > 0:
-            notes.append(f"{clamped} pre-study enrollment dates clamped to first encounter or study start")
-        notes.append("State is determined by facility location, not participant residence")
-        st.caption(" | ".join(notes))
+            cumulative_chart(timeline, key="facility_enroll_cumul")
+        with col_new:
+            new_enrollment_chart(timeline, key="facility_enroll_new")
+        st.caption(timeline_caption(timeline, _snapshot.get('metadata')))
     else:
         st.info("Enrollment timeline data not available in snapshot.")
 except Exception as e:

@@ -26,6 +26,7 @@ import pandas as pd
 
 # Add src to Python path
 sys.path.insert(0, str(Path(__file__).parent.parent))
+from utils.suppression import pool_small, pool_small_rows, merge_small_periods, enforce_min_cell  # noqa: E402
 
 from src.analytics.cohorts import get_base_cohort, get_disease_counts
 from src.config import get_config
@@ -46,6 +47,8 @@ def generate_snapshot(include_usndr: bool = False) -> dict:
 
     # Load base cohort (MOVR only by default)
     base_cohort = get_base_cohort(include_usndr=include_usndr)
+    enrollment_corrections = _correct_enrollment_dates(base_cohort)
+    legacy_sites_merged = _merge_legacy_site_ids(base_cohort)
 
     # Get disease distribution
     disease_counts_df = get_disease_counts(base_cohort)
@@ -56,7 +59,9 @@ def generate_snapshot(include_usndr: bool = False) -> dict:
             "generated_at": datetime.now().isoformat(),
             "generated_timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "includes_usndr": include_usndr,
-            "cohort_type": "MOVR + USNDR" if include_usndr else "MOVR only"
+            "cohort_type": "MOVR + USNDR" if include_usndr else "MOVR only",
+            "enrollment_date_corrections": enrollment_corrections,
+            "legacy_site_ids_merged": legacy_sites_merged,
         },
 
         "enrollment": {
@@ -175,13 +180,9 @@ def _compute_disease_profiles(base_cohort: dict) -> dict:
             return []
         vc = cleaned.value_counts()
         # HIPAA small-cell suppression: categories with n < 11 → grouped
-        reportable = vc[vc >= min_cell]
-        suppressed = vc[vc < min_cell]
-        if not suppressed.empty:
-            reportable = reportable.copy()
-            reportable['Suppressed (n<11)'] = suppressed.sum()
-        result = reportable.sort_values(ascending=False).head(top_n)
-        return [{"label": str(k), "count": int(v)} for k, v in result.items()]
+        pooled = pool_small({str(k): int(v) for k, v in vc.items()}, min_cell)
+        result = sorted(pooled.items(), key=lambda kv: -(kv[1] or 0))[:top_n]
+        return [{"label": k, "count": v} for k, v in result]
 
     def _insurance_counts(series, top_n=15):
         """Return insurance value counts after splitting multi-select entries."""
@@ -595,6 +596,7 @@ def _insurance_breakdown(frame, min_cell=_MIN_CELL) -> dict:
             "pct_of_responders": round(suppressed / responders * 100, 1),
             "suppressed": True,
         })
+    result["categories"] = pool_small_rows(result["categories"], min_cell=min_cell)
 
     def _measure(pred):
         n = sum(1 for tokens in token_sets if pred(tokens))
@@ -674,7 +676,7 @@ def _compute_community_profile(base_cohort: dict) -> dict:
                         "count": suppressed,
                         "pct": round(suppressed / total * 100, 1),
                         "suppressed": True})
-        return out
+        return pool_small_rows(out)
 
     def _race(series):
         vals = series.dropna()
@@ -705,7 +707,7 @@ def _compute_community_profile(base_cohort: dict) -> dict:
                         "count": suppressed,
                         "pct": round(suppressed / total * 100, 1),
                         "suppressed": True})
-        return out
+        return pool_small_rows(out)
 
     ages = frame['_age'].dropna()
     age_bins = [0, 5, 10, 18, 30, 40, 50, 60, 70, 80, 110]
@@ -1093,17 +1095,74 @@ def _compute_inter_visit_intervals(enc_dated) -> dict:
     return result
 
 
+STUDY_START_DATE = pd.Timestamp('2019-01-01')
+
+
+def _merge_legacy_site_ids(base_cohort: dict) -> int:
+    """Count each site once: "1441_legacy" and "1441" are the same facility.
+
+    The extract gives five sites a second, "_legacy" facility ID (USNDR-era records).
+    Left alone, a site holding participants under both IDs is counted twice in the
+    facility total, the site list and the map. Strips the suffix in every table, then
+    recomputes facility_info. Returns how many legacy IDs were merged.
+    """
+    from src.analytics.cohorts import _compute_facility_info
+    merged = set()
+    for key, df in base_cohort.items():
+        if isinstance(df, pd.DataFrame) and 'FACILITY_DISPLAY_ID' in df.columns:
+            ids = df['FACILITY_DISPLAY_ID'].astype(str)
+            legacy = ids.str.endswith('_legacy')
+            merged |= set(ids[legacy].unique())
+            df.loc[legacy, 'FACILITY_DISPLAY_ID'] = ids[legacy].str.replace(
+                '_legacy', '', regex=False)
+    if 'demographics' in base_cohort:
+        base_cohort['facility_info'] = _compute_facility_info(base_cohort['demographics'])
+    return len(merged)
+
+
+def _correct_enrollment_dates(base_cohort: dict) -> dict:
+    """Fix enrollment dates that cannot be right, once, before anything uses them.
+
+    The MOVR Data Hub Study began 2019-01-01 (earlier visits are USNDR-protocol data), so
+    an earlier `enroldt` is not a MOVR Data Hub enrollment (KNOWN_ISSUES SCHEMA-017 in movr-clinical-analytics; two are year
+    typos). Those, and missing dates, are set to the participant's first visit on or
+    after the study start. A participant with no such visit keeps a missing date.
+    Retrospective visits before enrollment are allowed and are not touched.
+
+    Modifies base_cohort['demographics'] in place; returns counts for the metadata.
+    """
+    demo = base_cohort.get('demographics', pd.DataFrame())
+    enc = base_cohort.get('encounters', pd.DataFrame())
+    if demo.empty or 'enroldt' not in demo.columns or enc.empty:
+        return {}
+    enrol = pd.to_datetime(demo['enroldt'], errors='coerce', format='mixed')
+    visits = pd.to_datetime(enc['encntdt'], errors='coerce', format='mixed')
+    first_in_study = (enc.assign(_t=visits)
+                      .loc[lambda x: x['_t'] >= STUDY_START_DATE]
+                      .groupby('FACPATID')['_t'].min())
+    pre = enrol < STUDY_START_DATE
+    missing = enrol.isna()
+    fix = pre | missing
+    replacement = demo.loc[fix, 'FACPATID'].map(first_in_study)
+    demo.loc[fix, 'enroldt'] = replacement.dt.strftime('%Y-%m-%d')
+    return {
+        "rule": ("Enrollment dates before the study start (2019-01-01) or missing are "
+                 "set to the participant's first visit on or after 2019-01-01."),
+        "before_study_start_corrected": int(pre.sum()),
+        "missing_filled": int((missing & replacement.notna()).sum()),
+        "missing_remaining": int((missing & replacement.isna()).sum()),
+    }
+
+
 def _compute_enrollment_timeline(base_cohort: dict) -> dict:
     """Compute monthly enrollment counts by disease and by state+disease.
 
-    Missing enrollment dates are defaulted to the study start (2018-11-01).
+    Missing enrollment dates are defaulted to the study start (2019-01-01).
     Dates before the study start are preserved but flagged.
     """
     demo = base_cohort.get('demographics', pd.DataFrame())
     if demo.empty or 'FACPATID' not in demo.columns or 'enroldt' not in demo.columns:
         return {}
-
-    STUDY_START_DATE = pd.Timestamp('2018-11-01')
 
     df = demo[['FACPATID', 'enroldt', 'dstype', 'FACILITY_DISPLAY_ID']].copy()
     df = df.drop_duplicates('FACPATID')
@@ -1145,54 +1204,39 @@ def _compute_enrollment_timeline(base_cohort: dict) -> dict:
         else:
             df.at[idx, 'enrol_date'] = STUDY_START_DATE
 
-    # Build facility→state map from sites tracker Excel
-    fac_state = {}
-    try:
-        sites_path = Path(__file__).parent.parent / 'data' / 'MOVR Sites - Tracker Information - EK.xlsx'
-        if sites_path.exists():
-            sites_df = pd.read_excel(sites_path)
-            id_col = next((c for c in sites_df.columns if 'display' in c.lower() and 'id' in c.lower()), None)
-            st_col = next((c for c in sites_df.columns if c.lower() == 'state'), None)
-            if id_col and st_col:
-                fac_state = dict(zip(
-                    sites_df[id_col].astype(str),
-                    sites_df[st_col].astype(str)
-                ))
-    except Exception:
-        pass
+    # Public release: enrollment by disease and calendar quarter only. The earlier
+    # state x disease x month table published mostly single participants (1,430 of
+    # 1,464 rows were under 11), so state is not published and quarters are merged
+    # until every bin holds at least 11 (utils/suppression.merge_small_periods).
+    df['quarter'] = df['enrol_date'].dt.to_period('Q')
+    q_all = pd.period_range(df['quarter'].min(), df['quarter'].max(), freq='Q')
 
-    # Map facility to state
-    df['state'] = df['FACILITY_DISPLAY_ID'].astype(str).map(fac_state)
+    def _bins(sub):
+        vc = sub['quarter'].value_counts()
+        series = [(q, q, int(vc.get(q, 0))) for q in q_all]
+        out = []
+        for start, end, n in merge_small_periods(series):
+            label = f"{start.year} Q{start.quarter}" if start == end else \
+                f"{start.year} Q{start.quarter} to {end.year} Q{end.quarter}"
+            out.append({
+                "period": label,
+                "start": start.start_time.strftime('%Y-%m-%d'),
+                "end": end.end_time.strftime('%Y-%m-%d'),
+                "count": n,
+            })
+        return out
 
-    # Monthly period
-    df['month'] = df['enrol_date'].dt.to_period('M').astype(str)
-
-    # --- By disease + month ---
-    by_dm = df.groupby(['month', 'dstype']).size().reset_index(name='count')
-    by_disease_month = []
-    for _, row in by_dm.iterrows():
-        by_disease_month.append({
-            "month": row['month'],
-            "disease": row['dstype'],
-            "count": int(row['count']),
-        })
-
-    # --- By state + disease + month ---
-    by_sdm = df.dropna(subset=['state']).groupby(['month', 'state', 'dstype']).size().reset_index(name='count')
-    by_state_disease_month = []
-    for _, row in by_sdm.iterrows():
-        by_state_disease_month.append({
-            "month": row['month'],
-            "state": row['state'],
-            "disease": row['dstype'],
-            "count": int(row['count']),
-        })
+    by_disease_quarter = []
+    for disease, sub in df.groupby('dstype'):
+        for b in _bins(sub):
+            by_disease_quarter.append({"disease": disease, **b})
 
     return {
-        "by_disease_month": by_disease_month,
-        "by_state_disease_month": by_state_disease_month,
-        "missing_date_count": missing_count,
-        "pre_study_clamped": clamped_count,
+        "by_disease_quarter": by_disease_quarter,
+        "all_diseases_by_quarter": _bins(df),
+        "granularity_note": ("Enrollment is published by disease and calendar quarter. "
+                             "Quarters are combined where fewer than 11 participants "
+                             "enrolled. State-level enrollment is not published."),
         "total_patients": int(len(df)),
     }
 
@@ -1706,7 +1750,7 @@ def save_snapshot(snapshot: dict, output_path: Path):
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, 'w') as f:
-        json.dump(snapshot, f, indent=2, default=str)
+        json.dump(enforce_min_cell(json.loads(json.dumps(snapshot, default=str))), f, indent=2)
 
     print(f"\n✅ Snapshot saved to: {output_path}")
 
@@ -1714,7 +1758,7 @@ def save_snapshot(snapshot: dict, output_path: Path):
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     backup_path = output_path.parent / f"{output_path.stem}_{timestamp}.json"
     with open(backup_path, 'w') as f:
-        json.dump(snapshot, f, indent=2, default=str)
+        json.dump(enforce_min_cell(json.loads(json.dumps(snapshot, default=str))), f, indent=2)
 
     print(f"📁 Backup saved to: {backup_path}")
 

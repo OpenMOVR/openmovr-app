@@ -28,7 +28,7 @@ from components.charts import (
 from components.tables import display_cohort_summary, static_table
 from components.sidebar import inject_global_css, render_sidebar_footer, render_page_footer, render_page_header
 from utils.cache import get_cached_snapshot
-from config.settings import PAGE_ICON, DISEASE_DISPLAY_ORDER, COLOR_SCHEMES
+from config.settings import PAGE_ICON, DISEASE_DISPLAY_ORDER, COLOR_SCHEMES, USNDR_DEFINITION
 
 _logo_path = Path(__file__).parent.parent / "assets" / "movr_logo_clean_nobackground.png"
 
@@ -196,38 +196,12 @@ if not _has_parquet:
     # ENROLLMENT OVER TIME
     # ===================================================================
     timeline = snapshot.get('enrollment_timeline', {})
-    by_dm = timeline.get('by_disease_month', [])
-    if by_dm:
+    if timeline.get('by_disease_quarter'):
+        from components.enrollment import cumulative_chart, timeline_caption
         st.markdown("---")
         st.subheader("Enrollment Over Time")
-
-        tl_df = pd.DataFrame(by_dm)
-        tl_df['month'] = pd.to_datetime(tl_df['month'])
-        tl_df = tl_df.sort_values(['disease', 'month'])
-
-        # Cumulative per disease
-        tl_df['cumulative'] = tl_df.groupby('disease')['count'].cumsum()
-
-        fig = px.line(
-            tl_df,
-            x='month',
-            y='cumulative',
-            color='disease',
-            title='Cumulative Enrollment by Disease',
-            labels={'month': 'Date', 'cumulative': 'Cumulative Participants', 'disease': 'Disease'},
-        )
-        fig.update_layout(height=450, xaxis_title='', yaxis_title='Cumulative Participants')
-        st.plotly_chart(fig, use_container_width=True)
-
-        notes = []
-        missing = timeline.get('missing_date_count', 0)
-        clamped = timeline.get('pre_study_clamped', 0)
-        if missing > 0:
-            notes.append(f"{missing} participants with missing enrollment dates defaulted to first encounter or study start (Nov 2018)")
-        if clamped > 0:
-            notes.append(f"{clamped} pre-study enrollment dates clamped to first encounter or study start")
-        if notes:
-            st.caption(" | ".join(notes))
+        cumulative_chart(timeline, height=450, key="explorer_enroll_cumul")
+        st.caption(timeline_caption(timeline, snapshot.get('metadata')))
 
     # ===================================================================
     # TABS: Demographics | Diagnosis | Clinical Summary Preview | Data Summary
@@ -543,6 +517,7 @@ else:
             default=False,
             key="usndr_toggle_explorer"
         )
+        st.caption(USNDR_DEFINITION)
 
     # Load disease cohort
     with st.spinner(f"Loading {selected_disease} cohort..."):
@@ -740,11 +715,11 @@ else:
                     cleaned_ethnic = demo_df["ethnic"].dropna().map(_clean_race).dropna()
                     if not cleaned_ethnic.empty:
                         vc = cleaned_ethnic.value_counts()
-                        reportable = vc[vc >= _SMALL_CELL]
-                        suppressed = vc[vc < _SMALL_CELL]
-                        if not suppressed.empty:
-                            reportable = reportable.copy()
-                            reportable['Suppressed (n<11)'] = suppressed.sum()
+                        from utils.suppression import pool_small
+                        _pooled = pool_small({str(k): int(v) for k, v in vc.items()})
+                        reportable = pd.Series(
+                            {k: v for k, v in _pooled.items() if v is not None}
+                        ).sort_values(ascending=False)
                         labels = [str(k)[:40] for k in reversed(reportable.index)]
                         values = list(reversed(reportable.values))
                         fig = go.Figure(go.Bar(

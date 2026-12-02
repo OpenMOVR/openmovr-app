@@ -1,0 +1,920 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-02T13:28:56",
+    "generator": "movr-clinical-analytics/scripts/openmovr/generate_ambulatory_snapshot.py",
+    "method_version": "1.3",
+    "data_cutoff_date": "2025-04-01",
+    "cohort": "MOVR study participants, enrollment validated (USNDR legacy excluded)",
+    "min_cell": 11,
+    "small_cell_policy": "Counts below 11 are suppressed. Where one suppressed cell could be recovered from the row total, the next smallest cell is suppressed as well."
+  },
+  "definition": "Ambulatory status at each participant's most recent visit with an ambulation assessment. Current ambulatory status (curramb) is used first; where it is blank, disease-specific fields that answer the same question fill the gap. See rules and validation per disease.",
+  "diseases": [
+    {
+      "disease": "ALS",
+      "participants": 1652,
+      "rules": [
+        {
+          "order": 1,
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct"
+        },
+        {
+          "order": 2,
+          "field": "walking",
+          "label": "ALSFRS-R walking item",
+          "confidence": "high"
+        },
+        {
+          "order": 3,
+          "field": "amblloss",
+          "label": "Loss of ambulation recorded",
+          "confidence": "lower"
+        }
+      ],
+      "status_latest": [
+        {
+          "label": "Ambulatory",
+          "count": 1044,
+          "pct_of_participants": 63.2,
+          "pct_of_assessed": 65.5
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 551,
+          "pct_of_participants": 33.4,
+          "pct_of_assessed": 34.5
+        },
+        {
+          "label": "No ambulation data",
+          "count": 57,
+          "pct_of_participants": 3.5,
+          "pct_of_assessed": null
+        }
+      ],
+      "assessed_participants": 1595,
+      "pct_assessed": 96.5,
+      "status_sources": [
+        {
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct",
+          "participants": 942
+        },
+        {
+          "field": "walking",
+          "label": "ALSFRS-R walking item",
+          "confidence": "high",
+          "participants": 611
+        },
+        {
+          "field": "amblloss",
+          "label": "Loss of ambulation recorded",
+          "confidence": "lower",
+          "participants": 42
+        }
+      ],
+      "curramb_only": [
+        {
+          "label": "Ambulatory",
+          "count": 618,
+          "pct_of_participants": 37.4
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 327,
+          "pct_of_participants": 19.8
+        },
+        {
+          "label": "No ambulation data",
+          "count": 707,
+          "pct_of_participants": 42.8
+        }
+      ],
+      "pct_assessed_curramb_only": 57.2,
+      "validation": [
+        {
+          "field": "walking",
+          "label": "ALSFRS-R walking item",
+          "confidence": "high",
+          "paired_visits": 2128,
+          "agreement_pct": 96.0,
+          "paired_participants": 821,
+          "agreement_participant_pct": 96.5
+        },
+        {
+          "field": "amblloss",
+          "label": "Loss of ambulation recorded",
+          "confidence": "lower",
+          "paired_visits": 813,
+          "agreement_pct": 83.6,
+          "paired_participants": 347,
+          "agreement_participant_pct": 85.0
+        }
+      ],
+      "data_quality": {
+        "participants_with_2plus_assessments": 573,
+        "reversals": 36,
+        "reversal_pct": 6.3
+      },
+      "field_coverage": [
+        {
+          "field": "curramb",
+          "participants_with_value": 950,
+          "pct_participants": 57.5
+        },
+        {
+          "field": "walking",
+          "participants_with_value": 1464,
+          "pct_participants": 88.6
+        },
+        {
+          "field": "amblloss",
+          "participants_with_value": 1649,
+          "pct_participants": 99.8
+        }
+      ]
+    },
+    {
+      "disease": "BMD",
+      "participants": 149,
+      "rules": [
+        {
+          "order": 1,
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct"
+        },
+        {
+          "order": 2,
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high"
+        },
+        {
+          "order": 3,
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high"
+        }
+      ],
+      "status_latest": [
+        {
+          "label": "Ambulatory",
+          "count": 115,
+          "pct_of_participants": 77.2,
+          "pct_of_assessed": 77.2
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 34,
+          "pct_of_participants": 22.8,
+          "pct_of_assessed": 22.8
+        },
+        {
+          "label": "No ambulation data",
+          "count": 0,
+          "pct_of_participants": 0.0,
+          "pct_of_assessed": null
+        }
+      ],
+      "assessed_participants": 149,
+      "pct_assessed": 100.0,
+      "status_sources": [
+        {
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct",
+          "participants": 96
+        },
+        {
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high",
+          "participants": 53
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "participants": 0
+        }
+      ],
+      "curramb_only": [
+        {
+          "label": "Ambulatory",
+          "count": 75,
+          "pct_of_participants": 50.3
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 21,
+          "pct_of_participants": 14.1
+        },
+        {
+          "label": "No ambulation data",
+          "count": 53,
+          "pct_of_participants": 35.6
+        }
+      ],
+      "pct_assessed_curramb_only": 64.4,
+      "validation": [
+        {
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high",
+          "paired_visits": 167,
+          "agreement_pct": 98.2,
+          "paired_participants": 95,
+          "agreement_participant_pct": 98.9
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "paired_visits": 42,
+          "agreement_pct": 100.0,
+          "paired_participants": 33,
+          "agreement_participant_pct": 100.0
+        }
+      ],
+      "data_quality": {
+        "participants_with_2plus_assessments": 39,
+        "reversals": null,
+        "reversal_pct": null
+      },
+      "field_coverage": [
+        {
+          "field": "curramb",
+          "participants_with_value": 97,
+          "pct_participants": 65.1
+        },
+        {
+          "field": "whlchr",
+          "participants_with_value": 149,
+          "pct_participants": 100.0
+        },
+        {
+          "field": "ttwr10m",
+          "participants_with_value": 44,
+          "pct_participants": 29.5
+        }
+      ]
+    },
+    {
+      "disease": "DMD",
+      "participants": 688,
+      "rules": [
+        {
+          "order": 1,
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct"
+        },
+        {
+          "order": 2,
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high"
+        },
+        {
+          "order": 3,
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high"
+        }
+      ],
+      "status_latest": [
+        {
+          "label": "Ambulatory",
+          "count": 296,
+          "pct_of_participants": 43.0,
+          "pct_of_assessed": 44.3
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 372,
+          "pct_of_participants": 54.1,
+          "pct_of_assessed": 55.7
+        },
+        {
+          "label": "No ambulation data",
+          "count": 20,
+          "pct_of_participants": 2.9,
+          "pct_of_assessed": null
+        }
+      ],
+      "assessed_participants": 668,
+      "pct_assessed": 97.1,
+      "status_sources": [
+        {
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct",
+          "participants": 493
+        },
+        {
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high",
+          "participants": 175
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "participants": 0
+        }
+      ],
+      "curramb_only": [
+        {
+          "label": "Ambulatory",
+          "count": 221,
+          "pct_of_participants": 32.1
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 273,
+          "pct_of_participants": 39.7
+        },
+        {
+          "label": "No ambulation data",
+          "count": 194,
+          "pct_of_participants": 28.2
+        }
+      ],
+      "pct_assessed_curramb_only": 71.8,
+      "validation": [
+        {
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high",
+          "paired_visits": 1272,
+          "agreement_pct": 98.4,
+          "paired_participants": 491,
+          "agreement_participant_pct": 98.4
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "paired_visits": 373,
+          "agreement_pct": 98.9,
+          "paired_participants": 172,
+          "agreement_participant_pct": 99.4
+        }
+      ],
+      "data_quality": {
+        "participants_with_2plus_assessments": 336,
+        "reversals": 18,
+        "reversal_pct": 5.4
+      },
+      "field_coverage": [
+        {
+          "field": "curramb",
+          "participants_with_value": 496,
+          "pct_participants": 72.1
+        },
+        {
+          "field": "whlchr",
+          "participants_with_value": 672,
+          "pct_participants": 97.7
+        },
+        {
+          "field": "ttwr10m",
+          "participants_with_value": 239,
+          "pct_participants": 34.7
+        }
+      ]
+    },
+    {
+      "disease": "FSHD",
+      "participants": 184,
+      "rules": [
+        {
+          "order": 1,
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct"
+        },
+        {
+          "order": 2,
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high"
+        },
+        {
+          "order": 3,
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high"
+        }
+      ],
+      "status_latest": [
+        {
+          "label": "Ambulatory",
+          "count": 155,
+          "pct_of_participants": 84.2,
+          "pct_of_assessed": 85.2
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 27,
+          "pct_of_participants": 14.7,
+          "pct_of_assessed": 14.8
+        },
+        {
+          "label": "No ambulation data",
+          "count": 2,
+          "pct_of_participants": 1.1,
+          "pct_of_assessed": null
+        }
+      ],
+      "assessed_participants": 182,
+      "pct_assessed": 98.9,
+      "status_sources": [
+        {
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct",
+          "participants": 131
+        },
+        {
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high",
+          "participants": 51
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "participants": 0
+        }
+      ],
+      "curramb_only": [
+        {
+          "label": "Ambulatory",
+          "count": 110,
+          "pct_of_participants": 59.8
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 21,
+          "pct_of_participants": 11.4
+        },
+        {
+          "label": "No ambulation data",
+          "count": 53,
+          "pct_of_participants": 28.8
+        }
+      ],
+      "pct_assessed_curramb_only": 71.2,
+      "validation": [
+        {
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high",
+          "paired_visits": 218,
+          "agreement_pct": 96.3,
+          "paired_participants": 129,
+          "agreement_participant_pct": 94.6
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "paired_visits": null,
+          "agreement_pct": null,
+          "paired_participants": null,
+          "agreement_participant_pct": null
+        }
+      ],
+      "data_quality": {
+        "participants_with_2plus_assessments": 57,
+        "reversals": null,
+        "reversal_pct": null
+      },
+      "field_coverage": [
+        {
+          "field": "curramb",
+          "participants_with_value": 133,
+          "pct_participants": 72.3
+        },
+        {
+          "field": "whlchr",
+          "participants_with_value": 182,
+          "pct_participants": 98.9
+        },
+        {
+          "field": "ttwr10m",
+          "participants_with_value": 24,
+          "pct_participants": 13.0
+        }
+      ]
+    },
+    {
+      "disease": "LGMD",
+      "participants": 210,
+      "rules": [
+        {
+          "order": 1,
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct"
+        },
+        {
+          "order": 2,
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high"
+        },
+        {
+          "order": 3,
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high"
+        }
+      ],
+      "status_latest": [
+        {
+          "label": "Ambulatory",
+          "count": 146,
+          "pct_of_participants": 69.5,
+          "pct_of_assessed": 71.6
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 58,
+          "pct_of_participants": 27.6,
+          "pct_of_assessed": 28.4
+        },
+        {
+          "label": "No ambulation data",
+          "count": 6,
+          "pct_of_participants": 2.9,
+          "pct_of_assessed": null
+        }
+      ],
+      "assessed_participants": 204,
+      "pct_assessed": 97.1,
+      "status_sources": [
+        {
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct",
+          "participants": 142
+        },
+        {
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high",
+          "participants": 62
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "participants": 0
+        }
+      ],
+      "curramb_only": [
+        {
+          "label": "Ambulatory",
+          "count": 104,
+          "pct_of_participants": 49.5
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 38,
+          "pct_of_participants": 18.1
+        },
+        {
+          "label": "No ambulation data",
+          "count": 68,
+          "pct_of_participants": 32.4
+        }
+      ],
+      "pct_assessed_curramb_only": 67.6,
+      "validation": [
+        {
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high",
+          "paired_visits": 251,
+          "agreement_pct": 97.2,
+          "paired_participants": 140,
+          "agreement_participant_pct": 97.1
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "paired_visits": 30,
+          "agreement_pct": 100.0,
+          "paired_participants": 19,
+          "agreement_participant_pct": 100.0
+        }
+      ],
+      "data_quality": {
+        "participants_with_2plus_assessments": 57,
+        "reversals": null,
+        "reversal_pct": null
+      },
+      "field_coverage": [
+        {
+          "field": "curramb",
+          "participants_with_value": 142,
+          "pct_participants": 67.6
+        },
+        {
+          "field": "whlchr",
+          "participants_with_value": 205,
+          "pct_participants": 97.6
+        },
+        {
+          "field": "ttwr10m",
+          "participants_with_value": 27,
+          "pct_participants": 12.9
+        }
+      ]
+    },
+    {
+      "disease": "Pompe",
+      "participants": 37,
+      "rules": [
+        {
+          "order": 1,
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct"
+        },
+        {
+          "order": 2,
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high"
+        },
+        {
+          "order": 3,
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high"
+        }
+      ],
+      "status_latest": [
+        {
+          "label": "Ambulatory",
+          "count": null,
+          "pct_of_participants": null,
+          "pct_of_assessed": null
+        },
+        {
+          "label": "Not ambulatory",
+          "count": null,
+          "pct_of_participants": null,
+          "pct_of_assessed": null
+        },
+        {
+          "label": "No ambulation data",
+          "count": 0,
+          "pct_of_participants": 0.0,
+          "pct_of_assessed": null
+        }
+      ],
+      "assessed_participants": 37,
+      "pct_assessed": 100.0,
+      "status_sources": [
+        {
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct",
+          "participants": 37
+        },
+        {
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high",
+          "participants": 0
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "participants": 0
+        }
+      ],
+      "curramb_only": [
+        {
+          "label": "Ambulatory",
+          "count": null,
+          "pct_of_participants": null
+        },
+        {
+          "label": "Not ambulatory",
+          "count": null,
+          "pct_of_participants": null
+        },
+        {
+          "label": "No ambulation data",
+          "count": 0,
+          "pct_of_participants": 0.0
+        }
+      ],
+      "pct_assessed_curramb_only": 100.0,
+      "validation": [
+        {
+          "field": "whlchr",
+          "label": "Wheelchair use",
+          "confidence": "high",
+          "paired_visits": 84,
+          "agreement_pct": 96.4,
+          "paired_participants": 34,
+          "agreement_participant_pct": 94.1
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "paired_visits": null,
+          "agreement_pct": null,
+          "paired_participants": null,
+          "agreement_participant_pct": null
+        }
+      ],
+      "data_quality": {
+        "participants_with_2plus_assessments": 22,
+        "reversals": null,
+        "reversal_pct": null
+      },
+      "field_coverage": [
+        {
+          "field": "curramb",
+          "participants_with_value": 37,
+          "pct_participants": 100.0
+        },
+        {
+          "field": "whlchr",
+          "participants_with_value": 36,
+          "pct_participants": 97.3
+        },
+        {
+          "field": "ttwr10m",
+          "participants_with_value": null,
+          "pct_participants": null
+        }
+      ]
+    },
+    {
+      "disease": "SMA",
+      "participants": 524,
+      "rules": [
+        {
+          "order": 1,
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct"
+        },
+        {
+          "order": 2,
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high"
+        },
+        {
+          "order": 3,
+          "field": "walkuspt",
+          "label": "Never walked independently (milestone)",
+          "confidence": "lower"
+        }
+      ],
+      "status_latest": [
+        {
+          "label": "Ambulatory",
+          "count": 140,
+          "pct_of_participants": 26.7,
+          "pct_of_assessed": 31.7
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 301,
+          "pct_of_participants": 57.4,
+          "pct_of_assessed": 68.3
+        },
+        {
+          "label": "No ambulation data",
+          "count": 83,
+          "pct_of_participants": 15.8,
+          "pct_of_assessed": null
+        }
+      ],
+      "assessed_participants": 441,
+      "pct_assessed": 84.2,
+      "status_sources": [
+        {
+          "field": "curramb",
+          "label": "Current ambulatory status",
+          "confidence": "direct",
+          "participants": 388
+        },
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "participants": null
+        },
+        {
+          "field": "walkuspt",
+          "label": "Never walked independently (milestone)",
+          "confidence": "lower",
+          "participants": null
+        }
+      ],
+      "curramb_only": [
+        {
+          "label": "Ambulatory",
+          "count": 135,
+          "pct_of_participants": 25.8
+        },
+        {
+          "label": "Not ambulatory",
+          "count": 253,
+          "pct_of_participants": 48.3
+        },
+        {
+          "label": "No ambulation data",
+          "count": 136,
+          "pct_of_participants": 26.0
+        }
+      ],
+      "pct_assessed_curramb_only": 74.0,
+      "validation": [
+        {
+          "field": "ttwr10m",
+          "label": "Timed 10-meter walk/run recorded",
+          "confidence": "high",
+          "paired_visits": 56,
+          "agreement_pct": 100.0,
+          "paired_participants": 35,
+          "agreement_participant_pct": 100.0
+        },
+        {
+          "field": "walkuspt",
+          "label": "Never walked independently (milestone)",
+          "confidence": "lower",
+          "paired_visits": 551,
+          "agreement_pct": 85.1,
+          "paired_participants": 209,
+          "agreement_participant_pct": 88.0
+        }
+      ],
+      "data_quality": {
+        "participants_with_2plus_assessments": 260,
+        "reversals": 37,
+        "reversal_pct": 14.2,
+        "sma_type01_assessed": 116,
+        "sma_type01_ambulatory": 25,
+        "sma_type01_ambulatory_some_on_smn_therapy": true
+      },
+      "field_coverage": [
+        {
+          "field": "curramb",
+          "participants_with_value": 391,
+          "pct_participants": 74.6
+        },
+        {
+          "field": "walkuspt",
+          "participants_with_value": 456,
+          "pct_participants": 87.0
+        },
+        {
+          "field": "walkspt",
+          "participants_with_value": 432,
+          "pct_participants": 82.4
+        },
+        {
+          "field": "wlkunlst",
+          "participants_with_value": 44,
+          "pct_participants": 8.4
+        },
+        {
+          "field": "ttwr10m",
+          "participants_with_value": 42,
+          "pct_participants": 8.0
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    "Start with current ambulatory status (curramb). Every disease has it, but it is blank for 25 to 43 percent of participants in every disease except Pompe, so fill the gaps from the fields below rather than dropping those participants.",
+    "For DMD, BMD, FSHD, LGMD and Pompe, fill gaps from wheelchair use (whlchr). 'Never' and 'intermittent' mean the participant can still walk. 'Permanent' means they cannot. It agrees with curramb 96 to 98 percent of the time and is recorded for nearly everyone.",
+    "For ALS, fill gaps from the ALSFRS-R walking item (walking). Scores of 2 to 4 are ambulatory, 0 and 1 are not. 'Loss of ambulation: Yes' (amblloss) is a weaker, lower-confidence signal: it agrees with curramb only about 84 percent of the time, mostly because people recorded as having lost ambulation are often still walking with difficulty.",
+    "A recorded timed 10-meter walk/run (ttwr10m) means the participant walked at that visit. It agrees with curramb 99 to 100 percent of the time but is recorded for few.",
+    "For SMA there is no wheelchair field. 'Never walked independently' (walkuspt = No) is a lower-confidence last resort, used only from age 2, because a younger child may simply not be walking yet. A 'Yes' on walkuspt is a milestone and does not mean the participant walks today.",
+    "Infants are included as recorded. Current ambulatory status of 'Not ambulatory' for a child under 2 is counted as recorded, so SMA figures include pre-walking infants. Restrict by age if your question is about loss of ambulation.",
+    "A disease-specific field queried for the wrong disease returns empty, not an error. Check that a field has data for your disease before using it.",
+    "Mobility device lists (mobdev) are not a proxy for ambulation. Owning a wheelchair does not mean a person cannot walk.",
+    "Status is as of each participant's most recent assessed visit before the data cutoff, not as of today. MOVR 1.0 is closed and is not followed forward."
+  ]
+}

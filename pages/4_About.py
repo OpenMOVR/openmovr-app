@@ -13,7 +13,8 @@ sys.path.insert(0, str(app_dir))
 import streamlit as st
 from config.settings import (
     PAGE_ICON, APP_VERSION, STUDY_NAME, STUDY_PROTOCOL,
-    STUDY_START, STUDY_END, STUDY_STATUS,
+    STUDY_START, STUDY_END, STUDY_STATUS, STUDY_FULL_NAME,
+    HISTORY_SOURCE_URL, USNDR_DEFINITION, RETROSPECTIVE_NOTE,
 )
 from config.contact import (
     ADMIN_EMAIL, FEEDBACK_FORM_URL, FEEDBACK_FORM_ENABLED,
@@ -37,13 +38,14 @@ st.title("About OpenMOVR App")
 
 st.markdown(
     f"""
-    OpenMOVR App is an open-source analytics dashboard for the
-    {STUDY_NAME} clinical registry ({STUDY_PROTOCOL} study protocol,
-    {STUDY_START} to {STUDY_END}, {STUDY_STATUS}).
+    OpenMOVR App is an open-source analytics dashboard for
+    {STUDY_FULL_NAME} (the {STUDY_NAME}), a clinical registry run under the
+    {STUDY_PROTOCOL} protocol from {STUDY_START} to {STUDY_END}
+    ({STUDY_STATUS.lower()}).
 
     The registry captures longitudinal clinical data for seven rare
     neuromuscular diseases (ALS, DMD, BMD, SMA, LGMD, FSHD, and Pompe
-    disease) across 60+ participating sites in the United States.
+    disease) across 58 participating sites in the United States.
 
     The app is built for the research community: clinical researchers,
     academic institutions, and participant advocacy groups working to
@@ -81,17 +83,27 @@ st.markdown(
     f"""
     | | |
     |---|---|
-    | **Registry** | {STUDY_NAME} |
+    | **Study** | {STUDY_FULL_NAME}, also called the {STUDY_NAME} |
     | **Protocol** | {STUDY_PROTOCOL} |
-    | **Study Period** | {STUDY_START} to {STUDY_END} |
+    | **Study Period** | {STUDY_START} to {STUDY_END}. Earlier USNDR visits are included for participants followed into the MOVR Data Hub, see below |
+    | **Predecessor** | USNDR, the United States Neuromuscular Disease Registry (2013 to 2018) |
     | **Status** | {STUDY_STATUS} |
     | **Diseases** | ALS, DMD, BMD, SMA, LGMD, FSHD, Pompe |
     | **Data Sponsor** | Muscular Dystrophy Association (MDA) |
-    | **Sites** | 60+ across the United States |
+    | **Sites** | 58 across the United States |
 
     *The MDA sponsors the MOVR study and data collection.  The OpenMOVR App
     is an independent open-source project created by Andre D Paredes.*
     """
+)
+
+st.markdown("#### Data from before 2019")
+st.markdown(RETROSPECTIVE_NOTE)
+
+st.markdown("#### USNDR and \"legacy\" participants")
+st.markdown(
+    f"{USNDR_DEFINITION} The Disease Explorer has a switch to include them.\n\n"
+    f"Source: OpenMOVR, *Where MOVR is going*, [{HISTORY_SOURCE_URL}]({HISTORY_SOURCE_URL})."
 )
 
 # ---- Access Tiers ----
@@ -232,7 +244,7 @@ st.markdown(
     - Disease Explorer with demographic breakdowns, diagnosis profiles, and Clinical Summary Preview
     - Clinical Analytics for DMD, LGMD, ALS, and SMA organized by clinical domains (DUA required)
     - Curated Data Dictionary with 1,024 fields classified into 19 clinical domains
-    - Anonymized site map with per-disease filtering across 60+ participating sites
+    - Anonymized site map with per-disease filtering across 58 participating sites
     - Disease-specific therapies tracking (gene therapy, antisense, ERT, disease-modifying)
     - Cumulative and monthly enrollment charts per disease and across registry
     - Site Analytics with site-vs-overall comparisons (DUA required)

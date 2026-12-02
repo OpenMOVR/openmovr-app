@@ -53,9 +53,41 @@ COLOR_SCHEMES = {
 # Study metadata
 STUDY_NAME = "MOVR Data Hub"
 STUDY_PROTOCOL = "MDA MOVR 1.0"
-STUDY_START = "November 1, 2018"
+STUDY_START = "January 1, 2019"
 STUDY_END = "April 1, 2025"
 STUDY_STATUS = "Concluded"
+# Naming. The study is MDA's MOVR Data Hub Study ("the MOVR Data Hub" for short), run
+# under the MDA MOVR 1.0 protocol. Its predecessor was USNDR. Source for the history:
+# the OpenMOVR website, https://openmovr.github.io/ ("Where MOVR is going").
+STUDY_FULL_NAME = "MDA's MOVR Data Hub Study"
+HISTORY_SOURCE_URL = "https://openmovr.github.io/"
+USNDR_DEFINITION = (
+    "USNDR is the United States Neuromuscular Disease Registry (2013 to 2018), MDA's "
+    "foundation study across 26 sites and 4 diseases, which preceded the MOVR Data Hub. "
+    "USNDR legacy participants are people enrolled under USNDR whose records carried "
+    "into the MOVR Data Hub. Published figures exclude them by default so that they "
+    "describe the MOVR Data Hub Study alone."
+)
+RETROSPECTIVE_NOTE = (
+    "The MOVR Data Hub protocol allowed participating sites to enter retrospective data in "
+    "addition to data collected prospectively after enrollment. Once a participant was "
+    "enrolled, sites were able to enter historical data from prior clinic visits and "
+    "medical records. The only protocol requirement was that sites enter data from at "
+    "least the 30 days preceding enrollment, so that a baseline was established for each "
+    "participant.\n\n"
+    "Beyond that 30-day minimum, the amount of retrospective data entered was left to each "
+    "site PI's discretion. During site initiation visit (SIV) training, sites were told "
+    "that more historical data improves the completeness of each participant's record and "
+    "were encouraged to enter as much as they could. Sites differed in their capacity to "
+    "do so. As a result, a few sites entered visits from before 2018, the earliest dating "
+    "back to 2003, which provides a much fuller longitudinal picture for those "
+    "participants. Because of this site-level discretion, the depth of retrospective data "
+    "varies across sites and participants.\n\n"
+    "Participants first followed under USNDR, the predecessor study, also carry their "
+    "earlier USNDR visits. The MOVR Data Hub Study is dated from January 1, 2019, and "
+    "visits before then are included only for participants who also have MOVR Data Hub "
+    "data from 2019 on."
+)
 
 # Feature flags (for gradual rollout)
 FEATURES = {

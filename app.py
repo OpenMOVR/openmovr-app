@@ -429,54 +429,16 @@ def main():
 
     # Enrollment Over Time
     timeline = snapshot.get('enrollment_timeline', {})
-    by_dm = timeline.get('by_disease_month', [])
-    if by_dm:
+    if timeline.get('by_disease_quarter'):
+        from components.enrollment import cumulative_chart, new_enrollment_chart, timeline_caption
         st.markdown("---")
         st.subheader("Enrollment Over Time")
-
-        tl_df = pd.DataFrame(by_dm)
-        tl_df['month'] = pd.to_datetime(tl_df['month'])
-        tl_df = tl_df.sort_values(['disease', 'month'])
-
-        col_cumul, col_monthly = st.columns(2)
-
+        col_cumul, col_new = st.columns(2)
         with col_cumul:
-            cumul_df = tl_df.copy()
-            cumul_df['cumulative'] = cumul_df.groupby('disease')['count'].cumsum()
-            fig_cumul = px.line(
-                cumul_df,
-                x='month',
-                y='cumulative',
-                color='disease',
-                title='Cumulative Enrollment',
-                labels={'month': '', 'cumulative': 'Participants', 'disease': 'Disease'},
-            )
-            fig_cumul.update_layout(height=400, legend=dict(orientation='h', y=-0.15))
-            st.plotly_chart(fig_cumul, use_container_width=True)
-
-        with col_monthly:
-            # Monthly new enrollments aggregated across diseases
-            monthly_total = tl_df.groupby('month', as_index=False)['count'].sum()
-            fig_monthly = px.bar(
-                monthly_total,
-                x='month',
-                y='count',
-                title='Monthly New Enrollments (All Diseases)',
-                labels={'month': '', 'count': 'New Participants'},
-                color_discrete_sequence=['#1E88E5'],
-            )
-            fig_monthly.update_layout(height=400)
-            st.plotly_chart(fig_monthly, use_container_width=True)
-
-        notes = []
-        missing = timeline.get('missing_date_count', 0)
-        clamped = timeline.get('pre_study_clamped', 0)
-        if missing > 0:
-            notes.append(f"{missing} participants with missing enrollment dates defaulted to first encounter or study start (Nov 2018)")
-        if clamped > 0:
-            notes.append(f"{clamped} pre-study enrollment dates clamped to first encounter or study start")
-        notes.append("Enrollment dates are under active QC review")
-        st.caption(" | ".join(notes))
+            cumulative_chart(timeline, key="home_enroll_cumul")
+        with col_new:
+            new_enrollment_chart(timeline, key="home_enroll_new")
+        st.caption(timeline_caption(timeline, snapshot.get('metadata')))
 
     # Clinical Data Highlights (simplified — per feedback)
     st.markdown("---")
@@ -517,10 +479,11 @@ def main():
 
             # Gene therapy / advanced therapies (SMA, DMD, ALS, Pompe)
             gt_by_disease = meds.get('gene_therapy_by_disease', {})
-            gt_total_p = sum(gt_by_disease.get(ds, {}).get('total_patients', 0)
+            # A disease's total is blank (None) when it is under 11.
+            gt_total_p = sum(gt_by_disease.get(ds, {}).get('total_patients') or 0
                             for ds in gt_by_disease)
             gt_total_r = sum(
-                sum(t.get('records', 0) for t in gt_by_disease.get(ds, {}).get('treatments', []))
+                sum(t.get('records') or 0 for t in gt_by_disease.get(ds, {}).get('treatments', []))
                 for ds in gt_by_disease
             )
             if gt_total_p > 0:
