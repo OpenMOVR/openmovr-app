@@ -72,7 +72,7 @@ def _render_provenance_banner() -> None:
         provenance = (
             f"<strong>Data extract:</strong> participants enrolled through "
             f"{p['enrollment_last']}. "
-            f"<strong>Statistics generated:</strong> {p['generated']}. "
+            f"<strong>Statistics last generated or updated:</strong> {p['generated']}. "
             f"<strong>App version:</strong> Gen1 v{APP_VERSION}."
         )
     else:

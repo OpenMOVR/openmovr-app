@@ -12,7 +12,7 @@ sys.path.insert(0, str(app_dir))
 
 import streamlit as st
 from config.settings import (
-    PAGE_ICON, APP_VERSION, STUDY_NAME, STUDY_PROTOCOL,
+    PAGE_ICON, APP_VERSION, STUDY_NAME, STUDY_PROTOCOL, STUDY_AKA,
     STUDY_START, STUDY_END, STUDY_STATUS, STUDY_FULL_NAME,
     HISTORY_SOURCE_URL, USNDR_DEFINITION, RETROSPECTIVE_NOTE,
 )
@@ -33,19 +33,27 @@ st.set_page_config(
 inject_global_css()
 render_sidebar_footer()
 
+try:
+    from utils.cache import get_cached_snapshot
+    _N_SITES = get_cached_snapshot()["facilities"]["total_facilities"]
+except Exception:
+    _N_SITES = "the"
+
 # ---- Page content ----
 st.title("About OpenMOVR App")
 
 st.markdown(
     f"""
     OpenMOVR App is an open-source analytics dashboard for
-    {STUDY_FULL_NAME} (the {STUDY_NAME}), a clinical registry run under the
-    {STUDY_PROTOCOL} protocol from {STUDY_START} to {STUDY_END}
+    {STUDY_FULL_NAME} (the {STUDY_NAME}, also known as {STUDY_AKA}), MDA's
+    second study, a clinical registry run under the {STUDY_PROTOCOL} protocol
+    from {STUDY_START} to {STUDY_END}
     ({STUDY_STATUS.lower()}).
 
     The registry captures longitudinal clinical data for seven rare
     neuromuscular diseases (ALS, DMD, BMD, SMA, LGMD, FSHD, and Pompe
-    disease) across 58 participating sites in the United States.
+    disease) across {_N_SITES} participating sites in the United States and
+    Puerto Rico.
 
     The app is built for the research community: clinical researchers,
     academic institutions, and participant advocacy groups working to
@@ -83,10 +91,10 @@ st.markdown(
     f"""
     | | |
     |---|---|
-    | **Study** | {STUDY_FULL_NAME}, also called the {STUDY_NAME} |
-    | **Protocol** | {STUDY_PROTOCOL} |
+    | **Study** | {STUDY_FULL_NAME}, also called the {STUDY_NAME}, and also known as {STUDY_AKA}. MDA's second study |
+    | **Protocol** | {STUDY_PROTOCOL} protocol |
     | **Study Period** | {STUDY_START} to {STUDY_END}. Earlier USNDR visits are included for participants followed into the MOVR Data Hub, see below |
-    | **Predecessor** | USNDR, the United States Neuromuscular Disease Registry (2013 to 2018) |
+    | **Predecessor** | USNDR, the United States Neuromuscular Disease Registry, MDA's first study (2013 to 2018), with its own protocol |
     | **Status** | {STUDY_STATUS} |
     | **Diseases** | ALS, DMD, BMD, SMA, LGMD, FSHD, Pompe |
     | **Data Sponsor** | Muscular Dystrophy Association (MDA) |
