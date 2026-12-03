@@ -20,6 +20,14 @@ def _get_access_key() -> str:
     return key
 
 
+def _admin_email() -> str:
+    """Admin contact from st.secrets, or the default when no secrets file exists."""
+    try:
+        return st.secrets.get("ADMIN_EMAIL", "mdamovr@mdausa.org")
+    except Exception:
+        return "mdamovr@mdausa.org"
+
+
 def has_access() -> bool:
     """Return True if the current session has provisioned access."""
     return bool(st.session_state.get("provisioned_access"))
@@ -55,7 +63,7 @@ def require_access(
     if not access_key:
         st.warning(
             "Access keys have not been configured for this deployment.  "
-            f"Contact the administrator at {st.secrets.get('ADMIN_EMAIL', 'mdamovr@mdausa.org')}."
+            f"Contact the administrator at {_admin_email()}."
         )
         st.stop()
         return False

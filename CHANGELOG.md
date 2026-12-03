@@ -7,6 +7,12 @@ Dates are release dates. They are not the date of the underlying data — every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
+## Unreleased
+
+- DUA pages no longer crash where no secrets file exists (local runs). The "access keys
+  not configured" message read the admin email straight from `st.secrets`, which raises
+  when there is no secrets file; it now falls back to mdamovr@mdausa.org.
+
 ## v0.6.0 — 2026-12-02
 
 - **OpenMOVR look, matching openmovr.github.io.** The OpenMOVR mark replaces the MDA MOVR
