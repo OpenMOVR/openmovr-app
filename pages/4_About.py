@@ -98,7 +98,7 @@ st.markdown(
     | **Status** | {STUDY_STATUS} |
     | **Diseases** | ALS, DMD, BMD, SMA, LGMD, FSHD, Pompe |
     | **Data Sponsor** | Muscular Dystrophy Association (MDA) |
-    | **Sites** | 58 across the United States |
+    | **Sites** | {_N_SITES}, across the United States and Puerto Rico |
 
     *The MDA sponsors the MOVR study and data collection.  The OpenMOVR App
     is an independent open-source project created by Andre D Paredes.*
