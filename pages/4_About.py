@@ -253,7 +253,7 @@ st.markdown(
       the form and how many participants have data
     - **Enrollment over time** by disease and quarter; state-level enrollment
       is no longer published
-    - **58 sites**: five sites were counted twice under a second facility ID
+    - **58 sites**: two sites were counted twice under a second facility ID
     - **Study dates and definitions**: MOVR Data Hub Study from January 1,
       2019; USNDR defined and cited; how retrospective data was entered
 
