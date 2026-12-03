@@ -30,6 +30,9 @@ from components.sidebar import (
     render_page_header,
 )
 from components.tables import static_table
+from components.overview_sections import render_followup, render_clinical_data
+from components.tables import display_disease_table
+from utils.cache import get_cached_snapshot
 from config.settings import (
     APP_VERSION, PAGE_ICON, STUDY_NAME, STUDY_FULL_NAME, STUDY_START,
     USNDR_DEFINITION, RETROSPECTIVE_NOTE,
@@ -48,7 +51,7 @@ render_sidebar_footer()
 
 render_page_header(
     "Community Snapshot",
-    "Health insurance, ambulatory status, demographics and diagnosis across all disease types",
+    "The figures to cite, across all seven disease types, each with its method",
 )
 
 # --------------------------------------------------------------------------
@@ -81,7 +84,7 @@ generated = str(snapshot_meta.get("generated_timestamp", ""))[:10]
 
 
 def _fmt_measure(key: str) -> str:
-    """Format one derived insurance measure, honouring suppression."""
+    """Format one derived insurance measure, honoring suppression."""
     m = measures.get(key)
     if not m:
         return "n/a"
@@ -133,7 +136,16 @@ for _e in insurance.get("by_group", []):
     if _e.get("group") == "Muscular dystrophies, SMA and Pompe disease":
         _excl_als = _e.get("measures", {}).get("medicaid", {}).get("pct_of_responders")
 
+_full = get_cached_snapshot()
+_n_part = _full.get("enrollment", {}).get("total_patients", 0)
+_n_visits = _full.get("longitudinal", {}).get("total_encounters", 0)
 _cards = [
+    (
+        "Enrollment and follow-up",
+        f"{_n_part:,} participants by disease, {_n_visits:,} clinic visits, "
+        "enrollment over time and retention",
+        "overview",
+    ),
     (
         "Health insurance",
         f"{_fmt_measure('medicaid')} on Medicaid overall"
@@ -154,24 +166,29 @@ _cards += [
     ("Demographics", "Sex, race and ethnicity, age at enrollment, education, employment",
      "demographics"),
     ("Diagnosis", "Age at diagnosis and genetic confirmation by disease", "diagnosis"),
+    ("Clinical data available", "Medications, hospitalizations, genetic testing and the "
+     "clinical domains collected", "clinical"),
 ]
 
 TOPICS = {
+    "overview": "Enrollment and follow-up",
     "insurance": "Health insurance",
     "ambulatory": "Ambulatory status",
     "demographics": "Demographics",
     "diagnosis": "Diagnosis",
+    "clinical": "Clinical data available",
 }
 if not ambulatory:
     TOPICS.pop("ambulatory")
     _cards = [c for c in _cards if c[2] != "ambulatory"]
 
-_qp_topic = st.query_params.get("topic", "insurance")
+_qp_topic = st.query_params.get("topic", "overview")
 if _qp_topic not in TOPICS:
-    _qp_topic = "insurance"
+    _qp_topic = "overview"
 
-st.subheader("Frequently requested figures")
-st.caption("Select a topic for the full breakdown, its method and how to cite it.")
+st.subheader("Choose a topic")
+st.caption("Each topic gives the full breakdown, its method and how to cite it. "
+           "The topic is part of the page address, so a figure can be linked to directly.")
 
 
 def _card(title: str, line: str, key: str) -> str:
@@ -187,7 +204,7 @@ def _card(title: str, line: str, key: str) -> str:
 
 
 st.markdown(
-    f"""<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    f"""<div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
     gap:12px; margin-bottom:1rem;">{"".join(_card(*c) for c in _cards)}</div>""",
     unsafe_allow_html=True,
 )
@@ -1040,7 +1057,21 @@ def render_diagnosis():
 topic = _qp_topic
 
 st.markdown("")
+def render_overview():
+    st.header("Enrollment and follow-up")
+    _dis = [dict(d, disease={"POM": "Pompe"}.get(d.get("disease"), d.get("disease")))
+            for d in _full.get("disease_distribution", {}).get("diseases", [])]
+    if _dis:
+        st.subheader("Participants by disease")
+        c1, _sp = st.columns([1, 1])
+        with c1:
+            display_disease_table(_dis, show_columns=["disease", "patient_count", "percentage"])
+    render_followup(_full)
+
+
 {
+    "overview": render_overview,
+    "clinical": lambda: render_clinical_data(_full),
     "insurance": render_insurance,
     "ambulatory": render_ambulatory,
     "demographics": render_demographics,

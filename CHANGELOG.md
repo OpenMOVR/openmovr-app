@@ -7,6 +7,20 @@ Dates are release dates. They are not the date of the underlying data — every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
+## Unreleased (v0.6.0, redesign)
+
+- **Home and Community Snapshot no longer overlap.** Home is the front door: what the
+  MOVR Data Hub is, four headline numbers, "How to use this app" with a card per page,
+  participants by disease and the site map. Every figure meant to be cited is on the
+  Community Snapshot, which gains two topics moved from Home, "Enrollment and follow-up"
+  (the default) and "Clinical data available" (`components/overview_sections.py`).
+- **Grouped navigation.** The sidebar is built with `st.navigation` in `app.py`: Start
+  here, Public data, and Data use agreement required. Page addresses are unchanged
+  (`/Community_Snapshot`, `/About` and so on), so published links still work. Home moved
+  to `views/home.py`. The CSS that labelled the old sidebar is removed.
+- Pompe is labelled Pompe, not POM, on Home and the Snapshot. The follow-up tile reads
+  "Mean follow-up" with the standard deviation in its help text.
+
 ## v0.5.0 — 2026-12-02
 
 - **Official MOVR Data Hub cohort: 3,743 participants at 59 sites** (was 3,444 at 58). A
