@@ -24,7 +24,7 @@ from components.sidebar import inject_global_css, render_sidebar_footer, render_
 from utils.cache import get_cached_facility_stats, get_cached_snapshot
 from config.settings import PAGE_ICON, DEFAULT_TOP_N_FACILITIES
 
-_logo_path = Path(__file__).parent.parent / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = Path(__file__).parent.parent / "assets" / "openmovr-mark-512.png"
 
 # Page configuration
 st.set_page_config(
@@ -113,7 +113,7 @@ if site_locations:
         title=fv_title,
     )
     if site_map:
-        st.plotly_chart(site_map, use_container_width=True)
+        st.plotly_chart(site_map, width="stretch")
     else:
         st.info("No sites with data for this selection.")
 

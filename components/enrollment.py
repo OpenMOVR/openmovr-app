@@ -13,6 +13,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from components.theme import BLUE, DISEASE_COLORS
+
 
 def _frame(rows: list) -> pd.DataFrame:
     df = pd.DataFrame([r for r in rows if r.get("count") is not None])
@@ -33,6 +35,8 @@ def cumulative_chart(timeline: dict, disease: str | None = None, height: int = 4
     df["cumulative"] = df.groupby("disease")["count"].cumsum()
     fig = px.line(df, x="end", y="cumulative", color=None if disease else "disease",
                   markers=True, title="Cumulative enrollment",
+                  color_discrete_map=DISEASE_COLORS,
+                  color_discrete_sequence=[DISEASE_COLORS.get(disease, BLUE)] if disease else None,
                   labels={"end": "", "cumulative": "Participants", "disease": "Disease"},
                   hover_data={"period": True, "count": ":,"})
     fig.update_layout(height=height, legend=dict(orientation="h", y=-0.15))
@@ -52,7 +56,7 @@ def new_enrollment_chart(timeline: dict, disease: str | None = None, height: int
         "New enrollments by quarter (all diseases)"
     fig = px.bar(df, x="period", y="count", title=title,
                  labels={"period": "", "count": "New participants"},
-                 color_discrete_sequence=["#485cc7"])
+                 color_discrete_sequence=[DISEASE_COLORS.get(disease, BLUE)] if disease else [BLUE])
     fig.update_layout(height=height)
     st.plotly_chart(fig, width="stretch", key=key)
 

@@ -1,11 +1,29 @@
 [theme]
-primaryColor = "#1E88E5"
+# OpenMOVR identity, matching https://openmovr.github.io (components/theme.py)
+base = "light"
+primaryColor = "#485cc7"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F0F2F6"
-textColor = "#262730"
-font = "sans serif"
+secondaryBackgroundColor = "#F6F7FA"
+textColor = "#141B2D"
+linkColor = "#3546A8"
+borderColor = "#E2E6EE"
+showSidebarBorder = true
+baseRadius = "6px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Source Serif 4, serif"
+headingFontWeights = 600
+chartCategoricalColors = ["#485cc7", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"]
+
+[[theme.fontFaces]]
+family = "Source Serif 4"
+url = "app/static/fonts/SourceSerif4-SemiBold.woff2"
+weight = 600
+
+[theme.sidebar]
+backgroundColor = "#F6F7FA"
 
 [server]
+enableStaticServing = true
 headless = true
 port = 8501
 enableCORS = false

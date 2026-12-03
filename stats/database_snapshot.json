@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "generated_at": "2026-12-02T17:53:22.501563",
-    "generated_timestamp": "2026-12-02 17:53:22",
+    "generated_at": "2026-12-02T18:09:36.564001",
+    "generated_timestamp": "2026-12-02 18:09:36",
     "includes_usndr": false,
     "cohort_type": "MOVR Data Hub (data from 2019-01-01)",
     "cohort_definition": "data_hub_2019",
@@ -11,7 +11,8 @@
       "missing_filled": 130,
       "missing_remaining": 0
     },
-    "legacy_site_ids_merged": 2
+    "legacy_site_ids_merged": 2,
+    "disease_source": "Diagnosis form (dstype); Encounters and Demographics aligned to it"
   },
   "enrollment": {
     "total_patients": 3743,
@@ -618,7 +619,7 @@
         "continental": true,
         "patient_count": 87,
         "by_disease": {
-          "ALS": 53,
+          "ALS": 52,
           "BMD": null,
           "DMD": null,
           "FSHD": null,
@@ -1476,8 +1477,8 @@
     ],
     "by_disease": {
       "ALS": {
-        "patients": 1787,
-        "encounters": 5835,
+        "patients": 1786,
+        "encounters": 5833,
         "mean_per_patient": 3.3,
         "median_per_patient": 2,
         "std_per_patient": 3.2,
@@ -1486,8 +1487,8 @@
         "std_duration_years": 1.0,
         "total_person_years": 1375.3,
         "inter_visit_interval": {
-          "n_participants": 1174,
-          "n_intervals": 4029,
+          "n_participants": 1173,
+          "n_intervals": 4028,
           "median_months": 3.4,
           "mean_months": 4.5,
           "std_months": 3.3,
@@ -1513,21 +1514,21 @@
         }
       },
       "BMD": {
-        "patients": 172,
-        "encounters": 548,
+        "patients": 173,
+        "encounters": 550,
         "mean_per_patient": 3.2,
         "median_per_patient": 2,
         "std_per_patient": 2.9,
         "patients_3plus": 71,
         "mean_duration_years": 1.3,
         "std_duration_years": 1.5,
-        "total_person_years": 213.8,
+        "total_person_years": 214.3,
         "inter_visit_interval": {
-          "n_participants": 98,
-          "n_intervals": 375,
+          "n_participants": 99,
+          "n_intervals": 376,
           "median_months": 9.0,
-          "mean_months": 11.9,
-          "std_months": 11.7,
+          "mean_months": 11.8,
+          "std_months": 11.6,
           "q1_months": 6.2,
           "q3_months": 12.0
         },
@@ -1558,7 +1559,7 @@
         "patients_3plus": 482,
         "mean_duration_years": 1.6,
         "std_duration_years": 1.5,
-        "total_person_years": 1296.2,
+        "total_person_years": 1295.7,
         "inter_visit_interval": {
           "n_participants": 589,
           "n_intervals": 2582,
@@ -1915,17 +1916,24 @@
       },
       {
         "disease": "BMD",
-        "period": "2019 Q1 to 2020 Q1",
+        "period": "2019 Q1 to 2019 Q4",
         "start": "2019-01-01",
-        "end": "2020-03-31",
-        "count": 19
+        "end": "2019-12-31",
+        "count": 11
       },
       {
         "disease": "BMD",
-        "period": "2020 Q2 to 2020 Q3",
-        "start": "2020-04-01",
+        "period": "2020 Q1 to 2020 Q2",
+        "start": "2020-01-01",
+        "end": "2020-06-30",
+        "count": 14
+      },
+      {
+        "disease": "BMD",
+        "period": "2020 Q3",
+        "start": "2020-07-01",
         "end": "2020-09-30",
-        "count": 18
+        "count": 13
       },
       {
         "disease": "BMD",
@@ -1946,7 +1954,7 @@
         "period": "2021 Q2 to 2021 Q3",
         "start": "2021-04-01",
         "end": "2021-09-30",
-        "count": 24
+        "count": 23
       },
       {
         "disease": "BMD",
@@ -2002,7 +2010,7 @@
         "period": "2019 Q1",
         "start": "2019-01-01",
         "end": "2019-03-31",
-        "count": 15
+        "count": 14
       },
       {
         "disease": "DMD",
@@ -2065,7 +2073,7 @@
         "period": "2021 Q3",
         "start": "2021-07-01",
         "end": "2021-09-30",
-        "count": 77
+        "count": 78
       },
       {
         "disease": "DMD",
@@ -3552,7 +3560,7 @@
           },
           {
             "label": "10-17",
-            "count": 56
+            "count": 57
           },
           {
             "label": "18-29",
@@ -3560,7 +3568,7 @@
           },
           {
             "label": "30-39",
-            "count": 25
+            "count": 24
           },
           {
             "label": "40-49 to 70-79",
@@ -3570,7 +3578,7 @@
         "age_at_diagnosis": [
           {
             "label": "0-4",
-            "count": 41
+            "count": 42
           },
           {
             "label": "5-9",
@@ -3596,15 +3604,15 @@
           },
           {
             "label": "Medicaid",
-            "count": 62
+            "count": 63
           },
           {
             "label": "Medicare",
-            "count": 25
+            "count": 24
           },
           {
             "label": "Other",
-            "count": 13
+            "count": 12
           },
           {
             "label": "Suppressed (combined small categories)",
@@ -3630,7 +3638,7 @@
         "employment_status": [
           {
             "label": "Not employed",
-            "count": 32
+            "count": 31
           },
           {
             "label": "Full-time",
@@ -3655,7 +3663,7 @@
           "values": [
             {
               "label": "Yes - Laboratory confirmation",
-              "count": 140
+              "count": 141
             },
             {
               "label": "Suppressed (combined small categories)",
@@ -3671,7 +3679,7 @@
           "values": [
             {
               "label": "Yes",
-              "count": 117
+              "count": 118
             },
             {
               "label": "No",
@@ -3698,7 +3706,7 @@
             },
             {
               "label": "Unknown",
-              "count": 37
+              "count": 38
             }
           ]
         },
@@ -3765,16 +3773,12 @@
           "values": [
             {
               "label": "Inframe",
-              "count": 64
+              "count": 65
             },
             {
-              "label": "Unknown",
-              "count": 43
-            },
-            {
-              "label": "Suppressed (combined small categories)",
-              "count": 11,
-              "suppressed": true
+              "label": "Unknown (incl. categories under 11)",
+              "count": 53,
+              "suppressed": false
             }
           ]
         },
@@ -3789,7 +3793,7 @@
             },
             {
               "label": "No",
-              "count": 60
+              "count": 61
             },
             {
               "label": "Unknown",
@@ -3801,8 +3805,8 @@
           "field": "bmddgnag",
           "label": "Age at Diagnosis",
           "type": "numeric",
-          "n": 160,
-          "mean": 11.0,
+          "n": 161,
+          "mean": 10.9,
           "median": 8.0,
           "min": 0.0,
           "max": 57.5,
@@ -3863,7 +3867,7 @@
           },
           {
             "label": "10-17",
-            "count": 365
+            "count": 364
           },
           {
             "label": "18-29",
@@ -3871,7 +3875,7 @@
           },
           {
             "label": "30-39 to 60-69",
-            "count": 17
+            "count": 18
           }
         ],
         "age_at_diagnosis": [
@@ -3885,13 +3889,13 @@
           },
           {
             "label": "10-17 to 50-59",
-            "count": 43
+            "count": 44
           }
         ],
         "health_insurance": [
           {
             "label": "Medicaid",
-            "count": 382
+            "count": 381
           },
           {
             "label": "Private or group health insurance",
@@ -3899,7 +3903,7 @@
           },
           {
             "label": "Other",
-            "count": 66
+            "count": 67
           },
           {
             "label": "Unknown",
@@ -3907,7 +3911,7 @@
           },
           {
             "label": "Medicare",
-            "count": 28
+            "count": 29
           },
           {
             "label": "Employer-Sponsored Disability Insurance",
@@ -3941,7 +3945,7 @@
         "employment_status": [
           {
             "label": "Not employed",
-            "count": 110
+            "count": 111
           },
           {
             "label": "Unknown",
@@ -3962,7 +3966,7 @@
           "values": [
             {
               "label": "Yes - Laboratory confirmation",
-              "count": 739
+              "count": 740
             },
             {
               "label": "Unknown",
@@ -3986,7 +3990,7 @@
           "values": [
             {
               "label": "Yes",
-              "count": 553
+              "count": 554
             },
             {
               "label": "No",
@@ -4013,7 +4017,7 @@
             },
             {
               "label": "Yes",
-              "count": 133
+              "count": 134
             }
           ]
         },
@@ -4024,7 +4028,7 @@
           "values": [
             {
               "label": "Unknown",
-              "count": 70
+              "count": 71
             },
             {
               "label": "Yes - Absent",
@@ -4103,9 +4107,8 @@
               "count": 253
             },
             {
-              "label": "In frame (incl. categories under 11)",
-              "count": 64,
-              "suppressed": false
+              "label": "In frame",
+              "count": 64
             }
           ]
         },
@@ -4116,7 +4119,7 @@
           "values": [
             {
               "label": "No",
-              "count": 383
+              "count": 384
             },
             {
               "label": "Yes",
@@ -4132,7 +4135,7 @@
           "field": "dmddgnag",
           "label": "Age at Diagnosis",
           "type": "numeric",
-          "n": 754,
+          "n": 755,
           "mean": 5.3,
           "median": 5.0,
           "min": 0.0,
@@ -4146,15 +4149,15 @@
           "values": [
             {
               "label": "Yes, Deflazacort currently",
-              "count": 305
+              "count": 303
             },
             {
               "label": "Yes, prednisone currently",
-              "count": 191
+              "count": 190
             },
             {
               "label": "Never",
-              "count": 123
+              "count": 124
             },
             {
               "label": "No, but previously",
@@ -4166,7 +4169,7 @@
             },
             {
               "label": "No, but recommended at this visit",
-              "count": 35
+              "count": 34
             },
             {
               "label": "Unknown",
@@ -4181,15 +4184,15 @@
           "values": [
             {
               "label": "Yes, Deflazacort currently",
-              "count": 351
+              "count": 350
             },
             {
               "label": "Yes, prednisone currently",
-              "count": 182
+              "count": 183
             },
             {
               "label": "Never",
-              "count": 80
+              "count": 81
             },
             {
               "label": "No, but previously",
@@ -5505,13 +5508,13 @@
           "categories": [
             {
               "label": "Medicaid",
-              "count": 62,
-              "pct_of_responders": 38.0
+              "count": 63,
+              "pct_of_responders": 38.7
             },
             {
               "label": "Medicare",
-              "count": 25,
-              "pct_of_responders": 15.3
+              "count": 24,
+              "pct_of_responders": 14.7
             },
             {
               "label": "Private or group health insurance",
@@ -5520,20 +5523,20 @@
             },
             {
               "label": "Other (incl. categories under 11)",
-              "count": 22,
+              "count": 21,
               "suppressed": false,
-              "pct_of_responders": 13.5
+              "pct_of_responders": 12.9
             }
           ],
           "measures": {
             "medicaid": {
-              "count": 62,
-              "pct_of_responders": 38.0,
+              "count": 63,
+              "pct_of_responders": 38.7,
               "suppressed": false
             },
             "medicare": {
-              "count": 25,
-              "pct_of_responders": 15.3,
+              "count": 24,
+              "pct_of_responders": 14.7,
               "suppressed": false
             },
             "any_public": {
@@ -5566,13 +5569,13 @@
           "categories": [
             {
               "label": "Medicaid",
-              "count": 382,
-              "pct_of_responders": 50.3
+              "count": 381,
+              "pct_of_responders": 50.1
             },
             {
               "label": "Medicare",
-              "count": 28,
-              "pct_of_responders": 3.7
+              "count": 29,
+              "pct_of_responders": 3.8
             },
             {
               "label": "Private or group health insurance",
@@ -5586,8 +5589,8 @@
             },
             {
               "label": "Other",
-              "count": 66,
-              "pct_of_responders": 8.7
+              "count": 67,
+              "pct_of_responders": 8.8
             },
             {
               "label": "Suppressed (combined small categories)",
@@ -5598,13 +5601,13 @@
           ],
           "measures": {
             "medicaid": {
-              "count": 382,
-              "pct_of_responders": 50.3,
+              "count": 381,
+              "pct_of_responders": 50.1,
               "suppressed": false
             },
             "medicare": {
-              "count": 28,
-              "pct_of_responders": 3.7,
+              "count": 29,
+              "pct_of_responders": 3.8,
               "suppressed": false
             },
             "any_public": {

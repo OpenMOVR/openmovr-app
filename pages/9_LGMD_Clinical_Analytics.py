@@ -20,7 +20,7 @@ from components.clinical_summary import render_lgmd_clinical_summary
 from utils.access import require_access
 from api.lgmd import LGMDAPI
 
-_logo_path = app_dir / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = app_dir / "assets" / "openmovr-mark-512.png"
 
 st.set_page_config(
     page_title="LGMD Clinical Analytics - OpenMOVR App",
@@ -76,7 +76,7 @@ with tab_summary:
                     "Type": d.get("lgmd_type", ""),
                 })
             sub_df = pd.DataFrame(sub_rows)
-            st.dataframe(sub_df, use_container_width=True, hide_index=True)
+            st.dataframe(sub_df, width="stretch", hide_index=True)
             st.download_button(
                 "Download Subtypes CSV",
                 data=sub_df.to_csv(index=False),
@@ -108,7 +108,7 @@ with tab_summary:
                     })
             if jour_rows:
                 jour_df = pd.DataFrame(jour_rows)
-                st.dataframe(jour_df, use_container_width=True, hide_index=True)
+                st.dataframe(jour_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download Diagnostic Journey CSV",
                     data=jour_df.to_csv(index=False),
@@ -153,7 +153,7 @@ with tab_summary:
                     })
             if func_rows:
                 func_df = pd.DataFrame(func_rows)
-                st.dataframe(func_df, use_container_width=True, hide_index=True)
+                st.dataframe(func_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download Functional Scores CSV",
                     data=func_df.to_csv(index=False),
@@ -187,7 +187,7 @@ with tab_summary:
                 })
             if med_rows:
                 med_df = pd.DataFrame(med_rows)
-                st.dataframe(med_df, use_container_width=True, hide_index=True)
+                st.dataframe(med_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download Medications CSV",
                     data=med_df.to_csv(index=False),
@@ -202,7 +202,7 @@ with tab_summary:
         if states:
             st.markdown("#### State Distribution")
             state_df = pd.DataFrame(states)
-            st.dataframe(state_df, use_container_width=True, hide_index=True)
+            st.dataframe(state_df, width="stretch", hide_index=True)
             st.download_button(
                 "Download State Distribution CSV",
                 data=state_df.to_csv(index=False),
@@ -216,7 +216,7 @@ with tab_summary:
         if fac_list:
             st.markdown("#### Care Sites")
             fac_df = pd.DataFrame(fac_list)
-            st.dataframe(fac_df, use_container_width=True, hide_index=True)
+            st.dataframe(fac_df, width="stretch", hide_index=True)
             st.download_button(
                 "Download Care Sites CSV",
                 data=fac_df.to_csv(index=False),
@@ -272,7 +272,7 @@ with tab_patient:
 
                     st.markdown("#### Demographics")
                     st.caption(f"{len(demo_lgmd)} LGMD participants")
-                    st.dataframe(demo_lgmd, use_container_width=True, hide_index=True)
+                    st.dataframe(demo_lgmd, width="stretch", hide_index=True)
                     st.download_button(
                         "Download Demographics CSV",
                         data=demo_lgmd.to_csv(index=False),
@@ -282,7 +282,7 @@ with tab_patient:
                     )
 
                     st.markdown("#### Diagnosis")
-                    st.dataframe(diag_lgmd, use_container_width=True, hide_index=True)
+                    st.dataframe(diag_lgmd, width="stretch", hide_index=True)
                     st.download_button(
                         "Download Diagnosis CSV",
                         data=diag_lgmd.to_csv(index=False),
@@ -293,7 +293,7 @@ with tab_patient:
 
                     st.markdown("#### Latest Encounters")
                     st.caption(f"{len(enc_latest)} participants with encounter data")
-                    st.dataframe(enc_latest, use_container_width=True, hide_index=True)
+                    st.dataframe(enc_latest, width="stretch", hide_index=True)
                     st.download_button(
                         "Download Encounters CSV",
                         data=enc_latest.to_csv(index=False),
@@ -309,7 +309,7 @@ with tab_patient:
                         med_lgmd = med_df[med_df["FACPATID"].isin(lgmd_patients)]
                         st.markdown("#### Medications")
                         st.caption(f"{len(med_lgmd)} medication records")
-                        st.dataframe(med_lgmd, use_container_width=True, hide_index=True)
+                        st.dataframe(med_lgmd, width="stretch", hide_index=True)
                         st.download_button(
                             "Download Medications CSV",
                             data=med_lgmd.to_csv(index=False),

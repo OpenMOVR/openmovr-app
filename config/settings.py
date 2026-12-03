@@ -9,7 +9,7 @@ from pathlib import Path
 # App metadata
 APP_TITLE = "OpenMOVR App"
 APP_ICON = ""  # No icon in titles
-APP_VERSION = "0.5.0"
+APP_VERSION = "0.6.0"
 
 # Layout settings
 LAYOUT = "wide"
@@ -22,8 +22,10 @@ PAGE_ICON = "📊"  # Fallback emoji; pages use logo PNG when available
 # Paths
 PROJECT_ROOT = Path(__file__).parent.parent
 ASSETS_DIR = PROJECT_ROOT / "assets"
-LOGO_PNG = ASSETS_DIR / "movr_logo_clean_nobackground.png"
+LOGO_PNG = ASSETS_DIR / "movr_logo_clean_nobackground.png"  # MDA MOVR program logo, no longer shown
 LOGO_JPG = ASSETS_DIR / "movr_logo_clean.jpg"
+LOGO_MARK = ASSETS_DIR / "openmovr-mark.svg"
+LOGO_WORDMARK = ASSETS_DIR / "openmovr-app-logo.svg"
 DATA_DIR = PROJECT_ROOT / "data"
 STATS_DIR = PROJECT_ROOT / "stats"
 REPORTS_DIR = PROJECT_ROOT / "reports"
@@ -40,15 +42,10 @@ DEFAULT_CHART_TYPE = "bar"
 DISEASE_DISPLAY_ORDER = ['ALS','BMD','DMD','SMA', 'LGMD', 'FSHD','POM']
 
 # Color schemes
-COLOR_SCHEMES = {
-    'disease': 'Blues',
-    'facility': 'Viridis',
-    'data_availability': 'Greens',
-    'metrics': 'Purples',
-    'demographics': 'Purples',
-    'diagnosis': 'Greens',
-    'clinical': 'Blues',
-}
+# One brand ramp (tint -> blue -> navy) for every magnitude chart; see components/theme.py.
+_BRAND_SEQUENTIAL = [[0.0, "#e3e7f8"], [0.45, "#8f9ce0"], [0.7, "#485cc7"], [1.0, "#10265a"]]
+COLOR_SCHEMES = {k: _BRAND_SEQUENTIAL for k in (
+    'disease', 'facility', 'data_availability', 'metrics', 'demographics', 'diagnosis', 'clinical')}
 
 # Study metadata
 STUDY_NAME = "MOVR Data Hub"

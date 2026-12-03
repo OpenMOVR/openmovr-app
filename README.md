@@ -142,5 +142,5 @@ andre.paredes@ymail.com
 
 ---
 
-**OpenMOVR App** | Gen1 | v0.5.0
+**OpenMOVR App** | Gen1 | v0.6.0
 Data Source: [MDA MOVR Data Hub Study](https://mdausa.tfaforms.net/389761)

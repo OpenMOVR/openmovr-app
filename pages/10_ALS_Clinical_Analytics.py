@@ -20,7 +20,7 @@ from components.clinical_summary import render_als_clinical_summary
 from utils.access import require_access
 from api.als import ALSAPI
 
-_logo_path = app_dir / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = app_dir / "assets" / "openmovr-mark-512.png"
 
 st.set_page_config(
     page_title="ALS Clinical Analytics - OpenMOVR App",
@@ -75,7 +75,7 @@ with tab_summary:
                     "% of Cohort": f"{b.get('percentage', 0):.1f}%",
                 } for b in severity]
                 sev_df = pd.DataFrame(sev_rows)
-                st.dataframe(sev_df, use_container_width=True, hide_index=True)
+                st.dataframe(sev_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download ALSFRS-R Severity CSV",
                     data=sev_df.to_csv(index=False),
@@ -89,7 +89,7 @@ with tab_summary:
             if longitudinal:
                 st.markdown("**Longitudinal ALSFRS-R (by years since enrollment)**")
                 long_df = pd.DataFrame(longitudinal)
-                st.dataframe(long_df, use_container_width=True, hide_index=True)
+                st.dataframe(long_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download Longitudinal CSV",
                     data=long_df.to_csv(index=False),
@@ -107,7 +107,7 @@ with tab_summary:
             if ee_dist:
                 ee_rows = [{"Classification": k, "Participants": v} for k, v in ee_dist.items()]
                 ee_df = pd.DataFrame(ee_rows)
-                st.dataframe(ee_df, use_container_width=True, hide_index=True)
+                st.dataframe(ee_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download El Escorial CSV",
                     data=ee_df.to_csv(index=False),
@@ -137,7 +137,7 @@ with tab_summary:
                     })
             if med_rows:
                 med_df = pd.DataFrame(med_rows)
-                st.dataframe(med_df, use_container_width=True, hide_index=True)
+                st.dataframe(med_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download Medications CSV",
                     data=med_df.to_csv(index=False),
@@ -152,7 +152,7 @@ with tab_summary:
         if states:
             st.markdown("#### State Distribution")
             state_df = pd.DataFrame(states)
-            st.dataframe(state_df, use_container_width=True, hide_index=True)
+            st.dataframe(state_df, width="stretch", hide_index=True)
             st.download_button(
                 "Download State Distribution CSV",
                 data=state_df.to_csv(index=False),
@@ -183,7 +183,7 @@ with tab_summary:
                     })
             if ms_rows:
                 ms_df = pd.DataFrame(ms_rows)
-                st.dataframe(ms_df, use_container_width=True, hide_index=True)
+                st.dataframe(ms_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download Milestones CSV",
                     data=ms_df.to_csv(index=False),
@@ -197,7 +197,7 @@ with tab_summary:
         if fac_list:
             st.markdown("#### Care Sites")
             fac_df = pd.DataFrame(fac_list)
-            st.dataframe(fac_df, use_container_width=True, hide_index=True)
+            st.dataframe(fac_df, width="stretch", hide_index=True)
             st.download_button(
                 "Download Care Sites CSV",
                 data=fac_df.to_csv(index=False),
@@ -253,7 +253,7 @@ with tab_patient:
 
                     st.markdown("#### Demographics")
                     st.caption(f"{len(demo_als)} ALS participants")
-                    st.dataframe(demo_als, use_container_width=True, hide_index=True)
+                    st.dataframe(demo_als, width="stretch", hide_index=True)
                     st.download_button(
                         "Download Demographics CSV",
                         data=demo_als.to_csv(index=False),
@@ -263,7 +263,7 @@ with tab_patient:
                     )
 
                     st.markdown("#### Diagnosis")
-                    st.dataframe(diag_als, use_container_width=True, hide_index=True)
+                    st.dataframe(diag_als, width="stretch", hide_index=True)
                     st.download_button(
                         "Download Diagnosis CSV",
                         data=diag_als.to_csv(index=False),
@@ -274,7 +274,7 @@ with tab_patient:
 
                     st.markdown("#### Latest Encounters")
                     st.caption(f"{len(enc_latest)} participants with encounter data")
-                    st.dataframe(enc_latest, use_container_width=True, hide_index=True)
+                    st.dataframe(enc_latest, width="stretch", hide_index=True)
                     st.download_button(
                         "Download Encounters CSV",
                         data=enc_latest.to_csv(index=False),
@@ -292,7 +292,7 @@ with tab_patient:
                         med_als = med_df[med_df["FACPATID"].isin(als_patients)]
                         st.markdown("#### Medications")
                         st.caption(f"{len(med_als)} medication records")
-                        st.dataframe(med_als, use_container_width=True, hide_index=True)
+                        st.dataframe(med_als, width="stretch", hide_index=True)
                         st.download_button(
                             "Download Medications CSV",
                             data=med_als.to_csv(index=False),

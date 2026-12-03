@@ -11,6 +11,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
 
+from components import theme  # noqa: F401  registers the OpenMOVR chart template
+
 from api import StatsAPI
 from api.dmd import DMDAPI
 from api.lgmd import LGMDAPI
@@ -97,7 +99,7 @@ def render_lgmd_clinical_summary():
             labels = [d["subtype"] for d in reversed(top)]
             counts = [d["patients"] for d in reversed(top)]
             types = [d.get("lgmd_type", "") for d in reversed(top)]
-            colors = ["#E53935" if t == "LGMD Type 1 (Dominant)" else "#1E88E5" for t in types]
+            colors = ["#E53935" if t == "LGMD Type 1 (Dominant)" else "#485cc7" for t in types]
             fig = go.Figure(go.Bar(x=counts, y=labels, orientation="h", marker_color=colors))
             fig.update_layout(
                 title=f"Top {len(top)} LGMD Subtypes",
@@ -105,7 +107,7 @@ def render_lgmd_clinical_summary():
                 height=max(350, len(top) * 28 + 80),
                 margin=dict(t=40, b=40, l=250),
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
             st.caption("Red = Dominant (Type 1), Blue = Recessive (Type 2)")
 
         with col_table:
@@ -158,9 +160,9 @@ def render_lgmd_clinical_summary():
                     parts = b.split("-")
                     if len(parts) == 2:
                         lo, hi = float(parts[0]), float(parts[1])
-                        bar_colors.append("#E53935" if lo <= med < hi else "#1E88E5")
+                        bar_colors.append("#E53935" if lo <= med < hi else "#485cc7")
                     else:
-                        bar_colors.append("#1E88E5")
+                        bar_colors.append("#485cc7")
                 fig = go.Figure(go.Bar(
                     x=bins_list, y=hist["counts"], marker_color=bar_colors,
                 ))
@@ -170,7 +172,7 @@ def render_lgmd_clinical_summary():
                     yaxis_title="Participants",
                     showlegend=False, height=350,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("Red bar = bin containing median")
 
         with col_ages:
@@ -182,12 +184,12 @@ def render_lgmd_clinical_summary():
                 fig.add_trace(go.Bar(
                     x=onset_hist["bins"], y=onset_hist["counts"],
                     name=f"Onset Age (n={onset_data['count']})",
-                    marker_color="#636EFA", opacity=0.7,
+                    marker_color="#485cc7", opacity=0.7,
                 ))
                 fig.add_trace(go.Bar(
                     x=dx_hist["bins"], y=dx_hist["counts"],
                     name=f"Diagnosis Age (n={dx_data['count']})",
-                    marker_color="#00CC96", opacity=0.7,
+                    marker_color="#00b894", opacity=0.7,
                 ))
                 fig.update_layout(
                     title="Onset Age vs Diagnosis Age",
@@ -195,7 +197,7 @@ def render_lgmd_clinical_summary():
                     barmode="overlay", height=350,
                     legend=dict(yanchor="top", y=0.99, xanchor="right", x=0.99),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Pulmonary & Respiratory (+ Timed Function Tests, Mobility & Ambulation)
@@ -258,7 +260,7 @@ def render_lgmd_clinical_summary():
                         else:
                             fvc_colors.append("#4CAF50")
                     else:
-                        fvc_colors.append("#1E88E5")
+                        fvc_colors.append("#485cc7")
                 fig = go.Figure(go.Bar(
                     x=hist["bins"], y=hist["counts"], marker_color=fvc_colors,
                 ))
@@ -267,7 +269,7 @@ def render_lgmd_clinical_summary():
                     xaxis_title="FVC %", yaxis_title="Participants",
                     showlegend=False, height=350,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("Red <40% | Orange 40-60% | Yellow 60-80% | Green >80%")
             col_idx += 1
 
@@ -282,7 +284,7 @@ def render_lgmd_clinical_summary():
                     title="Ambulatory Status", height=350,
                     margin=dict(t=40, b=20), showlegend=True,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             col_idx += 1
 
         if "amb_sub" in charts_shown:
@@ -306,7 +308,7 @@ def render_lgmd_clinical_summary():
                     legend=dict(orientation="h", yanchor="bottom", y=-0.3),
                     margin=dict(b=80),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Medications & Treatments
@@ -335,7 +337,7 @@ def render_lgmd_clinical_summary():
                     y=[cat_names[i] for i in reversed(sorted_idx)],
                     x=[cat_pts[i] for i in reversed(sorted_idx)],
                     orientation="h",
-                    marker_color="#1E88E5",
+                    marker_color="#485cc7",
                     text=[f"{cat_pcts[i]:.0f}%" for i in reversed(sorted_idx)],
                     textposition="auto",
                 ))
@@ -345,7 +347,7 @@ def render_lgmd_clinical_summary():
                     height=350,
                     margin=dict(t=40, b=40, l=150),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_top:
             top_drugs = meds.get("top_drugs", [])
@@ -354,7 +356,7 @@ def render_lgmd_clinical_summary():
                 counts = [d["patients"] for d in reversed(top_drugs[:10])]
                 fig = go.Figure(go.Bar(
                     y=labels, x=counts, orientation="h",
-                    marker_color="#AB63FA",
+                    marker_color="#6a4ce2",
                 ))
                 fig.update_layout(
                     title="Top Medications (by unique participants)",
@@ -362,7 +364,7 @@ def render_lgmd_clinical_summary():
                     height=350,
                     margin=dict(t=40, b=40, l=200),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Genetics & Molecular Testing (+ Disease Classification & Diagnosis)
@@ -381,7 +383,7 @@ def render_lgmd_clinical_summary():
                 fig = go.Figure(go.Pie(labels=list(gc_dist.keys()), values=list(gc_dist.values()), hole=0.4))
                 fig.update_layout(title="Genetic Confirmation", height=300,
                                   margin=dict(t=40, b=20), showlegend=True)
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_biopsy:
             mb = clinical.get("muscle_biopsy", {}).get("distribution", {})
@@ -389,7 +391,7 @@ def render_lgmd_clinical_summary():
                 fig = go.Figure(go.Pie(labels=list(mb.keys()), values=list(mb.values()), hole=0.4))
                 fig.update_layout(title="Muscle Biopsy", height=300,
                                   margin=dict(t=40, b=20), showlegend=True)
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_sym:
             fs = clinical.get("first_symptoms", {}).get("distribution", {})
@@ -398,12 +400,12 @@ def render_lgmd_clinical_summary():
                 labels = [x[0] for x in reversed(items)]
                 counts = [x[1] for x in reversed(items)]
                 fig = go.Figure(go.Bar(x=counts, y=labels, orientation="h",
-                                       marker_color="#AB63FA"))
+                                       marker_color="#6a4ce2"))
                 fig.update_layout(title="First Symptoms (Top 8)",
                                   xaxis_title="Participants",
                                   height=max(250, len(labels) * 28 + 80),
                                   margin=dict(t=40, b=40, l=200))
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Demographics & Enrollment (+ Multidisciplinary Care)
@@ -424,7 +426,7 @@ def render_lgmd_clinical_summary():
                 labels = [s["state"] for s in reversed(states[:15])]
                 counts = [s["total"] for s in reversed(states[:15])]
                 fig = go.Figure(go.Bar(
-                    y=labels, x=counts, orientation="h", marker_color="#00BCD4",
+                    y=labels, x=counts, orientation="h", marker_color="#00b894",
                 ))
                 fig.update_layout(
                     title=f"Participant Distribution ({state_dist.get('total_states_mapped', 0)} states)",
@@ -432,7 +434,7 @@ def render_lgmd_clinical_summary():
                     height=max(350, len(labels) * 28 + 80),
                     margin=dict(t=40, b=40, l=180),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("States with <11 participants grouped as 'Other States'")
 
         with col_sites:
@@ -441,7 +443,7 @@ def render_lgmd_clinical_summary():
                 labels = [s.get("name", f"Site {s.get('id', '')}") for s in reversed(top_sites)]
                 counts = [s.get("patients", 0) for s in reversed(top_sites)]
                 fig = go.Figure(go.Bar(
-                    y=labels, x=counts, orientation="h", marker_color="#FF7043",
+                    y=labels, x=counts, orientation="h", marker_color="#f47230",
                 ))
                 fig.update_layout(
                     title="Top 10 Care Sites",
@@ -449,7 +451,7 @@ def render_lgmd_clinical_summary():
                     height=max(350, len(labels) * 28 + 80),
                     margin=dict(t=40, b=40, l=250),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             else:
                 st.markdown("**Top 10 Care Sites**")
                 st.info("Not available — requires DUA.  "
@@ -540,11 +542,11 @@ def render_dmd_clinical_summary():
                 fig = go.Figure()
                 fig.add_trace(go.Bar(
                     y=drug_names, x=on_vals, orientation="h",
-                    name="On Therapy", marker_color="#1E88E5",
+                    name="On Therapy", marker_color="#485cc7",
                 ))
                 fig.add_trace(go.Bar(
                     y=drug_names, x=amen_vals, orientation="h",
-                    name="Amenable, Not on Therapy", marker_color="#FF7043",
+                    name="Amenable, Not on Therapy", marker_color="#f47230",
                 ))
                 fig.update_layout(
                     barmode="group",
@@ -554,7 +556,7 @@ def render_dmd_clinical_summary():
                     margin=dict(t=40, b=40, l=220),
                     legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
             with col_table:
                 rows = []
@@ -597,7 +599,7 @@ def render_dmd_clinical_summary():
                     title="Steroid Use (Last Encounter)",
                     height=320, margin=dict(t=40, b=20), showlegend=True,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_drugs:
             sm = steroids.get("steroid_medications", {})
@@ -615,7 +617,7 @@ def render_dmd_clinical_summary():
                     xaxis_title="Participants",
                     height=320, margin=dict(t=40, b=40, l=200),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_compare:
             first_enc = steroids.get("glcouse_first_encounter", {})
@@ -697,7 +699,7 @@ def render_dmd_clinical_summary():
                     if mid < 40:
                         colors.append("#E53935")  # severe
                     elif mid < 60:
-                        colors.append("#FF7043")  # moderate
+                        colors.append("#f47230")  # moderate
                     elif mid < 80:
                         colors.append("#FFA726")  # mild
                     else:
@@ -708,21 +710,21 @@ def render_dmd_clinical_summary():
                     xaxis_title="FVC %", yaxis_title="Participants",
                     height=300, showlegend=False,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("Red <40% severe, Orange <60% moderate, Yellow <80% mild, Green normal")
 
         with fc2:
             hist = tw_data.get("histogram", {})
             if hist:
                 fig = go.Figure(go.Bar(
-                    x=hist["bins"], y=hist["counts"], marker_color="#1E88E5",
+                    x=hist["bins"], y=hist["counts"], marker_color="#485cc7",
                 ))
                 fig.update_layout(
                     title=f"Timed 10m Walk (median {tw_data.get('median', '')}s)",
                     xaxis_title="Seconds", yaxis_title="Participants",
                     height=300, showlegend=False,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with fc3:
             age_hist = loa_data.get("age_at_loss_years", {}).get("histogram", {}) if loa_data else {}
@@ -740,7 +742,7 @@ def render_dmd_clinical_summary():
                     xaxis_type="category",
                     height=300, showlegend=False,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         # Longitudinal trend row
         fvc_long = fvc_data.get("longitudinal", [])
@@ -768,7 +770,7 @@ def render_dmd_clinical_summary():
                     # Median line
                     fig.add_trace(go.Scatter(
                         x=years, y=medians,
-                        mode="lines+markers", line=dict(color="#1E88E5", width=3),
+                        mode="lines+markers", line=dict(color="#485cc7", width=3),
                         name="Median",
                         text=[f"n={n}" for n in ns], textposition="top center",
                     ))
@@ -778,7 +780,7 @@ def render_dmd_clinical_summary():
                         yaxis_title="FVC % Predicted",
                         height=350, yaxis=dict(range=[0, 120]),
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
             with lc2:
                 if tw_long:
@@ -798,7 +800,7 @@ def render_dmd_clinical_summary():
                     ))
                     fig.add_trace(go.Scatter(
                         x=years, y=medians,
-                        mode="lines+markers", line=dict(color="#FF7043", width=3),
+                        mode="lines+markers", line=dict(color="#f47230", width=3),
                         name="Median",
                         text=[f"n={n}" for n in ns], textposition="top center",
                     ))
@@ -808,7 +810,7 @@ def render_dmd_clinical_summary():
                         yaxis_title="Seconds",
                         height=350,
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
         st.caption(
             "*Functional outcomes reflect latest available encounter per participant. "
@@ -838,7 +840,7 @@ def render_dmd_clinical_summary():
                         title="Genetic Confirmation", height=300,
                         margin=dict(t=40, b=20), showlegend=True,
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
         with col_mut:
             mt = genetics.get("mutation_type", {})
@@ -851,14 +853,14 @@ def render_dmd_clinical_summary():
                 labels = [d["label"] for d in reversed(items)]
                 counts = [d["count"] for d in reversed(items)]
                 fig = go.Figure(go.Bar(
-                    x=counts, y=labels, orientation="h", marker_color="#00897B",
+                    x=counts, y=labels, orientation="h", marker_color="#008a17",
                 ))
                 fig.update_layout(
                     title="Mutation Type", xaxis_title="Participants",
                     height=max(300, len(items) * 28 + 80),
                     margin=dict(t=40, b=40, l=200),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_frame:
             ft = genetics.get("frame_type", {})
@@ -868,13 +870,13 @@ def render_dmd_clinical_summary():
                 labels = [d["label"] for d in reversed(items)]
                 counts = [d["count"] for d in reversed(items)]
                 fig = go.Figure(go.Bar(
-                    x=counts, y=labels, orientation="h", marker_color="#26A69A",
+                    x=counts, y=labels, orientation="h", marker_color="#00b894",
                 ))
                 fig.update_layout(
                     title="Frame Type", xaxis_title="Participants",
                     height=300, margin=dict(t=40, b=40, l=150),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Demographics & Enrollment — Geographic distribution
@@ -898,7 +900,7 @@ def render_dmd_clinical_summary():
                 fig = go.Figure()
                 fig.add_trace(go.Bar(
                     y=state_names, x=on_therapy, orientation="h",
-                    name="On Exon-Skipping Therapy", marker_color="#1E88E5",
+                    name="On Exon-Skipping Therapy", marker_color="#485cc7",
                 ))
                 # "Rest" = total minus on_therapy
                 rest = [t - o for t, o in zip(totals, on_therapy)]
@@ -914,7 +916,7 @@ def render_dmd_clinical_summary():
                     margin=dict(t=40, b=40, l=120),
                     legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
             with col_table:
                 rows = []
@@ -956,7 +958,7 @@ def render_dmd_clinical_summary():
                     title="Ambulatory Status (Latest Encounter)",
                     height=300, margin=dict(t=40, b=20), showlegend=True,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_sites:
             if fac_list and has_access():
@@ -965,7 +967,7 @@ def render_dmd_clinical_summary():
                 counts = [s.get("patients", 0) for s in reversed(top_sites)]
                 fig = go.Figure(go.Bar(
                     y=labels, x=counts, orientation="h",
-                    marker_color="#00BCD4",
+                    marker_color="#00b894",
                 ))
                 fig.update_layout(
                     title="Top 10 Care Sites",
@@ -973,7 +975,7 @@ def render_dmd_clinical_summary():
                     height=max(350, len(labels) * 28 + 80),
                     margin=dict(t=40, b=40, l=250),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             else:
                 st.markdown("**Top 10 Care Sites**")
                 st.info("Not available — requires DUA.  "
@@ -1061,7 +1063,7 @@ def render_als_clinical_summary():
                         else:
                             colors.append("#4CAF50")   # mild - green
                     else:
-                        colors.append("#1E88E5")
+                        colors.append("#485cc7")
                 fig = go.Figure(go.Bar(
                     x=bins_list, y=counts, marker_color=colors,
                 ))
@@ -1071,7 +1073,7 @@ def render_als_clinical_summary():
                     yaxis_title="Participants",
                     showlegend=False, height=350,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("Green = Mild (36-48) | Orange = Moderate (24-35) | Red = Severe (12-23) | Dark Red = Very Severe (0-11)")
 
         with col_long:
@@ -1095,7 +1097,7 @@ def render_als_clinical_summary():
                 # Median line
                 fig.add_trace(go.Scatter(
                     x=years, y=medians,
-                    mode="lines+markers", line=dict(color="#1E88E5", width=3),
+                    mode="lines+markers", line=dict(color="#485cc7", width=3),
                     name="Median",
                     text=[f"n={n}" for n in ns], textposition="top center",
                 ))
@@ -1105,7 +1107,7 @@ def render_als_clinical_summary():
                     yaxis_title="ALSFRS-R Total Score",
                     height=350, yaxis=dict(range=[0, 50]),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             else:
                 st.info("Longitudinal ALSFRS-R data not available in snapshot.")
 
@@ -1148,7 +1150,7 @@ def render_als_clinical_summary():
                         title=f"El Escorial Criteria (n={ee.get('total_reported', 0)})",
                         height=350, margin=dict(t=40, b=20), showlegend=True,
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
         with col_br:
             if br:
@@ -1159,7 +1161,7 @@ def render_als_clinical_summary():
                     counts = [x[1] for x in reversed(items)]
                     fig = go.Figure(go.Bar(
                         x=counts, y=labels, orientation="h",
-                        marker_color="#1E88E5",
+                        marker_color="#485cc7",
                     ))
                     fig.update_layout(
                         title=f"Body Region First Affected (n={br.get('total_reported', 0)})",
@@ -1167,7 +1169,7 @@ def render_als_clinical_summary():
                         height=350,
                         margin=dict(t=40, b=40, l=200),
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Disease Milestones & Progression
@@ -1210,9 +1212,9 @@ def render_als_clinical_summary():
                     parts = b.split("-")
                     if len(parts) == 2:
                         lo, hi = float(parts[0]), float(parts[1])
-                        bar_colors.append("#E53935" if lo <= med < hi else "#1E88E5")
+                        bar_colors.append("#E53935" if lo <= med < hi else "#485cc7")
                     else:
-                        bar_colors.append("#1E88E5")
+                        bar_colors.append("#485cc7")
                 fig = go.Figure(go.Bar(
                     x=bins_list, y=hist["counts"], marker_color=bar_colors,
                 ))
@@ -1222,7 +1224,7 @@ def render_als_clinical_summary():
                     yaxis_title="Participants",
                     showlegend=False, height=350,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("Red bar = bin containing median")
 
         with col_ages:
@@ -1233,12 +1235,12 @@ def render_als_clinical_summary():
                 fig.add_trace(go.Bar(
                     x=onset_hist["bins"], y=onset_hist["counts"],
                     name=f"Onset Age (n={onset['count']})",
-                    marker_color="#636EFA", opacity=0.7,
+                    marker_color="#485cc7", opacity=0.7,
                 ))
                 fig.add_trace(go.Bar(
                     x=dx_hist["bins"], y=dx_hist["counts"],
                     name=f"Diagnosis Age (n={dx_age['count']})",
-                    marker_color="#00CC96", opacity=0.7,
+                    marker_color="#00b894", opacity=0.7,
                 ))
                 fig.update_layout(
                     title="Onset Age vs Diagnosis Age",
@@ -1246,7 +1248,7 @@ def render_als_clinical_summary():
                     barmode="overlay", height=350,
                     legend=dict(yanchor="top", y=0.99, xanchor="right", x=0.99),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         # Milestone summary row
         loa = ms.get("loss_of_ambulation", {})
@@ -1343,7 +1345,7 @@ def render_als_clinical_summary():
                         else:
                             fvc_colors.append("#4CAF50")
                     else:
-                        fvc_colors.append("#1E88E5")
+                        fvc_colors.append("#485cc7")
                 fig = go.Figure(go.Bar(
                     x=hist["bins"], y=hist["counts"], marker_color=fvc_colors,
                 ))
@@ -1352,7 +1354,7 @@ def render_als_clinical_summary():
                     xaxis_title="FVC %", yaxis_title="Participants",
                     showlegend=False, height=350,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("Red <40% | Orange 40-60% | Yellow 60-80% | Green >80%")
             col_idx += 1
 
@@ -1375,7 +1377,7 @@ def render_als_clinical_summary():
                 ))
                 fig.add_trace(go.Scatter(
                     x=years, y=medians,
-                    mode="lines+markers", line=dict(color="#1E88E5", width=3),
+                    mode="lines+markers", line=dict(color="#485cc7", width=3),
                     name="Median",
                     text=[f"n={n}" for n in ns], textposition="top center",
                 ))
@@ -1385,7 +1387,7 @@ def render_als_clinical_summary():
                     yaxis_title="FVC % Predicted",
                     height=350, yaxis=dict(range=[0, 120]),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             col_idx += 1
 
         if "niv_pie" in charts_shown:
@@ -1399,7 +1401,7 @@ def render_als_clinical_summary():
                     title="NIV Status", height=350,
                     margin=dict(t=40, b=20), showlegend=True,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Medications & Treatments
@@ -1446,7 +1448,7 @@ def render_als_clinical_summary():
                     y=list(reversed(drug_labels)),
                     x=list(reversed(drug_counts)),
                     orientation="h",
-                    marker_color="#1E88E5",
+                    marker_color="#485cc7",
                 ))
                 fig.update_layout(
                     title="ALS Disease Therapies (Unique Participants)",
@@ -1454,7 +1456,7 @@ def render_als_clinical_summary():
                     height=max(300, len(drug_labels) * 50 + 80),
                     margin=dict(t=40, b=40, l=250),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_top:
             top_drugs = meds.get("top_drugs", [])
@@ -1463,7 +1465,7 @@ def render_als_clinical_summary():
                 counts = [d["patients"] for d in reversed(top_drugs[:10])]
                 fig = go.Figure(go.Bar(
                     y=labels, x=counts, orientation="h",
-                    marker_color="#AB63FA",
+                    marker_color="#6a4ce2",
                 ))
                 fig.update_layout(
                     title="Top Medications (by unique participants)",
@@ -1471,7 +1473,7 @@ def render_als_clinical_summary():
                     height=350,
                     margin=dict(t=40, b=40, l=200),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Genetics & Molecular Testing
@@ -1511,7 +1513,7 @@ def render_als_clinical_summary():
                     title=f"Gene Mutation Testing (n={gm.get('total_reported', 0)})",
                     height=350, margin=dict(t=40, b=20), showlegend=True,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_fh:
             fh_dist = fh.get("distribution", {})
@@ -1525,7 +1527,7 @@ def render_als_clinical_summary():
                     title=f"Family History of ALS/FTD (n={fh.get('total_reported', 0)})",
                     height=350, margin=dict(t=40, b=20), showlegend=True,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Demographics & Enrollment (+ Multidisciplinary Care)
@@ -1546,7 +1548,7 @@ def render_als_clinical_summary():
                 labels = [s["state"] for s in reversed(states[:15])]
                 counts = [s["total"] for s in reversed(states[:15])]
                 fig = go.Figure(go.Bar(
-                    y=labels, x=counts, orientation="h", marker_color="#00BCD4",
+                    y=labels, x=counts, orientation="h", marker_color="#00b894",
                 ))
                 fig.update_layout(
                     title=f"Participant Distribution ({state_dist.get('total_states_mapped', 0)} states)",
@@ -1554,7 +1556,7 @@ def render_als_clinical_summary():
                     height=max(350, len(labels) * 28 + 80),
                     margin=dict(t=40, b=40, l=180),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("States with <11 participants grouped as 'Other States'")
 
         with col_sites:
@@ -1563,7 +1565,7 @@ def render_als_clinical_summary():
                 labels = [s.get("name", f"Site {s.get('id', '')}") for s in reversed(top_sites)]
                 counts = [s.get("patients", 0) for s in reversed(top_sites)]
                 fig = go.Figure(go.Bar(
-                    y=labels, x=counts, orientation="h", marker_color="#FF7043",
+                    y=labels, x=counts, orientation="h", marker_color="#f47230",
                 ))
                 fig.update_layout(
                     title="Top 10 Care Sites",
@@ -1571,7 +1573,7 @@ def render_als_clinical_summary():
                     height=max(350, len(labels) * 28 + 80),
                     margin=dict(t=40, b=40, l=250),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             else:
                 st.markdown("**Top 10 Care Sites**")
                 st.info("Not available — requires DUA.  "
@@ -1687,7 +1689,7 @@ def render_sma_clinical_summary():
                         else:
                             colors.append("#4CAF50")
                     else:
-                        colors.append("#1E88E5")
+                        colors.append("#485cc7")
                 fig = go.Figure(go.Bar(
                     x=bins_list, y=counts, marker_color=colors,
                 ))
@@ -1697,7 +1699,7 @@ def render_sma_clinical_summary():
                     yaxis_title="Participants",
                     showlegend=False, height=350,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_chop:
             ts = chop.get("total_score", {})
@@ -1719,7 +1721,7 @@ def render_sma_clinical_summary():
                         else:
                             colors.append("#4CAF50")
                     else:
-                        colors.append("#1E88E5")
+                        colors.append("#485cc7")
                 fig = go.Figure(go.Bar(
                     x=bins_list, y=counts, marker_color=colors,
                 ))
@@ -1729,7 +1731,7 @@ def render_sma_clinical_summary():
                     yaxis_title="Participants",
                     showlegend=False, height=350,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         st.caption(
             "Red = Severe | Orange = Moderate | Yellow = Mild | Green = Near-normal function. "
@@ -1760,7 +1762,7 @@ def render_sma_clinical_summary():
                     ))
                     fig.add_trace(go.Scatter(
                         x=years, y=medians,
-                        mode="lines+markers", line=dict(color="#1E88E5", width=3),
+                        mode="lines+markers", line=dict(color="#485cc7", width=3),
                         name="Median",
                         text=[f"n={n}" for n in ns], textposition="top center",
                     ))
@@ -1770,7 +1772,7 @@ def render_sma_clinical_summary():
                         yaxis_title="HFMSE Total Score",
                         height=350, yaxis=dict(range=[0, 70]),
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
             with lc2:
                 if chop_long:
@@ -1790,7 +1792,7 @@ def render_sma_clinical_summary():
                     ))
                     fig.add_trace(go.Scatter(
                         x=years, y=medians,
-                        mode="lines+markers", line=dict(color="#FF7043", width=3),
+                        mode="lines+markers", line=dict(color="#f47230", width=3),
                         name="Median",
                         text=[f"n={n}" for n in ns], textposition="top center",
                     ))
@@ -1800,7 +1802,7 @@ def render_sma_clinical_summary():
                         yaxis_title="CHOP-INTEND Total Score",
                         height=350, yaxis=dict(range=[0, 68]),
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
         # By-SMA-type grouped bar
         hfmse_by_type = hfmse.get("by_sma_type", {})
@@ -1817,7 +1819,7 @@ def render_sma_clinical_summary():
                     ns = [hfmse_by_type[t].get("count", 0) for t in types]
                     fig = go.Figure(go.Bar(
                         x=short_labels, y=medians,
-                        marker_color="#1E88E5",
+                        marker_color="#485cc7",
                         text=[f"n={n}" for n in ns],
                         textposition="outside",
                     ))
@@ -1826,7 +1828,7 @@ def render_sma_clinical_summary():
                         yaxis_title="Median Score",
                         height=350, yaxis=dict(range=[0, 70]),
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
             with col_bt2:
                 if chop_by_type:
@@ -1836,7 +1838,7 @@ def render_sma_clinical_summary():
                     ns = [chop_by_type[t].get("count", 0) for t in types]
                     fig = go.Figure(go.Bar(
                         x=short_labels, y=medians,
-                        marker_color="#FF7043",
+                        marker_color="#f47230",
                         text=[f"n={n}" for n in ns],
                         textposition="outside",
                     ))
@@ -1845,7 +1847,7 @@ def render_sma_clinical_summary():
                         yaxis_title="Median Score",
                         height=350, yaxis=dict(range=[0, 68]),
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
         # RULM summary
         rulm_ts = rulm.get("total_score", {})
@@ -1864,7 +1866,7 @@ def render_sma_clinical_summary():
                 if rulm_hist:
                     fig = go.Figure(go.Bar(
                         x=rulm_hist["bins"], y=rulm_hist["counts"],
-                        marker_color="#AB63FA",
+                        marker_color="#6a4ce2",
                     ))
                     fig.update_layout(
                         title=f"RULM Score Distribution (n={rulm_ts['count']})",
@@ -1872,7 +1874,7 @@ def render_sma_clinical_summary():
                         yaxis_title="Participants",
                         showlegend=False, height=300,
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
         st.caption(
             "*Motor scores reflect latest available encounter per participant. "
@@ -1918,7 +1920,7 @@ def render_sma_clinical_summary():
                 counts = [v for _, v in reversed(items)]
                 fig = go.Figure(go.Bar(
                     y=labels, x=counts, orientation="h",
-                    marker_color="#1E88E5",
+                    marker_color="#485cc7",
                 ))
                 fig.update_layout(
                     title="SMA Type Distribution",
@@ -1926,7 +1928,7 @@ def render_sma_clinical_summary():
                     height=max(300, len(items) * 40 + 80),
                     margin=dict(t=40, b=40, l=120),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_dx:
             dx_dist = dx_method.get("distribution", {})
@@ -1940,7 +1942,7 @@ def render_sma_clinical_summary():
                     title=f"Diagnosis Method (n={dx_method.get('total_reported', 0)})",
                     height=350, margin=dict(t=40, b=20), showlegend=True,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         # Age at diagnosis histogram
         dx_age = classification.get("diagnosis_age", {})
@@ -1950,7 +1952,7 @@ def render_sma_clinical_summary():
             with col_dx_hist:
                 fig = go.Figure(go.Bar(
                     x=dx_hist["bins"], y=dx_hist["counts"],
-                    marker_color="#00897B",
+                    marker_color="#008a17",
                 ))
                 fig.update_layout(
                     title=f"Age at Diagnosis (median {dx_age.get('median', 0)} yr, n={dx_age.get('count', 0)})",
@@ -1959,7 +1961,7 @@ def render_sma_clinical_summary():
                     xaxis_type="category",
                     showlegend=False, height=300,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             with col_dx_table:
                 rows = [{"Age Band": b, "N": c}
                         for b, c in zip(dx_hist["bins"], dx_hist["counts"])]
@@ -2001,7 +2003,7 @@ def render_sma_clinical_summary():
                 counts = [v for _, v in reversed(items)]
                 fig = go.Figure(go.Bar(
                     y=labels, x=counts, orientation="h",
-                    marker_color="#00897B",
+                    marker_color="#008a17",
                 ))
                 fig.update_layout(
                     title="SMN2 Copy Number Distribution",
@@ -2009,7 +2011,7 @@ def render_sma_clinical_summary():
                     height=max(250, len(items) * 35 + 80),
                     margin=dict(t=40, b=40, l=100),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_cross:
             smn2_by_type = genetics.get("smn2_by_sma_type", {})
@@ -2017,7 +2019,7 @@ def render_sma_clinical_summary():
                 # Build grouped bar of SMN2 copies by SMA type
                 sma_types = [t for t in smn2_by_type.keys() if "Unknown" not in t]
                 smn2_values = ["2", "3", "4"]
-                colors = {"2": "#E53935", "3": "#1E88E5", "4": "#4CAF50"}
+                colors = {"2": "#E53935", "3": "#485cc7", "4": "#4CAF50"}
 
                 fig = go.Figure()
                 for smn2_val in smn2_values:
@@ -2036,7 +2038,7 @@ def render_sma_clinical_summary():
                     height=350,
                     legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Medications & Treatments — SMA Therapeutics
@@ -2088,7 +2090,7 @@ def render_sma_clinical_summary():
                     y=list(reversed(drug_labels)),
                     x=list(reversed(drug_counts)),
                     orientation="h",
-                    marker_color="#1E88E5",
+                    marker_color="#485cc7",
                 ))
                 fig.update_layout(
                     title="SMA Drug Utilization (Unique Participants)",
@@ -2096,7 +2098,7 @@ def render_sma_clinical_summary():
                     height=max(250, len(drug_labels) * 50 + 80),
                     margin=dict(t=40, b=40, l=220),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         with col_by_type:
             therapy_by_type = tx.get("therapy_by_sma_type", {})
@@ -2104,9 +2106,9 @@ def render_sma_clinical_summary():
                 sma_types = [t for t in therapy_by_type.keys()
                              if "Unknown" not in t and therapy_by_type[t].get("total_patients", 0) >= 11]
                 drug_names = ["Spinraza (nusinersen)", "Evrysdi (risdiplam)", "Zolgensma (onasemnogene)"]
-                drug_colors = {"Spinraza (nusinersen)": "#1E88E5",
+                drug_colors = {"Spinraza (nusinersen)": "#485cc7",
                                "Evrysdi (risdiplam)": "#4CAF50",
-                               "Zolgensma (onasemnogene)": "#FF7043"}
+                               "Zolgensma (onasemnogene)": "#f47230"}
 
                 fig = go.Figure()
                 for drug in drug_names:
@@ -2125,7 +2127,7 @@ def render_sma_clinical_summary():
                     height=350,
                     legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
         # Top drugs table
         top_drugs = tx.get("top_drugs", [])
@@ -2186,7 +2188,7 @@ def render_sma_clinical_summary():
                         else:
                             fvc_colors.append("#4CAF50")
                     else:
-                        fvc_colors.append("#1E88E5")
+                        fvc_colors.append("#485cc7")
                 fig = go.Figure(go.Bar(
                     x=hist["bins"], y=hist["counts"], marker_color=fvc_colors,
                 ))
@@ -2195,7 +2197,7 @@ def render_sma_clinical_summary():
                     xaxis_title="FVC %", yaxis_title="Participants",
                     showlegend=False, height=350,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("Red <40% | Orange 40-60% | Yellow 60-80% | Green >80%")
 
         with col_fvc_long:
@@ -2217,7 +2219,7 @@ def render_sma_clinical_summary():
                 ))
                 fig.add_trace(go.Scatter(
                     x=years, y=medians,
-                    mode="lines+markers", line=dict(color="#1E88E5", width=3),
+                    mode="lines+markers", line=dict(color="#485cc7", width=3),
                     name="Median",
                     text=[f"n={n}" for n in ns], textposition="top center",
                 ))
@@ -2227,7 +2229,7 @@ def render_sma_clinical_summary():
                     yaxis_title="FVC % Predicted",
                     height=350, yaxis=dict(range=[0, 120]),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     # =================================================================
     # Demographics & Enrollment (+ Multidisciplinary Care)
@@ -2248,7 +2250,7 @@ def render_sma_clinical_summary():
                 labels = [s["state"] for s in reversed(states[:15])]
                 counts = [s["total"] for s in reversed(states[:15])]
                 fig = go.Figure(go.Bar(
-                    y=labels, x=counts, orientation="h", marker_color="#00BCD4",
+                    y=labels, x=counts, orientation="h", marker_color="#00b894",
                 ))
                 fig.update_layout(
                     title=f"Participant Distribution ({state_dist.get('total_states_mapped', 0)} states)",
@@ -2256,7 +2258,7 @@ def render_sma_clinical_summary():
                     height=max(350, len(labels) * 28 + 80),
                     margin=dict(t=40, b=40, l=180),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("States with <11 participants grouped as 'Other States'")
 
         with col_sites:
@@ -2265,7 +2267,7 @@ def render_sma_clinical_summary():
                 labels = [s.get("name", f"Site {s.get('id', '')}") for s in reversed(top_sites)]
                 counts = [s.get("patients", 0) for s in reversed(top_sites)]
                 fig = go.Figure(go.Bar(
-                    y=labels, x=counts, orientation="h", marker_color="#FF7043",
+                    y=labels, x=counts, orientation="h", marker_color="#f47230",
                 ))
                 fig.update_layout(
                     title="Top 10 Care Sites",
@@ -2273,7 +2275,7 @@ def render_sma_clinical_summary():
                     height=max(350, len(labels) * 28 + 80),
                     margin=dict(t=40, b=40, l=250),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             else:
                 st.markdown("**Top 10 Care Sites**")
                 st.info("Not available — requires DUA.  "

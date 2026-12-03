@@ -8,6 +8,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
 import numpy as np
+from components.theme import BLUE, SEQUENTIAL, DISEASE_COLORS, LINE, MUTED, PAPER
 from typing import List, Dict, Any, Optional
 
 
@@ -30,8 +31,10 @@ def create_disease_distribution_chart(disease_data: List[Dict[str, Any]],
             df,
             values='patient_count',
             names='disease',
-            title='Disease Distribution',
-            hover_data=['percentage']
+            title=None,
+            hover_data=['percentage'],
+            color='disease',
+            color_discrete_map=DISEASE_COLORS
         )
         fig.update_traces(textposition='inside', textinfo='percent+label')
 
@@ -41,10 +44,10 @@ def create_disease_distribution_chart(disease_data: List[Dict[str, Any]],
             x='patient_count',
             y='disease',
             orientation='h',
-            title='Disease Distribution',
+            title=None,
             text='patient_count',
-            color='patient_count',
-            color_continuous_scale='Blues'
+            color='disease',
+            color_discrete_map=DISEASE_COLORS
         )
         fig.update_traces(texttemplate='%{text:,}', textposition='outside')
         fig.update_layout(showlegend=False, yaxis={'categoryorder':'total ascending'})
@@ -54,10 +57,10 @@ def create_disease_distribution_chart(disease_data: List[Dict[str, Any]],
             df,
             x='disease',
             y='patient_count',
-            title='Disease Distribution',
+            title=None,
             text='patient_count',
-            color='patient_count',
-            color_continuous_scale='Blues'
+            color='disease',
+            color_discrete_map=DISEASE_COLORS
         )
         fig.update_traces(texttemplate='%{text:,}', textposition='outside')
         fig.update_layout(showlegend=False)
@@ -96,7 +99,7 @@ def create_facility_chart(facility_data: List[Dict[str, Any]],
             title=f'Top {top_n} Facilities by Participant Count',
             text='patient_count',
             color='patient_count',
-            color_continuous_scale='Viridis'
+            color_continuous_scale=SEQUENTIAL
         )
         fig.update_traces(texttemplate='%{text:,}', textposition='outside')
         fig.update_layout(
@@ -112,7 +115,7 @@ def create_facility_chart(facility_data: List[Dict[str, Any]],
             title=f'Top {top_n} Facilities by Participant Count',
             text='patient_count',
             color='patient_count',
-            color_continuous_scale='Viridis'
+            color_continuous_scale=SEQUENTIAL
         )
         fig.update_traces(texttemplate='%{text:,}', textposition='outside')
         fig.update_layout(showlegend=False, xaxis={'tickangle': -45})
@@ -142,7 +145,7 @@ def create_data_availability_chart(data_availability: Dict[str, int]) -> go.Figu
         title='Data Availability by Table',
         text='Record Count',
         color='Record Count',
-        color_continuous_scale='Greens'
+        color_continuous_scale=SEQUENTIAL
     )
     fig.update_traces(texttemplate='%{text:,}', textposition='outside')
     fig.update_layout(showlegend=False, height=400)
@@ -177,7 +180,7 @@ def create_age_distribution_chart(
     df: pd.DataFrame,
     dob_field: str = "dob",
     title: str = "Age Distribution",
-    color: str = "#636EFA",
+    color: str = BLUE,
 ) -> Optional[go.Figure]:
     """
     Create an age distribution histogram from a DOB column.
@@ -235,7 +238,7 @@ def create_age_distribution_chart(
 def create_categorical_bar_chart(
     series: pd.Series,
     title: str,
-    color_scale: str = "Blues",
+    color_scale=None,
     max_categories: int = 15,
 ) -> Optional[go.Figure]:
     """
@@ -266,7 +269,7 @@ def create_categorical_bar_chart(
         title=f"{title}{subtitle}",
         text="Count",
         color="Count",
-        color_continuous_scale=color_scale,
+        color_continuous_scale=color_scale or SEQUENTIAL,
     )
     fig.update_traces(texttemplate="%{text:,}", textposition="outside")
     fig.update_layout(
@@ -316,7 +319,7 @@ def create_numeric_histogram_chart(
     series: pd.Series,
     title: str,
     nbins: int = 20,
-    color: str = "#00CC96",
+    color: str = BLUE,
 ) -> Optional[go.Figure]:
     """
     Histogram for a numeric column (diagnosis age, onset age, etc.).
@@ -402,7 +405,7 @@ def create_facility_distribution_mini_chart(
         title=title,
         text="Participants",
         color="Participants",
-        color_continuous_scale="Viridis",
+        color_continuous_scale=SEQUENTIAL,
     )
     fig.update_traces(texttemplate="%{text:,}", textposition="outside")
     fig.update_layout(
@@ -487,7 +490,8 @@ def create_site_map(
     def _hover(r):
         lines = [
             f"<b>{r['city']}, {r['state']}</b>",
-            f"Participants: {r['patient_count']:,}",
+            (f"Participants: {int(r['patient_count']):,}" if pd.notna(r['patient_count'])
+             else "Participants: withheld (small-count rule)"),
         ]
         if r.get("region"):
             lines.append(f"Region: {r['region']}")
@@ -496,7 +500,8 @@ def create_site_map(
         # Show disease breakdown if available and no single-disease filter
         by_ds = r.get("by_disease")
         if isinstance(by_ds, dict) and by_ds:
-            ds_str = " | ".join(f"{k}: {v}" for k, v in sorted(by_ds.items()))
+            ds_str = " | ".join(f"{k}: {'withheld' if v is None else v}"
+                                for k, v in sorted(by_ds.items()))
             lines.append(f"Diseases: {ds_str}")
         return "<br>".join(lines)
 
@@ -505,12 +510,16 @@ def create_site_map(
     # Size: scale so smallest sites are still visible
     min_size = 8
     max_size = 35
-    counts = df["patient_count"].values.astype(float)
-    if counts.max() > counts.min():
-        scaled = (counts - counts.min()) / (counts.max() - counts.min())
-        df["marker_size"] = min_size + scaled * (max_size - min_size)
+    counts = pd.to_numeric(df["patient_count"], errors="coerce").values.astype(float)
+    lo, hi = np.nanmin(counts) if np.isfinite(counts).any() else 0, \
+        np.nanmax(counts) if np.isfinite(counts).any() else 0
+    if hi > lo:
+        scaled = (counts - lo) / (hi - lo)
+        df["marker_size"] = np.where(np.isnan(scaled), min_size, min_size + scaled * (max_size - min_size))
     else:
         df["marker_size"] = (min_size + max_size) / 2
+    withheld = df[np.isnan(counts)]
+    df = df[~np.isnan(counts)]
 
     fig = go.Figure()
 
@@ -522,25 +531,35 @@ def create_site_map(
         marker=dict(
             size=df["marker_size"],
             color=df["patient_count"],
-            colorscale="Blues",
+            colorscale=SEQUENTIAL,
             cmin=0,
             cmax=df["patient_count"].max(),
             colorbar=dict(title="Participants"),
-            line=dict(width=0.5, color="#333"),
+            line=dict(width=0.75, color="white"),
             opacity=0.85,
         ),
+        name="Sites",
+        showlegend=False,
     ))
+    if not withheld.empty:
+        fig.add_trace(go.Scattergeo(
+            lat=withheld["lat"], lon=withheld["lon"], text=withheld["hover"],
+            hoverinfo="text", name="Count withheld (small-count rule)",
+            marker=dict(size=min_size, color="#c4c9d4", line=dict(width=0.75, color="white")),
+            showlegend=True,
+        ))
+        fig.update_layout(legend=dict(orientation="h", y=-0.02, x=0))
 
     fig.update_geos(
         scope="usa",
         projection_type="albers usa",
         showland=True,
-        landcolor="#f0f0f0",
+        landcolor=PAPER,
         showlakes=True,
         lakecolor="white",
         showcountries=False,
         showsubunits=True,
-        subunitcolor="#ccc",
+        subunitcolor=LINE,
     )
 
     fig.update_layout(

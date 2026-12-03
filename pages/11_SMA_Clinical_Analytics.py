@@ -20,7 +20,7 @@ from components.clinical_summary import render_sma_clinical_summary
 from utils.access import require_access
 from api.sma import SMAAPI
 
-_logo_path = app_dir / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = app_dir / "assets" / "openmovr-mark-512.png"
 
 st.set_page_config(
     page_title="SMA Clinical Analytics - OpenMOVR App",
@@ -89,7 +89,7 @@ with tab_summary:
                                 "Max": stats.get("max"),
                             })
                         type_df = pd.DataFrame(type_rows)
-                        st.dataframe(type_df, use_container_width=True, hide_index=True)
+                        st.dataframe(type_df, width="stretch", hide_index=True)
                         st.download_button(
                             f"Download {score_label} by SMA Type CSV",
                             data=type_df.to_csv(index=False),
@@ -103,7 +103,7 @@ with tab_summary:
                     if longitudinal:
                         st.markdown(f"**Longitudinal {score_label} (by years since enrollment)**")
                         long_df = pd.DataFrame(longitudinal)
-                        st.dataframe(long_df, use_container_width=True, hide_index=True)
+                        st.dataframe(long_df, width="stretch", hide_index=True)
                         st.download_button(
                             f"Download {score_label} Longitudinal CSV",
                             data=long_df.to_csv(index=False),
@@ -121,7 +121,7 @@ with tab_summary:
                 st.markdown("#### SMA Type Distribution")
                 type_rows = [{"SMA Type": k, "Participants": v} for k, v in dist.items()]
                 type_df = pd.DataFrame(type_rows)
-                st.dataframe(type_df, use_container_width=True, hide_index=True)
+                st.dataframe(type_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download SMA Type CSV",
                     data=type_df.to_csv(index=False),
@@ -143,7 +143,7 @@ with tab_summary:
                 })
             if drug_rows:
                 drug_df = pd.DataFrame(drug_rows)
-                st.dataframe(drug_df, use_container_width=True, hide_index=True)
+                st.dataframe(drug_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download SMA Therapeutics CSV",
                     data=drug_df.to_csv(index=False),
@@ -167,7 +167,7 @@ with tab_summary:
                         "Total Participants": data.get("total_patients", 0),
                     })
                 cross_df = pd.DataFrame(cross_rows)
-                st.dataframe(cross_df, use_container_width=True, hide_index=True)
+                st.dataframe(cross_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download Therapy by Type CSV",
                     data=cross_df.to_csv(index=False),
@@ -185,7 +185,7 @@ with tab_summary:
                 st.markdown("#### SMN2 Copy Number")
                 smn2_rows = [{"SMN2 Copies": k, "Participants": v} for k, v in dist.items()]
                 smn2_df = pd.DataFrame(smn2_rows)
-                st.dataframe(smn2_df, use_container_width=True, hide_index=True)
+                st.dataframe(smn2_df, width="stretch", hide_index=True)
                 st.download_button(
                     "Download SMN2 CSV",
                     data=smn2_df.to_csv(index=False),
@@ -200,7 +200,7 @@ with tab_summary:
         if states:
             st.markdown("#### State Distribution")
             state_df = pd.DataFrame(states)
-            st.dataframe(state_df, use_container_width=True, hide_index=True)
+            st.dataframe(state_df, width="stretch", hide_index=True)
             st.download_button(
                 "Download State Distribution CSV",
                 data=state_df.to_csv(index=False),
@@ -214,7 +214,7 @@ with tab_summary:
         if fac_list:
             st.markdown("#### Care Sites")
             fac_df = pd.DataFrame(fac_list)
-            st.dataframe(fac_df, use_container_width=True, hide_index=True)
+            st.dataframe(fac_df, width="stretch", hide_index=True)
             st.download_button(
                 "Download Care Sites CSV",
                 data=fac_df.to_csv(index=False),
@@ -270,7 +270,7 @@ with tab_patient:
 
                     st.markdown("#### Demographics")
                     st.caption(f"{len(demo_sma)} SMA participants")
-                    st.dataframe(demo_sma, use_container_width=True, hide_index=True)
+                    st.dataframe(demo_sma, width="stretch", hide_index=True)
                     st.download_button(
                         "Download Demographics CSV",
                         data=demo_sma.to_csv(index=False),
@@ -280,7 +280,7 @@ with tab_patient:
                     )
 
                     st.markdown("#### Diagnosis")
-                    st.dataframe(diag_sma, use_container_width=True, hide_index=True)
+                    st.dataframe(diag_sma, width="stretch", hide_index=True)
                     st.download_button(
                         "Download Diagnosis CSV",
                         data=diag_sma.to_csv(index=False),
@@ -291,7 +291,7 @@ with tab_patient:
 
                     st.markdown("#### Latest Encounters")
                     st.caption(f"{len(enc_latest)} participants with encounter data")
-                    st.dataframe(enc_latest, use_container_width=True, hide_index=True)
+                    st.dataframe(enc_latest, width="stretch", hide_index=True)
                     st.download_button(
                         "Download Encounters CSV",
                         data=enc_latest.to_csv(index=False),
@@ -309,7 +309,7 @@ with tab_patient:
                         med_sma = med_df[med_df["FACPATID"].isin(sma_patients)]
                         st.markdown("#### Medications")
                         st.caption(f"{len(med_sma)} medication records")
-                        st.dataframe(med_sma, use_container_width=True, hide_index=True)
+                        st.dataframe(med_sma, width="stretch", hide_index=True)
                         st.download_button(
                             "Download Medications CSV",
                             data=med_sma.to_csv(index=False),

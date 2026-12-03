@@ -127,7 +127,7 @@ def display_data_preview(df: pd.DataFrame,
             st.metric("Memory", f"{memory_mb:.1f} MB")
 
     # Show preview
-    st.dataframe(df.head(max_rows), use_container_width=True, hide_index=True)
+    st.dataframe(df.head(max_rows), width="stretch", hide_index=True)
 
     if len(df) > max_rows:
         st.info(f"Showing first {max_rows:,} of {len(df):,} rows")
