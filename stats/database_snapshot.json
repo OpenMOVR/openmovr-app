@@ -5112,7 +5112,7 @@
   },
   "community_profile": {
     "cohort": {
-      "label": "MDA MOVR Data Hub Study (MOVR 1.0)",
+      "label": "MDA's MOVR Data Hub Study (also known as MDA MOVR 1.0)",
       "cohort_definition": "Participants with validated enrollment (a record in Demographics, Diagnosis and Encounters) and at least one visit on or after January 1, 2019, including participants carried over from USNDR",
       "participants": 3743,
       "diseases": [

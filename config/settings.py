@@ -52,18 +52,22 @@ COLOR_SCHEMES = {
 
 # Study metadata
 STUDY_NAME = "MOVR Data Hub"
-STUDY_PROTOCOL = "MDA MOVR 1.0"
+STUDY_PROTOCOL = "MOVR Data Hub"
+STUDY_AKA = "MDA MOVR 1.0"
 STUDY_START = "January 1, 2019"
 STUDY_END = "April 1, 2025"
 STUDY_STATUS = "Concluded"
-# Naming. The study is MDA's MOVR Data Hub Study ("the MOVR Data Hub" for short), run
-# under the MDA MOVR 1.0 protocol. Its predecessor was USNDR. Source for the history:
+# Naming (confirmed by the MOVR leads, 2026-12-02). The study is MDA's MOVR Data Hub
+# Study, also called the MOVR Data Hub or MDA MOVR Data Hub, and also known as MDA MOVR
+# 1.0. Its protocol is the MOVR Data Hub protocol. It is MDA's second study. The first
+# was USNDR (2013 to 2018), which had its own protocol. Source for the history:
 # the OpenMOVR website, https://openmovr.github.io/ ("Where MOVR is going").
 STUDY_FULL_NAME = "MDA's MOVR Data Hub Study"
 HISTORY_SOURCE_URL = "https://openmovr.github.io/"
 USNDR_DEFINITION = (
-    "USNDR is the United States Neuromuscular Disease Registry (2013 to 2018), MDA's "
-    "foundation study across 26 sites and 4 diseases, which preceded the MOVR Data Hub. "
+    "USNDR, the United States Neuromuscular Disease Registry, was MDA's first study "
+    "(2013 to 2018), run under its own protocol across 26 sites and 4 diseases. The MOVR "
+    "Data Hub is MDA's second study. "
     "Participants first followed under USNDR who have data from January 1, 2019 on are "
     "MOVR Data Hub participants and are included in every figure, with their earlier "
     "USNDR visits. Participants with data only from before 2019 are USNDR participants "

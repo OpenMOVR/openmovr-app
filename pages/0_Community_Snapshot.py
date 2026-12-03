@@ -552,7 +552,7 @@ def render_insurance():
     Suggested citation:
 
     > OpenMOVR Initiative. *Community Snapshot: MDA {STUDY_NAME} Study.*
-    > OpenMOVR App, Gen1 v{APP_VERSION}. Statistics generated {generated}.
+    > OpenMOVR App, Gen1 v{APP_VERSION}. Statistics last generated or updated {generated}.
     > Accessed {accessed}.
 
     When citing a specific figure, always name the population and the

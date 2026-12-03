@@ -653,7 +653,7 @@ def _compute_community_profile(base_cohort: dict) -> dict:
     enrol = pd.to_datetime(frame.get('enroldt'), format='mixed', errors='coerce')
     facility_info = base_cohort.get('facility_info') or {}
     cohort = {
-        "label": "MDA MOVR Data Hub Study (MOVR 1.0)",
+        "label": "MDA's MOVR Data Hub Study (also known as MDA MOVR 1.0)",
         "cohort_definition": (
             "Participants with validated enrollment (a record in "
             "Demographics, Diagnosis and Encounters) and at least one visit on or "
