@@ -56,18 +56,44 @@ st.subheader("Facility Overview")
 col1, col2, col3, col4 = st.columns(4)
 
 facility_df = pd.DataFrame(all_facilities)
-total_patients = facility_df['patient_count'].sum()
-avg_patients = facility_df['patient_count'].mean()
-median_patients = facility_df['patient_count'].median()
+facility_df['patient_count'] = pd.to_numeric(facility_df['patient_count'], errors='coerce')
+# Sites with a withheld count (small-count rule) are blank. Summing the rest would
+# understate the total, so the total comes from the snapshot's participant count.
+# Withheld sites are always the smallest (small sites plus the next smallest hidden with
+# them), so the median can still be read off the published counts.
+_shown = facility_df['patient_count'].dropna().sort_values().tolist()
+n_withheld = int(facility_df['patient_count'].isna().sum())
+try:
+    total_patients = int(get_cached_snapshot()['enrollment']['total_patients'])
+except Exception:
+    total_patients = int(sum(_shown))
+avg_patients = total_patients / total_facilities if total_facilities else 0
+
+
+def _median_with_withheld(shown, k):
+    n = len(shown) + k
+    if n == 0:
+        return None
+    idx = [(n - 1) // 2, n // 2]
+    if min(idx) < k:
+        return None  # median falls among withheld sites
+    return sum(shown[i - k] for i in idx) / 2
+
+
+median_patients = _median_with_withheld(_shown, n_withheld)
 
 with col1:
     st.metric("Total Facilities", total_facilities, help="Number of participating facilities")
 with col2:
-    st.metric("Total Participants", f"{total_patients:,}", help="Total participants across all facilities")
+    st.metric("Total Participants", f"{total_patients:,}",
+              help="All MOVR Data Hub participants. Not the sum of the site counts below, "
+                   f"since {n_withheld} sites' counts are withheld under the small-count rule.")
 with col3:
     st.metric("Avg Participants/Site", f"{avg_patients:.0f}", help="Average number of participants per site")
 with col4:
-    st.metric("Median Participants", f"{median_patients:.0f}", help="Median number of participants per site")
+    st.metric("Median Participants", f"{median_patients:.0f}" if median_patients is not None else "n/a",
+              help="Median number of participants per site, counting the withheld sites, "
+                   "which are always the smallest")
 
 # Site Map
 st.markdown("---")
@@ -208,26 +234,28 @@ col1, col2 = st.columns(2)
 
 with col1:
     st.markdown("#### Participant Count Ranges")
-    bins = [0, 10, 25, 50, 100, 200, 1000]
-    labels = ['1-10', '11-25', '26-50', '51-100', '101-200', '200+']
-    facility_df['patient_range'] = pd.cut(
-        facility_df['patient_count'], bins=bins, labels=labels, include_lowest=True
-    )
+    bins = [10, 25, 50, 100, 200, 100000]
+    labels = ['11-25', '26-50', '51-100', '101-200', '200+']
+    facility_df['patient_range'] = pd.cut(facility_df['patient_count'], bins=bins, labels=labels)
     range_counts = facility_df['patient_range'].value_counts().sort_index()
-    range_df = pd.DataFrame({'Participant Range': range_counts.index, 'Site Count': range_counts.values})
+    range_df = pd.DataFrame({'Participant Range': ['Withheld (small-count rule)'] + list(range_counts.index),
+                             'Site Count': [n_withheld] + list(range_counts.values)})
     static_table(range_df)
+    st.caption("Sites under 11 participants are withheld together with the next smallest "
+               "sites, so no small count can be worked out.")
 
 with col2:
     st.markdown("#### Key Statistics")
     stats_data = {
-        'Metric': ['Smallest Site', 'Largest Site', 'Average Size', 'Median Size', 'Std Dev', 'Total Participants'],
+        'Metric': ['Smallest Site', 'Largest Site', 'Average Size', 'Median Size',
+                   'Sites with a withheld count', 'Total Participants'],
         'Value': [
-            f"{facility_df['patient_count'].min()} participants",
-            f"{facility_df['patient_count'].max()} participants",
-            f"{facility_df['patient_count'].mean():.1f} participants",
-            f"{facility_df['patient_count'].median():.0f} participants",
-            f"{facility_df['patient_count'].std():.1f}",
-            f"{facility_df['patient_count'].sum():,} participants",
+            "Withheld (small-count rule)" if n_withheld else f"{int(min(_shown))} participants",
+            f"{int(max(_shown)):,} participants" if _shown else "n/a",
+            f"{avg_patients:.1f} participants",
+            f"{median_patients:.0f} participants" if median_patients is not None else "n/a",
+            f"{n_withheld}",
+            f"{total_patients:,} participants",
         ]
     }
     static_table(pd.DataFrame(stats_data))
