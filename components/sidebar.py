@@ -65,7 +65,7 @@ def _render_provenance_banner() -> None:
         )
         if p.get("participants"):
             scope += (
-                f" &mdash; {p['participants']:,} participants"
+                f", {p['participants']:,} participants"
             )
             if p.get("facilities"):
                 scope += f" at {p['facilities']} clinical sites"
@@ -124,7 +124,7 @@ def inject_global_css() -> None:
 
     Includes:
     - Data provenance banner
-    - Sidebar nav branding (title, subtitle, PUBLIC / DUA REQUIRED labels)
+    - Sidebar nav branding (title, subtitle); section labels come from st.navigation in app.py
     - White sidebar / light-grey page background
     - ``.clean-table`` styling for static tables
     """
@@ -174,25 +174,6 @@ def inject_global_css() -> None:
         .clean-table th { text-align: left; padding: 3px 8px; border-bottom: 2px solid #ddd; }
         .clean-table td { padding: 3px 8px; border-bottom: 1px solid #eee; }
 
-        /* --- PUBLIC label above first nav item --- */
-        [data-testid="stSidebarNav"] li:first-child {
-            margin-top: 0.5rem; padding-top: 0.5rem;
-        }
-        [data-testid="stSidebarNav"] li:first-child::before {
-            content: "PUBLIC"; display: block; font-size: 0.7em;
-            color: #4CAF50; font-weight: bold; padding: 0 14px 4px;
-            letter-spacing: 0.05em;
-        }
-
-        /* --- DUA REQUIRED separator --- */
-        [data-testid="stSidebarNav"] li:nth-last-child(7) {
-            margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #ddd;
-        }
-        [data-testid="stSidebarNav"] li:nth-last-child(7)::before {
-            content: "DUA REQUIRED"; display: block; font-size: 0.7em;
-            color: #1E88E5; font-weight: bold; padding: 0 14px 4px;
-            letter-spacing: 0.05em;
-        }
         </style>
         """.replace("__APP_VERSION__", APP_VERSION),
         unsafe_allow_html=True,
