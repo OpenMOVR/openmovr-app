@@ -7,7 +7,11 @@ Dates are release dates. They are not the date of the underlying data — every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
-## Unreleased
+## v0.6.1 — 2026-12-02
+
+- **Facility View explains withheld sites at the top.** A note says how many sites show
+  no count and why (the small-count rule hides sites under 11 together with the next
+  smallest), and that their participants are in every total.
 
 - **Facility View totals.** Total Participants summed the published site counts, which
   leaves out the 10 sites whose counts are withheld (58 participants) and showed "3,685.0".

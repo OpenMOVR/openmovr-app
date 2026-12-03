@@ -236,6 +236,13 @@ st.caption(
 st.markdown(
     f"""
     **v{APP_VERSION}** — released 2026-12-02 (current)
+    - **Facility View** shows the full participant total (3,743) and explains
+      at the top why some sites show no count. Average, median and site ranges
+      now account for those sites
+    - Pages that need a data use agreement no longer error when run locally
+      without a secrets file
+
+    **v0.6.0** — released 2026-12-02
     - **New design.** Home is the front door, with a guide to every page.
       Every figure to cite is on the Community Snapshot. The sidebar groups
       public pages and pages that need a data use agreement
