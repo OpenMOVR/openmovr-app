@@ -18,7 +18,7 @@ import streamlit as st  # noqa: E402
 
 from config.settings import PAGE_TITLE, PAGE_ICON, LAYOUT, INITIAL_SIDEBAR_STATE  # noqa: E402
 
-_logo_path = app_dir / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = app_dir / "assets" / "openmovr-mark-512.png"
 st.set_page_config(
     page_title=PAGE_TITLE,
     page_icon=str(_logo_path) if _logo_path.exists() else PAGE_ICON,
@@ -42,7 +42,7 @@ navigation = st.navigation({
         _page("pages/3_Data_Dictionary.py", "Data Dictionary", "Data_Dictionary", ":material/menu_book:"),
         _page("pages/4_About.py", "About", "About", ":material/info:"),
     ],
-    "Data use agreement required": [
+    "DUA required": [
         _page("pages/5_Sign_the_DUA.py", "Sign the DUA", "Sign_the_DUA", ":material/lock_open:"),
         _page("pages/8_DMD_Clinical_Analytics.py", "DMD Clinical Analytics", "DMD_Clinical_Analytics", ":material/lock:"),
         _page("pages/9_LGMD_Clinical_Analytics.py", "LGMD Clinical Analytics", "LGMD_Clinical_Analytics", ":material/lock:"),

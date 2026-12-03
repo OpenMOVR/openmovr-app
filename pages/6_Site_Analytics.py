@@ -15,6 +15,7 @@ sys.path.insert(0, str(app_dir))
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from components.theme import SEQUENTIAL as _SEQ  # also registers the chart template
 import plotly.graph_objects as go
 import yaml
 
@@ -28,7 +29,7 @@ from components.charts import (
     create_numeric_histogram_chart,
 )
 
-_logo_path = Path(__file__).parent.parent / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = Path(__file__).parent.parent / "assets" / "openmovr-mark-512.png"
 
 st.set_page_config(
     page_title="Site Analytics - OpenMOVR App",
@@ -254,7 +255,7 @@ if site_diseases:
             })
     if ds_rows:
         st.markdown("##### Disease Distribution at This Site")
-        st.dataframe(pd.DataFrame(ds_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(ds_rows), width="stretch", hide_index=True)
 
 
 # ===================================================================
@@ -269,7 +270,7 @@ if not site_demo.empty:
     with col_age:
         fig = create_age_distribution_chart(site_demo, title="Participant Age Distribution")
         if fig:
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         else:
             st.caption("Age distribution: no DOB data")
 
@@ -277,17 +278,17 @@ if not site_demo.empty:
         if "gender" in site_demo.columns:
             fig = create_categorical_donut_chart(site_demo["gender"], title="Gender")
             if fig:
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             else:
                 st.caption("Gender: no data")
 
     if "ethnic" in site_demo.columns:
         fig = create_categorical_bar_chart(
             site_demo["ethnic"], title="Race / Ethnicity",
-            color_scale=COLOR_SCHEMES.get("demographics", "Purples"),
+            color_scale=COLOR_SCHEMES.get("demographics"),
         )
         if fig:
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 else:
     st.caption("No demographics data for this site.")
 
@@ -325,21 +326,21 @@ if not all_meds.empty and "FACPATID" in all_meds.columns:
                 fig = px.bar(
                     med_df, x="Records", y="Medication", orientation="h",
                     title="Top 20 Medications Prescribed",
-                    color="Records", color_continuous_scale="Blues",
+                    color="Records", color_continuous_scale=_SEQ,
                 )
                 fig.update_layout(
                     height=max(400, len(med_df) * 25),
                     yaxis=dict(categoryorder="total ascending"),
                     coloraxis_showscale=False,
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             with col_med_table:
                 st.markdown("**Medication Summary**")
                 med_df["Participants"] = [
                     int(site_meds[site_meds["medname"] == m]["FACPATID"].nunique())
                     for m in med_df["Medication"]
                 ]
-                st.dataframe(med_df, use_container_width=True, hide_index=True)
+                st.dataframe(med_df, width="stretch", hide_index=True)
         else:
             st.caption("No coded medications at this site.")
     else:
@@ -410,10 +411,10 @@ for ds in DISEASE_DISPLAY_ORDER:
             fig = create_age_distribution_chart(
                 site_ds_demo,
                 title=f"Age — This Site ({len(ds_site_pts):,})",
-                color="#1E88E5",
+                color="#485cc7",
             )
             if fig:
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             else:
                 st.caption("Age: insufficient data")
 
@@ -424,7 +425,7 @@ for ds in DISEASE_DISPLAY_ORDER:
                 color="#90CAF9",
             )
             if fig:
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
             else:
                 st.caption("Age: insufficient data")
 
@@ -436,13 +437,13 @@ for ds in DISEASE_DISPLAY_ORDER:
                     site_ds_demo["gender"], title="Gender — This Site"
                 )
                 if fig:
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
             with col_g2:
                 fig = create_categorical_donut_chart(
                     overall_ds_demo["gender"], title="Gender — All Sites"
                 )
                 if fig:
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
         # Disease-specific fields from filter config
         ds_cfg_key = ds if ds != "Pompe" else "POM"
@@ -474,7 +475,7 @@ for ds in DISEASE_DISPLAY_ORDER:
 
                 site_df, overall_df = ds_tables.get(source, (pd.DataFrame(), pd.DataFrame()))
 
-                cscale = COLOR_SCHEMES.get(category, "Blues")
+                cscale = COLOR_SCHEMES.get(category)
 
                 col_s, col_o = st.columns(2)
 
@@ -502,7 +503,7 @@ for ds in DISEASE_DISPLAY_ORDER:
                                 fig = None
 
                             if fig:
-                                st.plotly_chart(fig, use_container_width=True)
+                                st.plotly_chart(fig, width="stretch")
                             else:
                                 st.caption(f"{label}: insufficient data")
                         else:
@@ -530,10 +531,10 @@ for ds in DISEASE_DISPLAY_ORDER:
                 with col_s:
                     fig = create_numeric_histogram_chart(
                         site_vals, title=f"{label} — This Site",
-                        color="#1E88E5",
+                        color="#485cc7",
                     )
                     if fig:
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
                     else:
                         st.caption(f"{label}: insufficient site data")
 
@@ -543,7 +544,7 @@ for ds in DISEASE_DISPLAY_ORDER:
                         color="#90CAF9",
                     )
                     if fig:
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
                     else:
                         st.caption(f"{label}: insufficient data")
 

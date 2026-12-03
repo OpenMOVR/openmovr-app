@@ -22,7 +22,7 @@ from config.contact import (
 )
 from components.sidebar import inject_global_css, render_sidebar_footer, render_page_footer
 
-_logo_path = Path(__file__).parent.parent / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = Path(__file__).parent.parent / "assets" / "openmovr-mark-512.png"
 
 st.set_page_config(
     page_title="About - OpenMOVR App",
@@ -151,7 +151,7 @@ with col_pub:
 with col_prov:
     st.markdown(
         """
-        <div style='background: #E3F2FD; border-left: 4px solid #1E88E5;
+        <div style='background: #f6f7fa; border-left: 3px solid #485cc7;
         padding: 16px; border-radius: 0 4px 4px 0; min-height: 380px;'>
         <h4 style='margin-top:0;'>Provisioned Access</h4>
         <p style='font-size:0.95em;'>
@@ -188,7 +188,7 @@ st.markdown(
     """
     <div style='text-align: center; margin: 1rem 0;'>
     <a href="https://mdausa.tfaforms.net/389761" target="_blank"
-       style='background: #1E88E5; color: white; padding: 10px 24px;
+       style='background: #485cc7; color: white; padding: 10px 24px;
        border-radius: 4px; text-decoration: none; font-weight: bold;'>
        Sign the DUA
     </a>
@@ -236,6 +236,15 @@ st.caption(
 st.markdown(
     f"""
     **v{APP_VERSION}** — released 2026-12-02 (current)
+    - **New design.** Home is the front door, with a guide to every page.
+      Every figure to cite is on the Community Snapshot. The sidebar groups
+      public pages and pages that need a data use agreement
+    - **OpenMOVR look**, matching openmovr.github.io: the OpenMOVR mark,
+      colors and type, and charts that keep one color per disease
+    - Disease is taken from the diagnosis form in every table
+    - Study naming: MOVR Data Hub protocol, also known as MDA MOVR 1.0
+
+    **v0.5.0** — released 2026-12-02
     - **3,743 participants at 59 sites.** Everyone with data from January 1,
       2019 on is counted, including 281 participants first followed under
       USNDR who continued in the MOVR Data Hub. All figures are recalculated

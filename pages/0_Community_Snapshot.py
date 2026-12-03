@@ -22,6 +22,7 @@ from datetime import date
 import json
 import pandas as pd
 import plotly.express as px
+from components.theme import SEQUENTIAL as _SEQ  # also registers the chart template
 import streamlit as st
 
 from api import StatsAPI
@@ -38,7 +39,7 @@ from config.settings import (
     USNDR_DEFINITION, RETROSPECTIVE_NOTE,
 )
 
-_logo_path = app_dir / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = app_dir / "assets" / "openmovr-mark-512.png"
 
 st.set_page_config(
     page_title="Community Snapshot - OpenMOVR App",
@@ -278,7 +279,7 @@ def render_insurance():
                         orientation="h",
                         text="Percent",
                         color="Participants",
-                        color_continuous_scale="Blues",
+                        color_continuous_scale=_SEQ,
                         title="Reported insurance type, all participants",
                     )
                     fig.update_traces(texttemplate="%{text}%", textposition="outside")
@@ -290,7 +291,7 @@ def render_insurance():
                         xaxis_title="Participants reporting",
                         margin=dict(r=80),
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
 
             with right:
                 table_df = pd.DataFrame([
@@ -440,7 +441,7 @@ def render_insurance():
                 )
                 fig.update_layout(height=430, yaxis_title="% of responders",
                                   xaxis_title="")
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
             st.download_button(
                 "Download insurance by disease (CSV)",
@@ -500,7 +501,7 @@ def render_insurance():
                 )
                 fig.update_layout(height=430, yaxis_title="% of responders",
                                   xaxis_title="")
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
             st.download_button(
                 "Download insurance by age band (CSV)",
@@ -941,12 +942,12 @@ def render_demographics():
             y="Participants",
             text="Participants",
             color="Participants",
-            color_continuous_scale="Blues",
+            color_continuous_scale=_SEQ,
         )
         fig.update_traces(texttemplate="%{text:,}", textposition="outside")
         fig.update_layout(height=380, showlegend=False, coloraxis_showscale=False,
                           xaxis_title="", yaxis_title="Participants")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         if age_summary.get("median") is not None:
             st.caption(
                 f"n = {age_summary.get('n', 0):,}. "
@@ -1015,12 +1016,12 @@ def render_diagnosis():
             y="Median age at diagnosis",
             text="Median age at diagnosis",
             color="Median age at diagnosis",
-            color_continuous_scale="Blues",
+            color_continuous_scale=_SEQ,
         )
         fig.update_traces(textposition="outside")
         fig.update_layout(height=400, coloraxis_showscale=False, xaxis_title="",
                           yaxis_title="Median age at diagnosis (years)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         st.caption(
             "Pompe is not shown: age at diagnosis is not captured in a directly "
             "comparable field. Values are restricted to 0-110 years to exclude "

@@ -21,7 +21,7 @@ from components.tables import static_table
 from components.sidebar import inject_global_css, render_sidebar_footer, render_page_footer, render_page_header
 from config.settings import PAGE_ICON
 
-_logo_path = Path(__file__).parent.parent / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = Path(__file__).parent.parent / "assets" / "openmovr-mark-512.png"
 
 # Page configuration
 st.set_page_config(

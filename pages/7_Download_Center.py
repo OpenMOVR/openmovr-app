@@ -18,7 +18,7 @@ from config.settings import PAGE_ICON
 from components.sidebar import inject_global_css, render_sidebar_footer, render_page_footer
 from utils.access import require_access
 
-_logo_path = Path(__file__).parent.parent / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = Path(__file__).parent.parent / "assets" / "openmovr-mark-512.png"
 
 st.set_page_config(
     page_title="Download Center - OpenMOVR App",
@@ -70,7 +70,7 @@ if diseases:
         "patient_count": "Participants",
         "percentage": "%",
     })
-    st.dataframe(disease_df, use_container_width=True, hide_index=True)
+    st.dataframe(disease_df, width="stretch", hide_index=True)
     st.download_button(
         "Download Disease Distribution CSV",
         data=pd.DataFrame(diseases).to_csv(index=False),
@@ -98,7 +98,7 @@ if gt:
                 "Records": t.get("records", ""),
             })
     gt_df = pd.DataFrame(gt_rows)
-    st.dataframe(gt_df, use_container_width=True, hide_index=True)
+    st.dataframe(gt_df, width="stretch", hide_index=True)
     st.download_button(
         "Download Advanced Therapies CSV",
         data=gt_df.to_csv(index=False),
@@ -120,7 +120,7 @@ if top_meds:
         "patients": "Participants",
         "records": "Records",
     })
-    st.dataframe(top_df, use_container_width=True, hide_index=True)
+    st.dataframe(top_df, width="stretch", hide_index=True)
     st.download_button(
         "Download Top Medications CSV",
         data=top_df.to_csv(index=False),
@@ -212,7 +212,7 @@ if surg and surg.get("patients", 0) > 0:
 
 if avail_rows:
     avail_df = pd.DataFrame(avail_rows)
-    st.dataframe(avail_df, use_container_width=True, hide_index=True)
+    st.dataframe(avail_df, width="stretch", hide_index=True)
     st.download_button(
         "Download Clinical Availability CSV",
         data=avail_df.to_csv(index=False),
@@ -238,7 +238,7 @@ if by_disease:
             "With 3+ Visits": info["patients_3plus"],
         })
     long_df = pd.DataFrame(long_rows)
-    st.dataframe(long_df, use_container_width=True, hide_index=True)
+    st.dataframe(long_df, width="stretch", hide_index=True)
     st.download_button(
         "Download Longitudinal Summary CSV",
         data=long_df.to_csv(index=False),
@@ -274,7 +274,7 @@ if all_facs:
     display_cols = [c for c in display_cols if c in fac_df.columns]
     fac_df = fac_df[display_cols]
 
-    st.dataframe(fac_df, use_container_width=True, hide_index=True)
+    st.dataframe(fac_df, width="stretch", hide_index=True)
     st.download_button(
         "Download Facility Summary CSV",
         data=fac_df.to_csv(index=False),

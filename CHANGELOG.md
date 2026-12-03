@@ -7,7 +7,29 @@ Dates are release dates. They are not the date of the underlying data — every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
-## Unreleased (v0.6.0, redesign)
+## v0.6.0 — 2026-12-02
+
+- **OpenMOVR look, matching openmovr.github.io.** The OpenMOVR mark replaces the MDA MOVR
+  program logo (sidebar, favicon), since the app is an independent OpenMOVR project; the
+  data source is still named on every page. Website colors (navy, brand blue, gold), Inter
+  for text and Source Serif 4 for headings and figures (`.streamlit/config.toml`). One
+  header per page instead of two brand blocks, and a slimmer provenance banner with the
+  same dates and wording.
+- **Charts.** One Plotly template (`components/theme.py`): a categorical palette from the
+  brand blue, checked for color-vision deficiency, a single navy ramp for magnitude, quiet
+  axes. Each disease keeps one color on every chart. About 40 hard-coded default colors in
+  the clinical summaries now map to the palette. Sites whose count is withheld show as small
+  gray dots marked "withheld" instead of large dark ones.
+- **Disease from the Diagnosis form everywhere.** One participant is BMD in Diagnosis and
+  ALS in Encounters, so the follow-up table read ALS 1,787 and BMD 172. Every table now
+  takes disease from Diagnosis: ALS 1,786, BMD 173 (KNOWN_ISSUES SCHEMA-019 in
+  movr-clinical-analytics).
+- **Naming.** MDA's MOVR Data Hub Study (the MOVR Data Hub, also known as MDA MOVR 1.0),
+  MDA's second study, run under the MOVR Data Hub protocol. USNDR was MDA's first study
+  (2013 to 2018), with its own protocol. The banner reads "Statistics last generated or
+  updated".
+- `use_container_width` replaced with `width` (147 calls), ahead of its removal.
+
 
 - **Home and Community Snapshot no longer overlap.** Home is the front door: what the
   MOVR Data Hub is, four headline numbers, "How to use this app" with a card per page,

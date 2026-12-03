@@ -17,6 +17,7 @@ import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
+from components.theme import SEQUENTIAL as _SEQ  # also registers the chart template
 
 from api import StatsAPI
 from components.charts import (
@@ -30,7 +31,7 @@ from components.sidebar import inject_global_css, render_sidebar_footer, render_
 from utils.cache import get_cached_snapshot
 from config.settings import PAGE_ICON, DISEASE_DISPLAY_ORDER, COLOR_SCHEMES, USNDR_DEFINITION
 
-_logo_path = Path(__file__).parent.parent / "assets" / "movr_logo_clean_nobackground.png"
+_logo_path = Path(__file__).parent.parent / "assets" / "openmovr-mark-512.png"
 
 # Page configuration
 st.set_page_config(
@@ -180,10 +181,10 @@ if not _has_parquet:
             title='Participant Count by Disease',
             labels={'patient_count': 'Participants', 'disease': 'Disease'},
             color='patient_count',
-            color_continuous_scale='Blues',
+            color_continuous_scale=_SEQ,
         )
         fig.update_layout(height=400, coloraxis_showscale=False)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with col_table:
         st.markdown("**Participant Counts**")
@@ -229,7 +230,7 @@ if not _has_parquet:
                     fig = go.Figure(go.Bar(
                         x=[d['label'] for d in age_data],
                         y=[d['count'] for d in age_data],
-                        marker_color='#636EFA',
+                        marker_color='#485cc7',
                     ))
                     fig.update_layout(
                         title="Age at Enrollment",
@@ -238,7 +239,7 @@ if not _has_parquet:
                         height=350,
                         margin=dict(t=40, b=40),
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
                 else:
                     st.caption("Age at enrollment not available.")
 
@@ -257,7 +258,7 @@ if not _has_parquet:
                         height=350,
                         margin=dict(t=40, b=40),
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
                 else:
                     st.caption("Age at diagnosis not available for this disease.")
 
@@ -274,7 +275,7 @@ if not _has_parquet:
                         height=350,
                         margin=dict(t=40, b=40),
                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
                 else:
                     st.caption("Gender data not available.")
 
@@ -285,7 +286,7 @@ if not _has_parquet:
                 fig = go.Figure(go.Bar(
                     x=values, y=labels,
                     orientation='h',
-                    marker_color='#AB63FA',
+                    marker_color='#6a4ce2',
                 ))
                 fig.update_layout(
                     title="Race / Ethnicity",
@@ -293,7 +294,7 @@ if not _has_parquet:
                     height=max(250, len(labels) * 30 + 80),
                     margin=dict(t=40, b=40, l=200),
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 st.caption("*Categories with fewer than 11 participants are grouped per HIPAA small-cell suppression guidelines.*")
 
             # Row 3: Health Insurance + Education/Employment
@@ -311,7 +312,7 @@ if not _has_parquet:
                         fig = go.Figure(go.Bar(
                             x=values, y=labels,
                             orientation='h',
-                            marker_color='#FF7043',
+                            marker_color='#f47230',
                         ))
                         fig.update_layout(
                             title="Health Insurance",
@@ -319,7 +320,7 @@ if not _has_parquet:
                             height=max(250, len(labels) * 30 + 80),
                             margin=dict(t=40, b=40, l=250),
                         )
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
                         st.caption("Participants may report multiple insurance types.")
 
                 with col_edu:
@@ -329,7 +330,7 @@ if not _has_parquet:
                         fig = go.Figure(go.Bar(
                             x=values, y=labels,
                             orientation='h',
-                            marker_color='#26A69A',
+                            marker_color='#00b894',
                         ))
                         fig.update_layout(
                             title="Education Level",
@@ -337,14 +338,14 @@ if not _has_parquet:
                             height=max(250, len(labels) * 30 + 80),
                             margin=dict(t=40, b=40, l=200),
                         )
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
                     elif emp_data:
                         labels = [d['label'][:40] for d in emp_data]
                         values = [d['count'] for d in emp_data]
                         fig = go.Figure(go.Bar(
                             x=values, y=labels,
                             orientation='h',
-                            marker_color='#26A69A',
+                            marker_color='#00b894',
                         ))
                         fig.update_layout(
                             title="Employment Status",
@@ -352,7 +353,7 @@ if not _has_parquet:
                             height=max(250, len(labels) * 30 + 80),
                             margin=dict(t=40, b=40, l=200),
                         )
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
         else:
             _unavailable_section("Demographics Charts", "Demographic data not available for this disease.")
 
@@ -379,7 +380,7 @@ if not _has_parquet:
                             fig = go.Figure(go.Bar(
                                 x=counts, y=labels,
                                 orientation='h',
-                                marker_color='#00CC96',
+                                marker_color='#00b894',
                             ))
                             fig.update_layout(
                                 title=dx['label'],
@@ -387,7 +388,7 @@ if not _has_parquet:
                                 height=max(250, len(labels) * 25 + 80),
                                 margin=dict(t=40, b=40, l=200),
                             )
-                            st.plotly_chart(fig, use_container_width=True)
+                            st.plotly_chart(fig, width="stretch")
                         elif dx['type'] == 'numeric':
                             st.markdown(f"**{dx['label']}**")
                             mc1, mc2, mc3 = st.columns(3)
@@ -635,7 +636,7 @@ else:
                             vc = cut.value_counts().sort_index()
                             fig = go.Figure(go.Bar(
                                 x=vc.index.astype(str), y=vc.values,
-                                marker_color='#636EFA',
+                                marker_color='#485cc7',
                             ))
                             fig.update_layout(
                                 title=f"Age at Enrollment (median {enrl_age.median():.0f})",
@@ -644,7 +645,7 @@ else:
                                 height=350,
                                 margin=dict(t=40, b=40),
                             )
-                            st.plotly_chart(fig, use_container_width=True)
+                            st.plotly_chart(fig, width="stretch")
                         else:
                             st.caption("Age at enrollment: insufficient data")
                     except Exception:
@@ -676,7 +677,7 @@ else:
                             height=350,
                             margin=dict(t=40, b=40),
                         )
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
                     else:
                         st.caption("Age at diagnosis: insufficient data")
                 else:
@@ -688,7 +689,7 @@ else:
                         demo_df["gender"], title="Gender Distribution"
                     )
                     if fig:
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
                     else:
                         st.caption("Gender: no data available")
                 else:
@@ -725,7 +726,7 @@ else:
                         fig = go.Figure(go.Bar(
                             x=values, y=labels,
                             orientation='h',
-                            marker_color='#AB63FA',
+                            marker_color='#6a4ce2',
                         ))
                         fig.update_layout(
                             title="Race / Ethnicity",
@@ -733,7 +734,7 @@ else:
                             height=max(250, len(labels) * 30 + 80),
                             margin=dict(t=40, b=40, l=200),
                         )
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
                         st.caption("*Categories with fewer than 11 participants are grouped per HIPAA small-cell suppression guidelines.*")
                     else:
                         st.caption("Race/Ethnicity: no data available")
@@ -758,7 +759,7 @@ else:
                     location_lookup=_loc_lookup if _loc_lookup else None,
                 )
                 if fig:
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, width="stretch")
                 else:
                     st.caption("Site distribution: no data available")
 
@@ -780,7 +781,7 @@ else:
                             fig = go.Figure(go.Bar(
                                 x=values, y=labels,
                                 orientation="h",
-                                marker_color="#FF7043",
+                                marker_color="#f47230",
                             ))
                             fig.update_layout(
                                 title="Health Insurance",
@@ -788,7 +789,7 @@ else:
                                 height=max(250, len(labels) * 30 + 80),
                                 margin=dict(t=40, b=40, l=250),
                             )
-                            st.plotly_chart(fig, use_container_width=True)
+                            st.plotly_chart(fig, width="stretch")
                             st.caption("Participants may report multiple insurance types.")
 
             with col_edu:
@@ -812,7 +813,7 @@ else:
                         fig = go.Figure(go.Bar(
                             x=values, y=labels,
                             orientation="h",
-                            marker_color="#26A69A",
+                            marker_color="#00b894",
                         ))
                         fig.update_layout(
                             title="Education Level",
@@ -820,7 +821,7 @@ else:
                             height=max(250, len(labels) * 30 + 80),
                             margin=dict(t=40, b=40, l=200),
                         )
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
                 elif "employ" in demo_df.columns:
                     vc = demo_df["employ"].dropna().value_counts().head(10)
                     if not vc.empty:
@@ -829,7 +830,7 @@ else:
                         fig = go.Figure(go.Bar(
                             x=values, y=labels,
                             orientation="h",
-                            marker_color="#26A69A",
+                            marker_color="#00b894",
                         ))
                         fig.update_layout(
                             title="Employment Status",
@@ -837,7 +838,7 @@ else:
                             height=max(250, len(labels) * 30 + 80),
                             margin=dict(t=40, b=40, l=200),
                         )
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
         else:
             st.warning("No demographics data available for this cohort.")
 
@@ -879,9 +880,9 @@ else:
 
                     # Pick color based on category
                     if category == "clinical":
-                        cscale = COLOR_SCHEMES.get("clinical", "Blues")
+                        cscale = COLOR_SCHEMES.get("clinical")
                     else:
-                        cscale = COLOR_SCHEMES.get("diagnosis", "Greens")
+                        cscale = COLOR_SCHEMES.get("diagnosis")
 
                     df_key = _TABLE_MAP.get(source, source)
                     df = filtered_cohort.get(df_key, pd.DataFrame())
@@ -914,7 +915,7 @@ else:
                                 fig = create_numeric_histogram_chart(
                                     df[field],
                                     title=f"{label} Distribution",
-                                    color="#00CC96" if category == "diagnosis" else "#636EFA",
+                                    color="#00b894" if category == "diagnosis" else "#485cc7",
                                 )
                             elif widget == "checkbox":
                                 mapped = df[field].map(
@@ -927,7 +928,7 @@ else:
                                 fig = None
 
                             if fig:
-                                st.plotly_chart(fig, use_container_width=True)
+                                st.plotly_chart(fig, width="stretch")
                             else:
                                 st.caption(f"{label}: insufficient data for chart")
                         else:

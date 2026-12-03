@@ -63,6 +63,7 @@ def generate_snapshot(include_usndr: bool = False) -> dict:
     base_cohort = get_base_cohort(include_usndr=include_usndr)
     enrollment_corrections = _correct_enrollment_dates(base_cohort)
     legacy_sites_merged = _merge_legacy_site_ids(base_cohort)
+    _harmonize_disease(base_cohort)  # counts stay internal (a count of 1 is not published)
 
     # Get disease distribution
     disease_counts_df = get_disease_counts(base_cohort)
@@ -77,6 +78,7 @@ def generate_snapshot(include_usndr: bool = False) -> dict:
             "cohort_definition": None if include_usndr else base_cohort.get('definition'),
             "enrollment_date_corrections": enrollment_corrections,
             "legacy_site_ids_merged": legacy_sites_merged,
+            "disease_source": "Diagnosis form (dstype); Encounters and Demographics aligned to it",
         },
 
         "enrollment": {
@@ -1111,6 +1113,32 @@ def _compute_inter_visit_intervals(enc_dated) -> dict:
 
 
 STUDY_START_DATE = pd.Timestamp('2019-01-01')
+
+
+def _harmonize_disease(base_cohort) -> dict:
+    """
+    Every table takes a participant's disease from the Diagnosis form. Encounters and
+    Demographics carry their own dstype, and a participant can disagree between them
+    (one participant, BMD in Diagnosis and ALS on both visits, KNOWN_ISSUES SCHEMA-019),
+    which made per-disease totals differ by one between tables. Returns how many
+    participants were changed in each table.
+    """
+    diag = base_cohort.get('diagnosis')
+    if diag is None or 'dstype' not in diag.columns:
+        return {}
+    ds = diag.drop_duplicates('FACPATID').set_index('FACPATID')['dstype']
+    changed = {}
+    for name in ('encounters', 'demographics', 'medications'):
+        df = base_cohort.get(name)
+        if df is None or 'dstype' not in df.columns:
+            continue
+        new = df['FACPATID'].map(ds)
+        diff = new.notna() & (new != df['dstype'])
+        changed[name] = int(df.loc[diff, 'FACPATID'].nunique())
+        df = df.copy()
+        df.loc[new.notna(), 'dstype'] = new[new.notna()]
+        base_cohort[name] = df
+    return changed
 
 
 def _merge_legacy_site_ids(base_cohort: dict) -> int:

@@ -11,7 +11,7 @@ import base64
 import streamlit as st
 
 from config.settings import (
-    LOGO_JPG, LOGO_PNG, APP_VERSION, STUDY_NAME,
+    LOGO_MARK, LOGO_WORDMARK, APP_VERSION, STUDY_NAME,
 )
 from config.contact import (
     ADMIN_NAME, ADMIN_EMAIL, DEVELOPER_NAME, DEVELOPER_EMAIL,
@@ -88,7 +88,7 @@ def _render_provenance_banner() -> None:
         <div style="text-align: center; margin-top: 8px;">
             <a href="{FEEDBACK_FORM_URL}" target="_blank"
                style="display: inline-block; padding: 0.3rem 0.8rem;
-                      background-color: #1E88E5; color: white;
+                      background-color: #485cc7; color: white;
                       text-decoration: none; border-radius: 4px;
                       font-size: 0.8em;">
                 Report Issue or Feedback
@@ -98,19 +98,13 @@ def _render_provenance_banner() -> None:
 
     st.markdown(
         f"""
-        <div style='background-color: #F1F8FF; border: 1px solid #BBDEFB;
-        border-left: 4px solid #1E88E5;
-        padding: 10px 16px; border-radius: 4px; margin-bottom: 1rem;
-        font-size: 0.83em; color: #1A3C5A; text-align: center;
-        line-height: 1.7;'>
-        {scope}.<br>
-        {provenance}<br>
-        <span style='color: #4A6580;'>
-        Figures are pre-computed aggregates; no individual-level data is
-        connected or displayed. Counts below 11 are suppressed. Denominators
-        and field definitions are stated on each page.
-        Interface features are under active development; the statistics
-        themselves are final for the data extract above.
+        <div style='border-left: 3px solid #f1b434; background: #f6f7fa;
+        padding: 10px 16px; border-radius: 0 6px 6px 0; margin: 0 0 1.5rem 0;
+        font-size: 0.82em; color: #3a4357; line-height: 1.6;'>
+        <span style='color:#10265a; font-weight:600;'>{scope}.</span> {provenance}<br>
+        <span style='color: #5f687c;'>
+        Pre-computed aggregates only. No individual-level data is connected or displayed,
+        and no count from 1 to 10 is shown. Denominators and definitions are on each page.
         </span>
         {feedback_button}
         </div>
@@ -120,64 +114,45 @@ def _render_provenance_banner() -> None:
 
 
 def inject_global_css() -> None:
-    """Inject the global CSS and prototype banner shared by every page.
+    """Shared styling and the data provenance banner, for every page.
 
-    Includes:
-    - Data provenance banner
-    - Sidebar nav branding (title, subtitle); section labels come from st.navigation in app.py
-    - White sidebar / light-grey page background
-    - ``.clean-table`` styling for static tables
+    Colors and fonts come from .streamlit/config.toml and components/theme.py, which
+    follow the OpenMOVR website. The logo is set once with st.logo in app.py.
     """
-    _render_provenance_banner()
+    st.logo(str(LOGO_WORDMARK), size="large", link="https://openmovr.github.io",
+            icon_image=str(LOGO_MARK))
     st.markdown(
         """
         <style>
-        /* --- Page & sidebar colours --- */
-        [data-testid="stAppViewContainer"] {
-            background-color: #ffffff;
-        }
-        [data-testid="stSidebar"] {
-            background-color: #f5f5f5;
-        }
+        /* Page width and rhythm */
+        [data-testid="stMainBlockContainer"] { max-width: 1180px; padding-top: 2.5rem; }
+        .stApp h1, .stApp h2, .stApp h3,
+        .stApp [data-testid="stHeading"] h1, .stApp [data-testid="stHeading"] h2,
+        .stApp [data-testid="stHeading"] h3, .stApp [data-testid="stMarkdownContainer"] h1,
+        .stApp [data-testid="stMarkdownContainer"] h2, .stApp [data-testid="stMarkdownContainer"] h3 {
+            font-family: "Source Serif 4", Georgia, serif !important;
+            font-weight: 600 !important; color: #10265a !important; letter-spacing: -0.005em; }
 
-        /* --- Nav branding --- */
-        [data-testid="stSidebarNav"] {
-            padding-top: 7rem;
-            position: relative;
-        }
-        [data-testid="stSidebarNav"]::before {
-            content: "OpenMOVR App";
-            position: absolute;
-            top: 0.5rem;
-            left: 0; right: 0;
-            text-align: center;
-            font-size: 1.4em;
-            font-weight: bold;
-            color: #1E88E5;
-        }
-        [data-testid="stSidebarNav"]::after {
-            content: "Open Source Project\\A Data Source: MDA MOVR Data Hub\\A Gen1 | v__APP_VERSION__";
-            position: absolute;
-            top: 2.5rem;
-            left: 0; right: 0;
-            white-space: pre-line;
-            text-align: center;
-            font-size: 0.65em;
-            color: #888;
-            line-height: 1.6;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid #eee;
-        }
+        /* Metric tiles: serif numbers, like the website's "at a glance" panel */
+        .stApp [data-testid="stMetricValue"], .stApp [data-testid="stMetricValue"] * {
+            font-family: "Source Serif 4", Georgia, serif !important;
+            color: #10265a !important; font-weight: 600 !important; }
+        [data-testid="stMetricLabel"] { color: #5f687c; }
 
-        /* --- Table styling --- */
-        .clean-table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
-        .clean-table th { text-align: left; padding: 3px 8px; border-bottom: 2px solid #ddd; }
-        .clean-table td { padding: 3px 8px; border-bottom: 1px solid #eee; }
+        /* Static tables */
+        .clean-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+        .clean-table th { text-align: left; padding: 6px 10px; color: #10265a;
+            border-bottom: 2px solid #e2e6ee; font-weight: 600; }
+        .clean-table td { padding: 6px 10px; border-bottom: 1px solid #eef0f4; }
 
+        /* Sidebar section labels (st.navigation) */
+        [data-testid="stNavSectionHeader"] { color: #5f687c; font-size: 0.72rem;
+            text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
         </style>
-        """.replace("__APP_VERSION__", APP_VERSION),
+        """,
         unsafe_allow_html=True,
     )
+    _render_provenance_banner()
 
 
 def render_sidebar_footer() -> None:
@@ -196,7 +171,7 @@ def render_sidebar_footer() -> None:
                 <div style='text-align: center; margin-bottom: 0.5rem;'>
                     <a href="{FEEDBACK_FORM_URL}" target="_blank" 
                        style="display: inline-block; padding: 0.4rem 1rem; 
-                              background-color: #1E88E5; color: white; 
+                              background-color: #485cc7; color: white; 
                               text-decoration: none; border-radius: 4px;
                               font-size: 0.85em;">
                         Report Issue or Feedback
@@ -212,7 +187,7 @@ def render_sidebar_footer() -> None:
                 <div style='text-align: center; margin-bottom: 0.5rem;'>
                     <a href="mailto:{ADMIN_EMAIL}?subject=OpenMOVR App Feedback" 
                        style="display: inline-block; padding: 0.4rem 1rem; 
-                              background-color: #1E88E5; color: white; 
+                              background-color: #485cc7; color: white; 
                               text-decoration: none; border-radius: 4px;
                               font-size: 0.85em;">
                         Send Feedback
@@ -234,45 +209,15 @@ def render_sidebar_footer() -> None:
     contact_html += "</div>"
     
     st.sidebar.markdown(contact_html, unsafe_allow_html=True)
-    _logo = LOGO_JPG if LOGO_JPG.exists() else LOGO_PNG
-    if _logo.exists():
-        _b64 = base64.b64encode(_logo.read_bytes()).decode()
-        _mime = "image/jpeg" if _logo.suffix == ".jpg" else "image/png"
-        st.sidebar.markdown(
-            f'<div style="text-align: center; padding: 0.5rem 0;">'
-            f'<img src="data:{_mime};base64,{_b64}" width="140" '
-            f'style="display: inline-block;">'
-            f'</div>',
-            unsafe_allow_html=True,
-        )
 
 
 def render_page_header(title: str, subtitle: str = "") -> None:
-    """Render the shared page header with title (left) and branding (right).
-
-    Call this at the top of every page after ``inject_global_css()`` and
-    ``render_sidebar_footer()``.
-    """
-    header_left, header_right = st.columns([3, 1])
-
-    with header_left:
-        st.title(title)
-        if subtitle:
-            st.markdown(f"### {subtitle}")
-
-    with header_right:
+    """Page title and a one-line subtitle. The brand is in the sidebar logo."""
+    st.title(title)
+    if subtitle:
         st.markdown(
-            f"""
-            <div style='text-align: right; padding-top: 10px;'>
-                <span style='font-size: 1.5em; font-weight: bold; color: #1E88E5;'>OpenMOVR App</span><br>
-                <span style='font-size: 0.9em; color: #666; background-color: #E3F2FD; padding: 4px 8px; border-radius: 4px;'>
-                    Gen1 | v{APP_VERSION}
-                </span><br>
-                <span style='font-size: 0.75em; color: #999; margin-top: 4px; display: inline-block;'>
-                    Data Source: MDA {STUDY_NAME}
-                </span>
-            </div>
-            """,
+            f"<p style='font-size:1.15rem; color:#3a4357; margin:-0.5rem 0 1.25rem 0;'>"
+            f"{subtitle}</p>",
             unsafe_allow_html=True,
         )
 
@@ -287,10 +232,10 @@ def render_page_footer() -> None:
     footer_html = (
         f"<div style='text-align: center; color: #888; font-size: 0.85em;'>"
         f"Data Source: <a href='https://mdausa.tfaforms.net/389761' target='_blank' "
-        f"style='color: #1E88E5;'>MDA {STUDY_NAME} Study</a><br>"
+        f"style='color: #3546a8;'>MDA {STUDY_NAME} Study</a><br>"
         f"Independently built via the "
         f"<a href='https://openmovr.github.io' target='_blank' "
-        f"style='color: #1E88E5;'>OpenMOVR Initiative</a><br>"
+        f"style='color: #3546a8;'>OpenMOVR Initiative</a><br>"
         f"Gen1 | v{APP_VERSION}<br>"
         f"Data/Support: <a href='mailto:{ADMIN_EMAIL}' style='color: #999;'>{ADMIN_EMAIL}</a>"
     )
