@@ -236,6 +236,9 @@ st.caption(
 st.markdown(
     f"""
     **v{APP_VERSION}** — released 2026-12-02 (current)
+    - Facility View: the note on withheld site counts sits under the total
+
+    **v0.6.1** — released 2026-12-02
     - **Facility View** shows the full participant total (3,743) and explains
       at the top why some sites show no count. Average, median and site ranges
       now account for those sites
