@@ -9,7 +9,7 @@ from pathlib import Path
 # App metadata
 APP_TITLE = "OpenMOVR App"
 APP_ICON = ""  # No icon in titles
-APP_VERSION = "0.6.0"
+APP_VERSION = "0.6.1"
 
 # Layout settings
 LAYOUT = "wide"
