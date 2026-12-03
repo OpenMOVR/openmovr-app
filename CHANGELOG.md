@@ -9,6 +9,12 @@ when the registry data cut is refreshed.
 
 ## Unreleased
 
+- **Facility View totals.** Total Participants summed the published site counts, which
+  leaves out the 10 sites whose counts are withheld (58 participants) and showed "3,685.0".
+  It now shows the cohort total, 3,743. The average is total over sites, the median counts
+  the withheld sites (always the smallest), the range table has a "Withheld" row instead of
+  an always-empty "1-10", and the standard deviation, which cannot be computed honestly
+  with withheld counts, is replaced by the number of withheld sites.
 - DUA pages no longer crash where no secrets file exists (local runs). The "access keys
   not configured" message read the admin email straight from `st.secrets`, which raises
   when there is no secrets file; it now falls back to mdamovr@mdausa.org.
