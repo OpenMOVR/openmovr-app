@@ -49,18 +49,6 @@ with st.spinner("Loading facility data..."):
         st.error(f"Error loading facility data: {e}")
         st.stop()
 
-_n_withheld_sites = sum(1 for f in all_facilities if f.get('patient_count') is None)
-if _n_withheld_sites:
-    st.info(
-        f"**{_n_withheld_sites} of {total_facilities} sites show no participant count.** "
-        "Their counts are withheld under the small-count rule: no figure from 1 to 10 is "
-        "published, so every site with fewer than 11 participants is hidden, together with "
-        "the next smallest sites so that no small count can be worked out by subtraction. "
-        "Their participants are still included in every total on this page. The total "
-        "participant count is the cohort total, not the sum of the site counts shown.",
-        icon=":material/visibility_off:",
-    )
-
 # Summary metrics
 st.markdown("---")
 st.subheader("Facility Overview")
@@ -106,6 +94,16 @@ with col4:
     st.metric("Median Participants", f"{median_patients:.0f}" if median_patients is not None else "n/a",
               help="Median number of participants per site, counting the withheld sites, "
                    "which are always the smallest")
+
+if n_withheld:
+    st.caption(
+        f"**{n_withheld} of {total_facilities} sites show no participant count.** Their "
+        "counts are withheld under the small-count rule: no figure from 1 to 10 is "
+        "published, so every site with fewer than 11 participants is hidden, together with "
+        "the next smallest sites so that no small count can be worked out by subtraction. "
+        f"Their participants are included in the {total_patients:,} total, which is the "
+        "cohort total, not the sum of the site counts shown."
+    )
 
 # Site Map
 st.markdown("---")

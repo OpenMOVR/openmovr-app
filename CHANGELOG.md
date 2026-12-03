@@ -7,6 +7,11 @@ Dates are release dates. They are not the date of the underlying data — every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
+## v0.6.2 — 2026-12-02
+
+- Facility View: the note on withheld site counts sits directly under the participant
+  total it explains, instead of above the page.
+
 ## v0.6.1 — 2026-12-02
 
 - **Facility View explains withheld sites at the top.** A note says how many sites show
