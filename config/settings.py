@@ -20,8 +20,8 @@ DATA_RELEASE_TITLE = "MOVR Data Hub with USNDR Linked"
 DATA_RELEASE_ISSUED = "December 2026"
 DATA_RELEASE_NAME = f"{DATA_RELEASE_TITLE}, Release {DATA_RELEASE}"
 DATA_CITATION = (
-    "Muscular Dystrophy Association. MOVR Data Hub with USNDR Linked. Release 1.0. "
-    "Data to April 1, 2025. December 2026."
+    "Paredes A, Waits J. MOVR Data Hub with USNDR Linked, Release 1.0 [data set]. "
+    "Data to April 1, 2025. Muscular Dystrophy Association; December 2026."
 )
 VERSION_LABEL = f"v{APP_VERSION}, Data Release {DATA_RELEASE}"
 VERSION_PAIRS = [
