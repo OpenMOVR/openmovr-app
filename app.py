@@ -34,6 +34,7 @@ def _page(path, title, url, icon, default=False):
 navigation = st.navigation({
     "Start here": [
         _page("views/home.py", "Home", "", ":material/home:", default=True),
+        _page("views/release.py", "Data Release 1.0", "Data_Release", ":material/dataset:"),
     ],
     "Public data": [
         _page("pages/0_Community_Snapshot.py", "Community Snapshot", "Community_Snapshot", ":material/insights:"),

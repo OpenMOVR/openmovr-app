@@ -69,33 +69,17 @@ st.caption(f"Cite a figure with its population and the data release (Release {DA
 st.subheader(f"This release, {DATA_RELEASE_NAME}")
 st.markdown(
     f"""
-    Issued {DATA_RELEASE_ISSUED}, with data to {STUDY_END}. Participants also followed
-    under USNDR, MDA's first study, carry their linked USNDR visits, so each
-    participant's history is in one place. {USNDR_CAVEAT}
+    Issued {DATA_RELEASE_ISSUED}, with data to {STUDY_END}. Every participant has MOVR
+    Data Hub visits from 2019 on. Participants also followed under USNDR, MDA's first
+    study, carry their linked USNDR visits, so each participant's history is in one place.
+    Linking adds visits, not participants. {USNDR_CAVEAT}
 
     App version {APP_VERSION.rsplit('.', 1)[0]}.x always carries Release {DATA_RELEASE}.
     When the data changes, the release and the app move together.
     """
 )
-only = cohort_stats.get("movr_data_hub_only")
-linked = cohort_stats.get("carried_over_from_usndr")
-review = cohort_stats.get("study_under_review")
-if only is not None and linked is not None and review is not None:
-    st.markdown(
-        f"""
-| Participants | Count |
-|---|---:|
-| MOVR Data Hub only | {only:,} |
-| With linked USNDR history | {linked:,} |
-| Study under review | {review:,} |
-| **All participants** | **{n_participants:,}** |
-"""
-    )
-    st.caption(
-        "Study under review means the data carries a USNDR flag but no USNDR visits. "
-        "MDA is checking which study these participants belong to. They are in the total "
-        "and left out of MOVR Data Hub only until that is settled."
-    )
+st.page_link("views/release.py", label="**How 3,710 is counted, and what USNDR linking adds**",
+             icon=":material/dataset:")
 st.markdown(
     "Researchers can request the participant-level data, with its Data Guide, "
     "through the [MOVR Data Hub request form](https://mdausa.tfaforms.net/389761). "

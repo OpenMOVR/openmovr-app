@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "release": "MOVR Data Hub with USNDR Linked, Release 1.0",
+    "version": "1.0",
+    "issued": "2026-12-17",
+    "data_cutoff_date": "2025-04-01",
+    "link_set": "1.1",
+    "source": "Release 1.0 companion tables (Participants, Visits), counted participants and included visits",
+    "small_cell_policy": "No count from 1 to 10. MOVR Data Hub visits from 2019 on and retrospective entries are combined by group so no small cell is shown"
+  },
+  "enrollments": {
+    "with_visit_from_2019": 3743,
+    "second_enrollments_same_participant": 33,
+    "usndr_only_enrollments_linked": 80,
+    "usndr_only_enrollments_participants": 78
+  },
+  "participants": {
+    "total": 3710,
+    "groups": [
+      {"key": "movr_only", "label": "MOVR Data Hub only", "participants": 3327, "movr_visits": 10187, "usndr_visits": 0},
+      {"key": "usndr_same", "label": "Also in USNDR, same enrollment", "participants": 256, "movr_visits": 919, "usndr_visits": 1273},
+      {"key": "usndr_linked", "label": "Also in USNDR, separate enrollment linked", "participants": 78, "movr_visits": 246, "usndr_visits": 217},
+      {"key": "under_review", "label": "Study under review", "participants": 49, "movr_visits": 164, "usndr_visits": 0}
+    ]
+  },
+  "visits": {
+    "total": 13006,
+    "movr_data_hub": 11516,
+    "movr_from_2019": 11311,
+    "movr_retrospective": 205,
+    "usndr": 1490
+  },
+  "earlier_count": {
+    "label": "Earlier count, no usndr flag and a visit (OpenMOVR App v0.2 to v0.4)",
+    "enrollments": 3444,
+    "participants": 3413,
+    "added_usndr_same_enrollment": 249,
+    "added_under_review": 48
+  }
+}

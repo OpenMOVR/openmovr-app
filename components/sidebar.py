@@ -70,7 +70,8 @@ def _render_provenance_banner() -> None:
             if p.get("facilities"):
                 scope += f" at {p['facilities']} clinical sites"
         provenance = (
-            f"<strong>Data:</strong> {DATA_RELEASE_NAME}, participants enrolled "
+            f"<strong>Data:</strong> <a href='/Data_Release' target='_self' "
+            f"style='color:#3546a8;'>{DATA_RELEASE_NAME}</a>, participants enrolled "
             f"through {p['enrollment_last']}. "
             f"<strong>Statistics generated:</strong> {p['generated']}. "
             f"<strong>App:</strong> {VERSION_LABEL}."
