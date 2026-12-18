@@ -92,9 +92,9 @@ USNDR_DEFINITION = (
     "Participants with USNDR data only are not included."
 )
 USNDR_CAVEAT = (
-    "USNDR data is included only for participants linked to the MOVR Data Hub. MDA has "
-    "not reviewed the rest of the USNDR data and does not recommend using it. Any "
-    "release of it will be separate."
+    "USNDR data is included only for participants linked to the MOVR Data Hub. MDA "
+    "hasn't reviewed the rest of the USNDR data for a USNDR only release. If it is "
+    "released, it will be a separate release."
 )
 RETROSPECTIVE_NOTE = (
     "The MOVR Data Hub protocol allowed participating sites to enter retrospective data in "

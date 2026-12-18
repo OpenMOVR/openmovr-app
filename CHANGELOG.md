@@ -22,7 +22,8 @@ when the registry data cut is refreshed.
   adds visits and not participants, the MOVR Data Hub only options, and why earlier
   versions showed 3,444.
 - **USNDR caveat.** USNDR data is included only for participants linked to the MOVR Data
-  Hub. MDA has not reviewed the rest and does not recommend using it.
+  Hub. MDA hasn't reviewed the rest of the USNDR data for a USNDR only release. If it is
+  released, it will be a separate release.
 - The banner, footer and every suggested citation name the data release.
 - Enrollment charts say a missing or pre-2019 enrollment date is estimated from the first
   visit from 2019 on.
