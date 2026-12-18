@@ -9,7 +9,29 @@ from pathlib import Path
 # App metadata
 APP_TITLE = "OpenMOVR App"
 APP_ICON = ""  # No icon in titles
-APP_VERSION = "0.6.2"
+APP_VERSION = "1.0.0"
+APP_STATUS = "pre-release"
+
+# The data release this app version carries. The app's major.minor matches the release
+# (app 1.0.x carries Release 1.0, app 1.1.x will carry Release 1.1). The patch number is
+# for app-only fixes that change no figure. Every figure in the app comes from this
+# release, so a reader can match it to the data a researcher receives.
+DATA_RELEASE = "1.0"
+DATA_RELEASE_TITLE = "MOVR Data Hub with USNDR Linked"
+DATA_RELEASE_ISSUED = "December 2026"
+DATA_RELEASE_NAME = f"{DATA_RELEASE_TITLE}, Release {DATA_RELEASE}"
+DATA_CITATION = (
+    "Muscular Dystrophy Association. MOVR Data Hub with USNDR Linked. Release 1.0. "
+    "Data to April 1, 2025. December 2026."
+)
+VERSION_LABEL = f"v{APP_VERSION} ({APP_STATUS}), Data Release {DATA_RELEASE}"
+VERSION_PAIRS = [
+    # (app versions, data release, what changed in the data)
+    ("1.0.x", "Release 1.0 (December 2026)",
+     "Counts participants. Linked USNDR history added. 3,710 participants at 59 sites"),
+    ("0.2 to 0.7", "Before releases were numbered",
+     "Counted enrollments (3,444, then 3,743). Superseded"),
+]
 
 # Layout settings
 LAYOUT = "wide"
@@ -65,11 +87,15 @@ USNDR_DEFINITION = (
     "USNDR, the United States Neuromuscular Disease Registry, was MDA's first study "
     "(2013 to 2018), run under its own protocol across 26 sites and 4 diseases. The MOVR "
     "Data Hub is MDA's second study. "
-    "Participants first followed under USNDR who have data from January 1, 2019 on are "
-    "MOVR Data Hub participants and are included in every figure, with their earlier "
-    "USNDR visits. Participants with data only from before 2019 are USNDR participants "
-    "and are not included. Membership is decided from each participant's own visit "
-    "dates, not from the USNDR flag in the data, because that flag is unreliable."
+    "This release is the MOVR Data Hub with USNDR linked. Every participant has MOVR Data "
+    "Hub data from January 1, 2019 on. Where a participant was also followed under USNDR, "
+    "MDA linked their earlier USNDR visits, so their history is in one place. "
+    "Participants with USNDR data only are not included."
+)
+USNDR_CAVEAT = (
+    "USNDR data is included only for participants linked to the MOVR Data Hub. MDA has "
+    "not reviewed the rest of the USNDR data and does not recommend using it. Any "
+    "release of it will be separate."
 )
 RETROSPECTIVE_NOTE = (
     "The MOVR Data Hub protocol allowed participating sites to enter retrospective data in "

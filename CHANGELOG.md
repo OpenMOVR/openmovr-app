@@ -7,6 +7,26 @@ Dates are release dates. They are not the date of the underlying data — every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
+## v1.0.0 (pre-release), 2026-12-17, Data Release 1.0
+
+- **Paired with a numbered data release.** Every figure comes from MOVR Data Hub with
+  USNDR Linked, Release 1.0 (December 2026, data to April 1, 2025), the release
+  researchers receive with its Data Guide. The app's major and minor version match the
+  release, so app 1.0.x carries Release 1.0 and app 1.1.0 will carry Release 1.1. The
+  patch number is for app-only fixes that change no figure.
+- **3,710 participants at 59 sites** (was 3,743 enrollments). A participant with more
+  than one enrollment is counted once. Who is included has not changed.
+- **13,006 clinic visits** (was 12,799). Linked USNDR visits are added, and copies of the
+  same form are left out.
+- **Participants by USNDR history** on the home page. MOVR Data Hub only 3,327, with
+  linked USNDR history 334, study under review 49. The earlier 281 also counted earlier
+  visits a site entered under the MOVR protocol, which are not USNDR history.
+- **USNDR caveat.** USNDR data is included only for participants linked to the MOVR Data
+  Hub. MDA has not reviewed the rest and does not recommend using it.
+- The banner, footer and every suggested citation name the data release.
+- Enrollment charts say a missing or pre-2019 enrollment date is estimated from the first
+  visit from 2019 on.
+
 ## v0.6.2 — 2026-12-02
 
 - Facility View: the note on withheld site counts sits directly under the participant

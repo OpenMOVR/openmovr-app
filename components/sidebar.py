@@ -11,7 +11,7 @@ import base64
 import streamlit as st
 
 from config.settings import (
-    LOGO_MARK, LOGO_WORDMARK, APP_VERSION, STUDY_NAME,
+    LOGO_MARK, LOGO_WORDMARK, APP_VERSION, STUDY_NAME, DATA_RELEASE_NAME, VERSION_LABEL,
 )
 from config.contact import (
     ADMIN_NAME, ADMIN_EMAIL, DEVELOPER_NAME, DEVELOPER_EMAIL,
@@ -70,16 +70,16 @@ def _render_provenance_banner() -> None:
             if p.get("facilities"):
                 scope += f" at {p['facilities']} clinical sites"
         provenance = (
-            f"<strong>Data extract:</strong> participants enrolled through "
-            f"{p['enrollment_last']}. "
-            f"<strong>Statistics last generated or updated:</strong> {p['generated']}. "
-            f"<strong>App version:</strong> Gen1 v{APP_VERSION}."
+            f"<strong>Data:</strong> {DATA_RELEASE_NAME}, participants enrolled "
+            f"through {p['enrollment_last']}. "
+            f"<strong>Statistics generated:</strong> {p['generated']}. "
+            f"<strong>App:</strong> {VERSION_LABEL}."
         )
     else:
         scope = f"Aggregated statistics from the MDA {STUDY_NAME} Study"
         provenance = (
-            "<strong>Data extract and generation dates:</strong> see the "
-            "Community Snapshot page."
+            f"<strong>Data:</strong> {DATA_RELEASE_NAME}. "
+            "Generation dates are on the Community Snapshot page."
         )
 
     feedback_button = ""
@@ -236,7 +236,7 @@ def render_page_footer() -> None:
         f"Independently built via the "
         f"<a href='https://openmovr.github.io' target='_blank' "
         f"style='color: #3546a8;'>OpenMOVR Initiative</a><br>"
-        f"Gen1 | v{APP_VERSION}<br>"
+        f"{VERSION_LABEL}<br>"
         f"Data/Support: <a href='mailto:{ADMIN_EMAIL}' style='color: #999;'>{ADMIN_EMAIL}</a>"
     )
     

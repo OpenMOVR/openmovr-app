@@ -14,7 +14,8 @@ import streamlit as st
 from config.settings import (
     PAGE_ICON, APP_VERSION, STUDY_NAME, STUDY_PROTOCOL, STUDY_AKA,
     STUDY_START, STUDY_END, STUDY_STATUS, STUDY_FULL_NAME,
-    HISTORY_SOURCE_URL, USNDR_DEFINITION, RETROSPECTIVE_NOTE,
+    HISTORY_SOURCE_URL, USNDR_DEFINITION, USNDR_CAVEAT, RETROSPECTIVE_NOTE,
+    DATA_RELEASE, DATA_RELEASE_NAME, DATA_CITATION, VERSION_PAIRS, APP_STATUS,
 )
 from config.contact import (
     ADMIN_EMAIL, FEEDBACK_FORM_URL, FEEDBACK_FORM_ENABLED,
@@ -93,7 +94,8 @@ st.markdown(
     |---|---|
     | **Study** | {STUDY_FULL_NAME}, also called the {STUDY_NAME}, and also known as {STUDY_AKA}. MDA's second study |
     | **Protocol** | {STUDY_PROTOCOL} protocol |
-    | **Study Period** | {STUDY_START} to {STUDY_END}. Earlier USNDR visits are included for participants followed into the MOVR Data Hub, see below |
+    | **Study Period** | {STUDY_START} to {STUDY_END}. Earlier USNDR visits are included for participants linked to the MOVR Data Hub, see below |
+    | **Data release** | {DATA_RELEASE_NAME}, issued December 2026 |
     | **Predecessor** | USNDR, the United States Neuromuscular Disease Registry, MDA's first study (2013 to 2018), with its own protocol |
     | **Status** | {STUDY_STATUS} |
     | **Diseases** | ALS, DMD, BMD, SMA, LGMD, FSHD, Pompe |
@@ -108,9 +110,9 @@ st.markdown(
 st.markdown("#### Data from before 2019")
 st.markdown(RETROSPECTIVE_NOTE)
 
-st.markdown("#### USNDR and \"legacy\" participants")
+st.markdown("#### USNDR history")
 st.markdown(
-    f"{USNDR_DEFINITION}\n\n"
+    f"{USNDR_DEFINITION}\n\n{USNDR_CAVEAT}\n\n"
     f"Source: OpenMOVR, *Where MOVR is going*, [{HISTORY_SOURCE_URL}]({HISTORY_SOURCE_URL})."
 )
 
@@ -226,7 +228,25 @@ st.markdown(
 
 # ---- Version ----
 st.markdown("---")
-st.subheader("Version History")
+st.subheader("Versions and data releases")
+
+st.markdown(
+    f"""
+    Every app version carries one numbered data release, and its major and minor
+    numbers match that release. App 1.0.x carries Release 1.0. A fix to the app
+    alone changes the last number and no figure. When MDA corrects or adds data,
+    the release becomes 1.1 and the app becomes 1.1.0, so a figure read here always
+    matches the data researchers receive. Cite the data as
+
+    > {DATA_CITATION}
+    """
+)
+st.markdown(
+    "| App version | Data release | What it counts |\n|---|---|---|\n"
+    + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in VERSION_PAIRS)
+)
+
+st.subheader("Version history")
 
 st.caption(
     "Figures cited from this app should name the version they were read "
@@ -235,7 +255,19 @@ st.caption(
 
 st.markdown(
     f"""
-    **v{APP_VERSION}** — released 2026-12-02 (current)
+    **v{APP_VERSION}** ({APP_STATUS}), released 2026-12-17 (current), Data Release 1.0
+    - **Paired with a numbered data release.** Every figure comes from
+      MOVR Data Hub with USNDR Linked, Release 1.0, the release researchers
+      receive. App 1.0.x always carries Release 1.0
+    - **3,710 participants at 59 sites.** The app now counts participants, not
+      enrollments. A participant with more than one enrollment is counted once.
+      The earlier figure, 3,743, counted enrollments
+    - 13,006 clinic visits, with linked USNDR visits added and copied forms left out
+    - Participants by USNDR history on the home page. MOVR Data Hub only 3,327,
+      with linked USNDR history 334, and study under review 49
+    - USNDR data is included only for participants linked to the MOVR Data Hub
+
+    **v0.6.2** — released 2026-12-02
     - Facility View: the note on withheld site counts sits under the total
 
     **v0.6.1** — released 2026-12-02

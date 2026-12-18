@@ -66,6 +66,6 @@ def timeline_caption(timeline: dict, metadata: dict | None = None) -> str:
     fix = (metadata or {}).get("enrollment_date_corrections") or {}
     n = (fix.get("before_study_start_corrected", 0) or 0) + (fix.get("missing_filled", 0) or 0)
     if n:
-        notes.append("Enrollment dates before 2019 or missing were set to the participant's "
-                      "first visit from 2019 on.")
+        notes.append("Where an enrollment date is missing or before 2019, this chart "
+                      "estimates it from the participant's first visit from 2019 on.")
     return " ".join(x for x in notes if x)

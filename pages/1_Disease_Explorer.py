@@ -29,7 +29,7 @@ from components.charts import (
 from components.tables import display_cohort_summary, static_table
 from components.sidebar import inject_global_css, render_sidebar_footer, render_page_footer, render_page_header
 from utils.cache import get_cached_snapshot
-from config.settings import PAGE_ICON, DISEASE_DISPLAY_ORDER, COLOR_SCHEMES, USNDR_DEFINITION
+from config.settings import PAGE_ICON, DISEASE_DISPLAY_ORDER, COLOR_SCHEMES, USNDR_DEFINITION, USNDR_CAVEAT
 
 _logo_path = Path(__file__).parent.parent / "assets" / "openmovr-mark-512.png"
 
@@ -518,7 +518,7 @@ else:
             default=False,
             key="usndr_toggle_explorer"
         )
-        st.caption(USNDR_DEFINITION)
+        st.caption(f"{USNDR_DEFINITION} {USNDR_CAVEAT}")
 
     # Load disease cohort
     with st.spinner(f"Loading {selected_disease} cohort..."):

@@ -39,10 +39,27 @@ def _public_cohort_stats(base_cohort) -> dict:
     if part is None:
         return None
     inc = part[part['in_data_hub']]
+    # Person-level data names who has USNDR visits. Dates alone also pick up earlier
+    # visits a site entered under the MOVR protocol, which are not USNDR history.
+    history = Path(__file__).parent.parent / "data" / "person_history.parquet"
+    if history.exists():
+        # Release 1.0 coding. SAME_RECORD and LINKED_RECORD have USNDR visits.
+        # ENROLLED_NO_VISITS carry the vendor's usndr flag with no USNDR visits, so
+        # which study they belong to is under review. NO is MOVR Data Hub only.
+        hist = pd.read_parquet(history).set_index('FACPATID')['person_usndr_history']
+        hist = hist.reindex(inc.index)
+        carried = int(hist.isin(['SAME_RECORD', 'LINKED_RECORD']).sum())
+        under_review = int((hist == 'ENROLLED_NO_VISITS').sum())
+        only = int((hist == 'NO').sum())
+    else:
+        carried = int((inc['group'] == 'carried_over').sum())
+        under_review, only = None, None
     return {
-        "definition": "Participants with at least one visit on or after 2019-01-01",
-        "new_to_data_hub": int((inc['group'] == 'new_data_hub').sum()),
-        "carried_over_from_usndr": int((inc['group'] == 'carried_over').sum()),
+        "definition": "People with at least one visit on or after 2019-01-01",
+        "new_to_data_hub": len(inc) - carried,
+        "carried_over_from_usndr": carried,
+        "movr_data_hub_only": only,
+        "study_under_review": under_review,
     }
 
 
@@ -1342,6 +1359,14 @@ def _build_site_geography(base_cohort: dict) -> list:
     enc = base_cohort['encounters']
     if enc.empty or 'FACILITY_DISPLAY_ID' not in enc.columns:
         return []
+
+    # One site per participant, the site of their counted enrollment, as in the site
+    # total. Visits from a linked USNDR enrollment or a second enrollment can sit at
+    # another site, and counting those would add sites with no participants of their own.
+    demo = base_cohort.get('demographics')
+    if demo is not None and 'FACILITY_DISPLAY_ID' in demo.columns:
+        home = demo.drop_duplicates('FACPATID').set_index('FACPATID')['FACILITY_DISPLAY_ID'].astype(str)
+        enc = enc[enc['FACILITY_DISPLAY_ID'].astype(str).values == enc['FACPATID'].map(home).values]
 
     # --- Source of truth: patient counts from data ---
     fac_total = (

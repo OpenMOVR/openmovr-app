@@ -36,7 +36,7 @@ from components.tables import display_disease_table
 from utils.cache import get_cached_snapshot
 from config.settings import (
     APP_VERSION, PAGE_ICON, STUDY_NAME, STUDY_FULL_NAME, STUDY_START,
-    USNDR_DEFINITION, RETROSPECTIVE_NOTE,
+    USNDR_DEFINITION, USNDR_CAVEAT, RETROSPECTIVE_NOTE, VERSION_LABEL, DATA_CITATION,
 )
 
 _logo_path = app_dir / "assets" / "openmovr-mark-512.png"
@@ -110,8 +110,8 @@ st.caption(
     f"{len(cohort.get('diseases', []))} disease types "
     f"({', '.join(cohort.get('diseases', []))}), "
     f"{cohort.get('facilities', 0)} clinical sites, {STUDY_FULL_NAME}. Enrollment "
-    f"{STUDY_START} to {cohort.get('enrollment_last', 'n/a')}. Some records also include "
-    f"earlier USNDR visits. "
+    f"{STUDY_START} to {cohort.get('enrollment_last', 'n/a')}. Participants also followed "
+    f"under USNDR carry their linked USNDR visits. "
     f"Cohort: {cohort.get('cohort_definition', '')} (see Methods)."
 )
 
@@ -535,7 +535,7 @@ def render_insurance():
     **Data from before 2019.** {RETROSPECTIVE_NOTE}
 
     **Cohort.** {cohort.get('cohort_definition', '')}. The same cohort is used
-    for every figure published in this app. {USNDR_DEFINITION}
+    for every figure published in this app. {USNDR_DEFINITION} {USNDR_CAVEAT}
 
     **Not a prevalence estimate.** MOVR is a clinic-based registry of participants
     enrolled at {cohort.get('facilities', 0)} participating neuromuscular centers.
@@ -553,8 +553,12 @@ def render_insurance():
     Suggested citation:
 
     > OpenMOVR Initiative. *Community Snapshot: MDA {STUDY_NAME} Study.*
-    > OpenMOVR App, Gen1 v{APP_VERSION}. Statistics last generated or updated {generated}.
+    > OpenMOVR App {VERSION_LABEL}. Statistics generated {generated}.
     > Accessed {accessed}.
+
+    The data behind it:
+
+    > {DATA_CITATION}
 
     When citing a specific figure, always name the population and the
     denominator, because the insurance mix differs sharply between disease
@@ -863,7 +867,7 @@ participants that rule changed.
         st.markdown(
             f"""
 > OpenMOVR Initiative. *Community Snapshot: Ambulatory status, MDA
-> {STUDY_NAME} Study.* OpenMOVR App, Gen1 v{APP_VERSION}. Method version
+> {STUDY_NAME} Study.* OpenMOVR App {VERSION_LABEL}. Method version
 > {meta.get('method_version', 'n/a')}, data cutoff
 > {meta.get('data_cutoff_date', 'n/a')}. Accessed {accessed}.
 
