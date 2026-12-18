@@ -10,7 +10,6 @@ from pathlib import Path
 APP_TITLE = "OpenMOVR App"
 APP_ICON = ""  # No icon in titles
 APP_VERSION = "1.0.0"
-APP_STATUS = "pre-release"
 
 # The data release this app version carries. The app's major.minor matches the release
 # (app 1.0.x carries Release 1.0, app 1.1.x will carry Release 1.1). The patch number is
@@ -24,7 +23,7 @@ DATA_CITATION = (
     "Muscular Dystrophy Association. MOVR Data Hub with USNDR Linked. Release 1.0. "
     "Data to April 1, 2025. December 2026."
 )
-VERSION_LABEL = f"v{APP_VERSION} ({APP_STATUS}), Data Release {DATA_RELEASE}"
+VERSION_LABEL = f"v{APP_VERSION}, Data Release {DATA_RELEASE}"
 VERSION_PAIRS = [
     # (app versions, data release, what changed in the data)
     ("1.0.x", "Release 1.0 (December 2026)",

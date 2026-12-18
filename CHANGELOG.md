@@ -7,7 +7,7 @@ Dates are release dates. They are not the date of the underlying data — every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
-## v1.0.0 (pre-release), 2026-12-17, Data Release 1.0
+## v1.0.0, 2026-12-18, Data Release 1.0
 
 - **Paired with a numbered data release.** Every figure comes from MOVR Data Hub with
   USNDR Linked, Release 1.0 (December 2026, data to April 1, 2025), the release

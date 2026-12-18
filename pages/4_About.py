@@ -15,7 +15,7 @@ from config.settings import (
     PAGE_ICON, APP_VERSION, STUDY_NAME, STUDY_PROTOCOL, STUDY_AKA,
     STUDY_START, STUDY_END, STUDY_STATUS, STUDY_FULL_NAME,
     HISTORY_SOURCE_URL, USNDR_DEFINITION, USNDR_CAVEAT, RETROSPECTIVE_NOTE,
-    DATA_RELEASE, DATA_RELEASE_NAME, DATA_CITATION, VERSION_PAIRS, APP_STATUS,
+    DATA_RELEASE, DATA_RELEASE_NAME, DATA_CITATION, VERSION_PAIRS,
 )
 from config.contact import (
     ADMIN_EMAIL, FEEDBACK_FORM_URL, FEEDBACK_FORM_ENABLED,
@@ -236,7 +236,8 @@ st.markdown(
     numbers match that release. App 1.0.x carries Release 1.0. A fix to the app
     alone changes the last number and no figure. When MDA corrects or adds data,
     the release becomes 1.1 and the app becomes 1.1.0, so a figure read here always
-    matches the data researchers receive. Cite the data as
+    matches the data researchers receive. The app is in active development, and
+    its figures come from Release {DATA_RELEASE}. Cite the data as
 
     > {DATA_CITATION}
     """
@@ -255,7 +256,7 @@ st.caption(
 
 st.markdown(
     f"""
-    **v{APP_VERSION}** ({APP_STATUS}), released 2026-12-17 (current), Data Release 1.0
+    **v{APP_VERSION}**, released 2026-12-18 (current), Data Release 1.0
     - **Paired with a numbered data release.** Every figure comes from
       MOVR Data Hub with USNDR Linked, Release 1.0, the release researchers
       receive. App 1.0.x always carries Release 1.0
