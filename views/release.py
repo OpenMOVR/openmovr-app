@@ -43,8 +43,8 @@ st.markdown(
     - Every participant has at least one MOVR Data Hub visit from January 1, 2019 on
     - Some participants were also followed under USNDR, MDA's first study (2013 to 2018).
       MDA linked their earlier USNDR visits, so each participant's history is in one place
-    - **Linking adds visits, never participants.** Where linking found two enrollments
-      for one participant, they are counted once
+    - **Linking adds visits, never participants.** A participant with more than one
+      enrollment is counted once
     - {USNDR_CAVEAT}
     """
 )
@@ -63,12 +63,19 @@ c4.metric("All visits", f"{vis['total']:,}")
 st.subheader(f"How {part['total']:,} is counted")
 st.markdown(
     f"""
-| Step | Count |
+A participant can have more than one enrollment, most often because they moved to a new
+site and were enrolled again there. MDA links enrollments that belong to the same
+participant and counts the participant once.
+
+| | Count |
 |---|---:|
 | Enrollments with a MOVR Data Hub visit from 2019 on | {enr['with_visit_from_2019']:,} |
-| Less second enrollments of a participant already counted | {enr['second_enrollments_same_participant']:,} |
-| **Participants** | **{part['total']:,}** |
-| USNDR-only enrollments linked to {enr['usndr_only_enrollments_participants']:,} of these participants. They add visits, not participants | {enr['usndr_only_enrollments_linked']:,} |
+| Enrollments that belong to a participant already counted (enrolled again, often at a new site) | {enr['second_enrollments_same_participant']:,} |
+| **Unique participants** | **{part['total']:,}** |
+
+The release also holds {enr['usndr_only_enrollments_linked']:,} USNDR-only enrollments. Each
+belongs to one of {enr['usndr_only_enrollments_participants']:,} participants already
+counted, so they add those participants' earlier USNDR visits and no participants.
 """
 )
 
