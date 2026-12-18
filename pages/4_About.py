@@ -264,8 +264,8 @@ st.markdown(
       enrollments. A participant with more than one enrollment is counted once.
       The earlier figure, 3,743, counted enrollments
     - 13,006 clinic visits, with linked USNDR visits added and copied forms left out
-    - Participants by USNDR history on the home page. MOVR Data Hub only 3,327,
-      with linked USNDR history 334, and study under review 49
+    - **Data Release 1.0 page.** How 3,710 is counted, and two figures showing that
+      USNDR linking adds visits, not participants
     - USNDR data is included only for participants linked to the MOVR Data Hub
 
     **v0.6.2** — released 2026-12-02

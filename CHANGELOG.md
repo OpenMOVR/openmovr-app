@@ -18,9 +18,9 @@ when the registry data cut is refreshed.
   than one enrollment is counted once. Who is included has not changed.
 - **13,006 clinic visits** (was 12,799). Linked USNDR visits are added, and copies of the
   same form are left out.
-- **Participants by USNDR history** on the home page. MOVR Data Hub only 3,327, with
-  linked USNDR history 334, study under review 49. The earlier 281 also counted earlier
-  visits a site entered under the MOVR protocol, which are not USNDR history.
+- **Data Release 1.0 page.** How 3,710 is counted, two figures showing that USNDR linking
+  adds visits and not participants, the MOVR Data Hub only options, and why earlier
+  versions showed 3,444.
 - **USNDR caveat.** USNDR data is included only for participants linked to the MOVR Data
   Hub. MDA has not reviewed the rest and does not recommend using it.
 - The banner, footer and every suggested citation name the data release.
