@@ -10,7 +10,7 @@ ADMIN_NAME = "MDA MOVR Data Hub Team"
 ADMIN_EMAIL = "mdamovr@mdausa.org"
 
 # Developer/technical contact (for GitHub, development issues)
-DEVELOPER_NAME = "Andre D Paredes"
+DEVELOPER_NAME = "Andre Paredes and Jessica Waits"
 DEVELOPER_EMAIL = "andre.paredes@ymail.com"
 
 # Feedback form (recommended: Google Forms for clinician-friendly reporting)

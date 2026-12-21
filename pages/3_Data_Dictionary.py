@@ -35,7 +35,7 @@ inject_global_css()
 render_page_header("Data Dictionary", "Explore 1,024 clinical fields across 19 domains")
 
 _source = DataDictionaryAPI.get_data_source()
-st.caption("Proof-of-concept — field classifications are under review.")
+st.caption("Proof-of-concept - field classifications are under review.")
 
 
 # ---------------------------------------------------------------------------
@@ -55,7 +55,7 @@ st.markdown(
 )
 
 # --- Demographics & Enrollment ---
-st.markdown("#### Demographics & Enrollment (35 fields — shared across all diseases)")
+st.markdown("#### Demographics & Enrollment (35 fields - shared across all diseases)")
 st.markdown(
     """
     Captured once at enrollment. Identical for all 7 registries.
@@ -67,7 +67,7 @@ st.markdown(
 )
 
 # --- Diagnosis ---
-st.markdown("#### Diagnosis (171 fields — disease-specific)")
+st.markdown("#### Diagnosis (171 fields - disease-specific)")
 st.markdown(
     """
     Captured once at enrollment. Each disease has its own diagnosis form with
@@ -82,7 +82,7 @@ _dx_overview = {
         "Diagnosis date/age, symptom onset, El Escorial criteria, body regions affected, gene mutation, family history",
         "Diagnosis date/age, genetic confirmation + report, dystrophin biopsy, DNA dosage analysis, exon mapping (single/multiple), frame type, walked independently milestones, family history",
         "Diagnosis date/age, genetic confirmation + report, dystrophin biopsy, DNA dosage analysis, exon mapping, frame type, family history",
-        "Diagnosis date/age, initial method, SMA classification (Type I–IV), genetic confirmation, SMN1/SMN2 copy number, prenatal onset, non-SMN SMA, family history",
+        "Diagnosis date/age, initial method, SMA classification (Type I to IV), genetic confirmation, SMN1/SMN2 copy number, prenatal onset, non-SMN SMA, family history",
         "Diagnosis date/age, symptom onset date/age, LGMD subtype + gene (20+ subtypes), genetic confirmation, gene mutations (1 & 2), muscle biopsy, first symptoms, family history",
         "Diagnosis date/age, first medical attention, FSHD subtype, 4q35 deletion + size, somatic mosaicism, haplotype testing, D4Z4 methylation, SMCHD1 sequencing, first symptoms, loss of ambulation, family history",
         "Diagnosis date/age, initial method, Pompe classification (Infantile/Late-Onset), genetic confirmation, variant 1/2/3, GAA enzyme activity, CRIM status, symptom onset, pre-symptomatic flag, family history",
@@ -92,10 +92,10 @@ _dx_overview = {
 static_table(pd.DataFrame(_dx_overview))
 
 # --- Encounter & Longitudinal Data ---
-st.markdown("#### Encounter & Longitudinal Data (805 fields — per clinic visit)")
+st.markdown("#### Encounter & Longitudinal Data (805 fields - per clinic visit)")
 st.markdown(
     """
-    Collected at **each clinic visit** by MOVR sites — this is the longitudinal
+    Collected at **each clinic visit** by MOVR sites - this is the longitudinal
     core of the registry. Encounter fields (651) capture point-in-time
     assessments; Log fields (154) track start/end dates for medications,
     devices, surgeries, and milestones.
@@ -274,7 +274,7 @@ with col2:
     _domain_count = len(DataDictionaryAPI.get_clinical_domains())
     st.metric(
         "Clinical Domains",
-        _domain_count if _domain_count else "—",
+        _domain_count if _domain_count else "n/a",
         help="Clinical domain categories"
     )
 
@@ -471,14 +471,14 @@ else:
             width="medium",
         )
 
-    # Display table (static — no CSV export on public pages)
+    # Display table (static - no CSV export on public pages)
     static_table(display_df)
 
     caption_parts = ["'* REQUIRED' = mandatory field"]
     if selected_disease != "All":
         caption_parts.append("'INVALID' = field may be mislabeled for this disease")
     if showing < total_matching:
-        caption_parts.append(f"Showing {showing} of {total_matching} — use sidebar filters to narrow results")
+        caption_parts.append(f"Showing {showing} of {total_matching} - use sidebar filters to narrow results")
     st.caption(" | ".join(caption_parts))
 
 

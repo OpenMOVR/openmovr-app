@@ -33,7 +33,7 @@ from src.analytics.cohorts import get_disease_cohort
 AMENABLE_MUT_TYPES = ["Deletion", "Nonsense mutation", "Missense"]
 
 # FDA-approved and pipeline exon-skipping therapies for DMD
-# range: [from_exon, to_exon] inclusive — patient's deleted exon range must overlap
+# range: [from_exon, to_exon] inclusive - patient's deleted exon range must overlap
 # search: case-insensitive terms to match in StandardName/Medications medication fields
 EXON_SKIP_DRUGS = {
     "Exondys 51 (eteplirsen)": {
@@ -720,7 +720,7 @@ def generate_dmd_snapshot() -> dict:
         meds_df = meds_df[meds_df["FACPATID"].isin(patient_ids)]
         print(f"  {len(meds_df)} DMD medication records")
     else:
-        print("WARNING: combo_drugs.parquet not found — medication analysis will be limited")
+        print("WARNING: combo_drugs.parquet not found - medication analysis will be limited")
 
     # Load state mapping from database_snapshot
     site_locations = []

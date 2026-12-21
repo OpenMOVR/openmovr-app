@@ -5,7 +5,7 @@ This module provides a facade over the core analytics library,
 making it easy to extract the webapp to a separate repository.
 
 In snapshot mode (no parquet files), CohortAPI and ReportsAPI
-may not be functional — use StatsAPI and LGMDAPI instead.
+may not be functional - use StatsAPI and LGMDAPI instead.
 """
 
 from .stats import StatsAPI

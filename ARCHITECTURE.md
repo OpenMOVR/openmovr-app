@@ -167,16 +167,16 @@ This matches how users think: "What LGMD fields are in Encounters?"
 
 Pages 5-10 require provisioned access. The access system:
 
-1. **Sign the DUA** (page 5) — informational, links to MDA access request form
-2. **Site Analytics** (page 6) — requires access key
-3. **Download Center** (page 7) — requires access key, CSV/JSON exports
-4. **DMD Clinical Summary** (page 8) — requires access key, charts + data tables
-5. **LGMD Clinical Summary** (page 9) — requires access key, charts + data tables
-6. **ALS Clinical Summary** (page 10) — requires access key, ALSFRS-R + data tables
+1. **Sign the DUA** (page 5) - informational, links to MDA access request form
+2. **Site Analytics** (page 6) - requires access key
+3. **Download Center** (page 7) - requires access key, CSV/JSON exports
+4. **DMD Clinical Summary** (page 8) - requires access key, charts + data tables
+5. **LGMD Clinical Summary** (page 9) - requires access key, charts + data tables
+6. **ALS Clinical Summary** (page 10) - requires access key, ALSFRS-R + data tables
 
 Clinical Summary pages include two tabs:
-- **Summary Tables** — aggregated data from snapshots with CSV download
-- **Patient-Level Data** — individual records from parquet (live mode only), behind a toggle checkbox
+- **Summary Tables** - aggregated data from snapshots with CSV download
+- **Patient-Level Data** - individual records from parquet (live mode only), behind a toggle checkbox
 
 ## Deployment Options
 

@@ -2,7 +2,7 @@
 Site Analytics Page
 
 Provisioned-access page for site-level analytics.
-Requires authentication — intended for participating sites, DUA holders,
+Requires authentication - intended for participating sites, DUA holders,
 and approved researchers.
 """
 
@@ -62,7 +62,7 @@ require_access(
 
 
 # ===================================================================
-# AUTHENTICATED — Load data
+# AUTHENTICATED - Load data
 # ===================================================================
 _DATA_DIR = Path(__file__).parent.parent / "data"
 _has_parquet = any(_DATA_DIR.glob("*.parquet")) if _DATA_DIR.exists() else False
@@ -135,7 +135,7 @@ for fid in all_facility_ids:
     city = meta.get("city", "")
     state = meta.get("state", "")
     if name and city:
-        facility_labels[fid] = f"{name} — {city}, {state} (ID: {fid})"
+        facility_labels[fid] = f"{name} - {city}, {state} (ID: {fid})"
     elif name:
         facility_labels[fid] = f"{name} (ID: {fid})"
     else:
@@ -150,7 +150,7 @@ all_states = sorted(set(
 
 
 # ---------------------------------------------------------------------------
-# Sidebar — site selection
+# Sidebar - site selection
 # ---------------------------------------------------------------------------
 with st.sidebar:
     st.header("Site Selection")
@@ -259,7 +259,7 @@ if site_diseases:
 
 
 # ===================================================================
-# DEMOGRAPHICS — Age, Gender, Race/Ethnicity
+# DEMOGRAPHICS - Age, Gender, Race/Ethnicity
 # ===================================================================
 st.markdown("---")
 st.subheader("Demographics")
@@ -389,7 +389,7 @@ for ds in DISEASE_DISPLAY_ORDER:
     ds_mask_overall = enc["dstype"] == ds_check
     ds_overall_pts = enc.loc[ds_mask_overall, "FACPATID"].unique()
 
-    with st.expander(f"{ds_label} — {len(ds_site_pts):,} participants at this site  |  {len(ds_overall_pts):,} overall", expanded=False):
+    with st.expander(f"{ds_label} - {len(ds_site_pts):,} participants at this site  |  {len(ds_overall_pts):,} overall", expanded=False):
 
         # Site vs Overall metrics
         m1, m2, m3 = st.columns(3)
@@ -410,7 +410,7 @@ for ds in DISEASE_DISPLAY_ORDER:
         with col_site:
             fig = create_age_distribution_chart(
                 site_ds_demo,
-                title=f"Age — This Site ({len(ds_site_pts):,})",
+                title=f"Age - This Site ({len(ds_site_pts):,})",
                 color="#485cc7",
             )
             if fig:
@@ -421,7 +421,7 @@ for ds in DISEASE_DISPLAY_ORDER:
         with col_overall:
             fig = create_age_distribution_chart(
                 overall_ds_demo,
-                title=f"Age — All Sites ({len(ds_overall_pts):,})",
+                title=f"Age - All Sites ({len(ds_overall_pts):,})",
                 color="#90CAF9",
             )
             if fig:
@@ -434,13 +434,13 @@ for ds in DISEASE_DISPLAY_ORDER:
             col_g1, col_g2 = st.columns(2)
             with col_g1:
                 fig = create_categorical_donut_chart(
-                    site_ds_demo["gender"], title="Gender — This Site"
+                    site_ds_demo["gender"], title="Gender - This Site"
                 )
                 if fig:
                     st.plotly_chart(fig, width="stretch")
             with col_g2:
                 fig = create_categorical_donut_chart(
-                    overall_ds_demo["gender"], title="Gender — All Sites"
+                    overall_ds_demo["gender"], title="Gender - All Sites"
                 )
                 if fig:
                     st.plotly_chart(fig, width="stretch")
@@ -454,7 +454,7 @@ for ds in DISEASE_DISPLAY_ORDER:
                 chart_defs.append((category, fdef))
 
         if chart_defs:
-            st.markdown("**Disease-Specific Variables — Site vs Overall**")
+            st.markdown("**Disease-Specific Variables - Site vs Overall**")
 
             site_ds_enc = enc[enc["FACPATID"].isin(ds_site_pts)]
             overall_ds_enc = enc[enc["FACPATID"].isin(ds_overall_pts)]
@@ -484,19 +484,19 @@ for ds in DISEASE_DISPLAY_ORDER:
                         if isinstance(df, pd.DataFrame) and not df.empty and field in df.columns:
                             if widget == "multiselect":
                                 fig = create_categorical_bar_chart(
-                                    df[field], title=f"{label} — {suffix}",
+                                    df[field], title=f"{label} - {suffix}",
                                     color_scale=cscale,
                                 )
                             elif widget == "range_slider":
                                 fig = create_numeric_histogram_chart(
-                                    df[field], title=f"{label} — {suffix}",
+                                    df[field], title=f"{label} - {suffix}",
                                 )
                             elif widget == "checkbox":
                                 mapped = df[field].map(
                                     {True: "Yes", False: "No", 1: "Yes", 0: "No"}
                                 ).fillna(df[field].astype(str))
                                 fig = create_categorical_bar_chart(
-                                    mapped, title=f"{label} — {suffix}",
+                                    mapped, title=f"{label} - {suffix}",
                                     color_scale=cscale,
                                 )
                             else:
@@ -530,7 +530,7 @@ for ds in DISEASE_DISPLAY_ORDER:
                 col_s, col_o = st.columns(2)
                 with col_s:
                     fig = create_numeric_histogram_chart(
-                        site_vals, title=f"{label} — This Site",
+                        site_vals, title=f"{label} - This Site",
                         color="#485cc7",
                     )
                     if fig:
@@ -540,7 +540,7 @@ for ds in DISEASE_DISPLAY_ORDER:
 
                 with col_o:
                     fig = create_numeric_histogram_chart(
-                        overall_vals, title=f"{label} — All Sites",
+                        overall_vals, title=f"{label} - All Sites",
                         color="#90CAF9",
                     )
                     if fig:

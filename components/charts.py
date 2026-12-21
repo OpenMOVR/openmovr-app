@@ -173,7 +173,7 @@ def create_metric_card(title: str, value: Any, delta: Optional[str] = None) -> D
 
 
 # ---------------------------------------------------------------------------
-# Disease Explorer — Demographics & Diagnosis Charts
+# Disease Explorer - Demographics & Diagnosis Charts
 # ---------------------------------------------------------------------------
 
 def create_age_distribution_chart(
@@ -440,7 +440,7 @@ def _prepare_site_df(
 
     df = pd.DataFrame(site_locations)
 
-    # Apply disease filter — swap total for per-disease count
+    # Apply disease filter - swap total for per-disease count
     if disease_filter and "by_disease" in df.columns:
         df["patient_count"] = df["by_disease"].apply(
             lambda d: d.get(disease_filter, 0) if isinstance(d, dict) else 0

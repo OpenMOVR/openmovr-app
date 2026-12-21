@@ -103,7 +103,7 @@ st.markdown(
     | **Sites** | {_N_SITES}, across the United States and Puerto Rico |
 
     *The MDA sponsors the MOVR study and data collection.  The OpenMOVR App
-    is an independent open-source project created by Andre D Paredes.*
+    is an independent open-source project created by Andre Paredes and Jessica Waits.*
     """
 )
 
@@ -268,17 +268,17 @@ st.markdown(
       USNDR linking adds visits, not participants
     - USNDR data is included only for participants linked to the MOVR Data Hub
 
-    **v0.6.2** — released 2026-12-02
+    **v0.6.2**, released 2026-12-02
     - Facility View: the note on withheld site counts sits under the total
 
-    **v0.6.1** — released 2026-12-02
-    - **Facility View** shows the full participant total (3,743) and explains
+    **v0.6.1**, released 2026-12-02
+    - **Facility View** shows the full total (3,743 enrollments) and explains
       at the top why some sites show no count. Average, median and site ranges
       now account for those sites
     - Pages that need a data use agreement no longer error when run locally
       without a secrets file
 
-    **v0.6.0** — released 2026-12-02
+    **v0.6.0**, released 2026-12-02
     - **New design.** Home is the front door, with a guide to every page.
       Every figure to cite is on the Community Snapshot. The sidebar groups
       public pages and pages that need a data use agreement
@@ -287,13 +287,15 @@ st.markdown(
     - Disease is taken from the diagnosis form in every table
     - Study naming: MOVR Data Hub protocol, also known as MDA MOVR 1.0
 
-    **v0.5.0** — released 2026-12-02
-    - **3,743 participants at 59 sites.** Everyone with data from January 1,
-      2019 on is counted, including 281 participants first followed under
-      USNDR who continued in the MOVR Data Hub. All figures are recalculated
+    **v0.5.0**, released 2026-12-02
+    - **3,743 at 59 sites.** Everyone with data from January 1, 2019 on is
+      counted, including 281 first followed under USNDR who continued in the
+      MOVR Data Hub. All figures are recalculated. 3,743 was shown as
+      participants but counted enrollments. Release 1.0 replaced it with
+      3,710 participants
     - Withheld small counts show as suppressed, never as 0
 
-    **v0.4.0** — released 2026-12-02
+    **v0.4.0**, released 2026-12-02
     - **Small counts protected everywhere.** No published figure shows 1 to 10
       participants. Small categories are combined, neighboring age bands
       merged, and small site counts hidden in groups
@@ -309,11 +311,11 @@ st.markdown(
     - **Study dates and definitions**: MOVR Data Hub Study from January 1,
       2019; USNDR defined and cited; how retrospective data was entered
 
-    **v0.3.0** — released 2026-09-28
+    **v0.3.0**, released 2026-09-28
     - **Community Snapshot** page: study-wide demographics, health insurance
       and minimum diagnosis elements across all seven disease types
-    - Health insurance reported four ways — overall, by disease, by disease
-      group, and by age band at enrollment — with denominators, multi-select
+    - Health insurance reported four ways (overall, by disease, by disease
+      group, and by age band at enrollment) with denominators, multi-select
       handling and small-cell suppression stated on the page
     - Methods tab and suggested citation added for external reference
     - Data provenance banner replaces the prototype banner: states the data
@@ -321,7 +323,7 @@ st.markdown(
     - Snapshot generator preserves site coordinates when the optional
       geocoder is unavailable
 
-    **v0.2.0** — released 2026-02-10
+    **v0.2.0**, released 2026-02-10
     - Public dashboard with aggregated enrollment, disease distribution, and longitudinal metrics
     - Disease Explorer with demographic breakdowns, diagnosis profiles, and Clinical Summary Preview
     - Clinical Analytics for DMD, LGMD, ALS, and SMA organized by clinical domains (DUA required)

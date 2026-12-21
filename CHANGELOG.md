@@ -3,7 +3,7 @@
 Releases of the OpenMOVR App. Figures cited from this app should name the
 version they were read from; each release below states what changed.
 
-Dates are release dates. They are not the date of the underlying data — every
+Dates are release dates. They are not the date of the underlying data - every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
@@ -28,12 +28,12 @@ when the registry data cut is refreshed.
 - Enrollment charts say a missing or pre-2019 enrollment date is estimated from the first
   visit from 2019 on.
 
-## v0.6.2 — 2026-12-02
+## v0.6.2 (2026-12-02)
 
 - Facility View: the note on withheld site counts sits directly under the participant
   total it explains, instead of above the page.
 
-## v0.6.1 — 2026-12-02
+## v0.6.1 (2026-12-02)
 
 - **Facility View explains withheld sites at the top.** A note says how many sites show
   no count and why (the small-count rule hides sites under 11 together with the next
@@ -49,7 +49,7 @@ when the registry data cut is refreshed.
   not configured" message read the admin email straight from `st.secrets`, which raises
   when there is no secrets file; it now falls back to mdamovr@mdausa.org.
 
-## v0.6.0 — 2026-12-02
+## v0.6.0 (2026-12-02)
 
 - **OpenMOVR look, matching openmovr.github.io.** The OpenMOVR mark replaces the MDA MOVR
   program logo (sidebar, favicon), since the app is an independent OpenMOVR project; the
@@ -85,7 +85,7 @@ when the registry data cut is refreshed.
 - Pompe is labelled Pompe, not POM, on Home and the Snapshot. The follow-up tile reads
   "Mean follow-up" with the standard deviation in its help text.
 
-## v0.5.0 — 2026-12-02
+## v0.5.0 (2026-12-02)
 
 - **Official MOVR Data Hub cohort: 3,743 participants at 59 sites** (was 3,444 at 58). A
   participant is in when they have validated enrollment and at least one visit on or after
@@ -109,7 +109,7 @@ when the registry data cut is refreshed.
 - Cohort wording on the Community Snapshot, About and the Disease Explorer switch now
   describes the new definition.
 
-## v0.4.0 — 2026-12-02
+## v0.4.0 (2026-12-02)
 
 - **Small counts, every shape.** A scan of all published snapshots found participant counts
   from 1 to 10 well beyond the pooled buckets: open categories (education, insurance, diagnosis
@@ -179,7 +179,7 @@ when the registry data cut is refreshed.
   `export_to_app.py`, which checks small cells and identifiers before
   copying. They are not generated in this repo.
 
-## v0.3.0 — 2026-09-28
+## v0.3.0 (2026-09-28)
 
 ### Added
 
@@ -230,7 +230,7 @@ when the registry data cut is refreshed.
   `APP_VERSION`.
 - Timestamped snapshot backups written by the generator are gitignored.
 
-## v0.2.0 — 2026-02-10
+## v0.2.0 (2026-02-10)
 
 ### Added
 

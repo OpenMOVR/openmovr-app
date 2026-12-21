@@ -1,5 +1,5 @@
 """
-SMA Clinical Analytics — DUA-Gated Page
+SMA Clinical Analytics - DUA-Gated Page
 
 Standalone page requiring provisioned access.  Shows all SMA clinical
 summary figures (downloadable via Plotly modebar) plus summary and

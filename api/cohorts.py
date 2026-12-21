@@ -37,7 +37,7 @@ class CohortAPI:
         Get the MOVR base cohort.
 
         Args:
-            include_usndr: Include USNDR legacy patients
+            include_usndr: Include USNDR-only participants
 
         Returns:
             Dictionary with cohort data and metadata

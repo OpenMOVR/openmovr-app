@@ -32,19 +32,19 @@ def render_followup(snapshot: dict) -> None:
             person_yrs = longitudinal.get('total_person_years')
             st.metric(
                 "Person-Years",
-                f"{person_yrs:,.0f}" if person_yrs is not None else "—",
+                f"{person_yrs:,.0f}" if person_yrs is not None else "n/a",
                 help=(
                     "The total observation time accumulated across all participants, measured "
                     "in years.  Calculated by adding up each participant's time from enrollment "
                     "to their last clinic visit.  This is a standard measure of how much "
-                    "longitudinal data a registry has collected — higher means more data to "
+                    "longitudinal data a registry has collected - higher means more data to "
                     "work with for research and trend analysis."
                 )
             )
         with col3:
             mean_dur = longitudinal.get('mean_duration_years')
             std_dur = longitudinal.get('std_duration_years')
-            dur_label = "—"
+            dur_label = "n/a"
             if mean_dur is not None:
                 dur_label = f"{mean_dur} yr"
                 # SD goes in the help text; "1.2 ± 1.4 yr" does not fit the tile
@@ -61,7 +61,7 @@ def render_followup(snapshot: dict) -> None:
             )
         with col4:
             ivi = longitudinal.get('inter_visit_interval', {})
-            ivi_label = "—"
+            ivi_label = "n/a"
             if ivi.get('median_months') is not None:
                 ivi_label = f"{ivi['median_months']} mo"
             st.metric(
@@ -69,8 +69,8 @@ def render_followup(snapshot: dict) -> None:
                 ivi_label,
                 help=(
                     "The typical time between consecutive clinic visits.  "
-                    f"Median: {ivi.get('median_months', '—')} months "
-                    f"(IQR: {ivi.get('q1_months', '—')}–{ivi.get('q3_months', '—')} months).  "
+                    f"Median: {ivi.get('median_months', 'n/a')} months "
+                    f"(IQR: {ivi.get('q1_months', 'n/a')} to {ivi.get('q3_months', 'n/a')} months).  "
                     f"Based on {ivi.get('n_intervals', 0):,} consecutive visit pairs "
                     f"across {ivi.get('n_participants', 0):,} participants with 2+ visits.  "
                     "A shorter interval means more frequent data collection and finer-grained "
@@ -80,7 +80,7 @@ def render_followup(snapshot: dict) -> None:
         with col5:
             retention = longitudinal.get('retention', {})
             yr1 = retention.get('year_1', {})
-            ret_label = "—"
+            ret_label = "n/a"
             if yr1.get('rate_pct') is not None:
                 ret_label = f"{yr1['rate_pct']}%"
             st.metric(
@@ -161,23 +161,23 @@ def render_followup(snapshot: dict) -> None:
                     # Registry duration ± SD
                     md = info.get('mean_duration_years')
                     sd = info.get('std_duration_years')
-                    dur_str = '—'
+                    dur_str = 'n/a'
                     if md is not None:
                         dur_str = f"{md} \u00b1 {sd}" if sd is not None else str(md)
 
                     # Inter-visit interval
                     ds_ivi = info.get('inter_visit_interval', {})
-                    ivi_str = '—'
+                    ivi_str = 'n/a'
                     if ds_ivi.get('median_months') is not None:
                         ivi_str = f"{ds_ivi['median_months']}"
 
                     # Person-years
                     py = info.get('total_person_years')
-                    py_str = f"{py:,.0f}" if py is not None else '—'
+                    py_str = f"{py:,.0f}" if py is not None else 'n/a'
 
                     # 1-year retention
                     ds_ret = info.get('retention', {}).get('year_1', {})
-                    ret_str = f"{ds_ret['rate_pct']}%" if ds_ret.get('rate_pct') is not None else '—'
+                    ret_str = f"{ds_ret['rate_pct']}%" if ds_ret.get('rate_pct') is not None else 'n/a'
 
                     row = {
                         "Disease": ds,
@@ -216,7 +216,7 @@ def render_followup(snapshot: dict) -> None:
 
 def render_clinical_data(snapshot: dict) -> None:
     """Breadth of clinical data captured: medications, records, genetics, domains."""
-    # Clinical Data Highlights (simplified — per feedback)
+    # Clinical Data Highlights (simplified - per feedback)
     st.header("Clinical data available")
     st.caption(
         "A snapshot of the breadth and depth of clinical data captured across "

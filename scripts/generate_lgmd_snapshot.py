@@ -695,7 +695,7 @@ def generate_lgmd_snapshot() -> dict:
         meds_df = meds_df[meds_df["FACPATID"].isin(patient_ids)]
         print(f"  {len(meds_df)} LGMD medication records")
     else:
-        print("WARNING: combo_drugs.parquet not found — medication analysis will be limited")
+        print("WARNING: combo_drugs.parquet not found - medication analysis will be limited")
 
     # Load state mapping from database_snapshot
     site_locations = []

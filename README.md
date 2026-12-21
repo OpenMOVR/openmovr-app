@@ -1,6 +1,6 @@
 # OpenMOVR App
 
-Open-source analytics dashboard for the **MDA MOVR Data Hub** clinical registry. Built for the research community — clinical researchers, academic institutions, patient advocacy groups — to explore longitudinal data across seven rare neuromuscular diseases: ALS, DMD, BMD, SMA, LGMD, FSHD, and Pompe disease.
+Open-source analytics dashboard for the **MDA MOVR Data Hub** clinical registry. Built for the research community (clinical researchers, academic institutions, patient advocacy groups) to explore longitudinal data across seven rare neuromuscular diseases: ALS, DMD, BMD, SMA, LGMD, FSHD, and Pompe disease.
 
 Independently built via the [OpenMOVR Initiative](https://openmovr.github.io).
 
@@ -8,24 +8,24 @@ Independently built via the [OpenMOVR Initiative](https://openmovr.github.io).
 
 ### Public Access (no login required)
 
-- **Community Snapshot** — Study-wide demographics, health insurance coverage (overall, by disease, and by age at enrollment), and minimum diagnosis elements across all seven disease types, with source-field methods, denominators, small-cell suppression notes and a suggested citation
-- **Dashboard** — Aggregated enrollment statistics, disease distribution charts, participating sites map, longitudinal summaries, clinical data highlights (functional scores, medications, trials, hospitalizations), and cumulative/monthly enrollment charts
-- **Disease Explorer** — Per-disease cohort views with demographics, diagnosis profiles, and Clinical Summary Preview (DMD exon-skipping therapeutics, LGMD subtype distribution, ALS ALSFRS-R scores, SMA motor function, and more)
-- **Facility View** — Anonymized site map with disease filters, participant count ranges, recruitment over time by state, and site distribution analysis
-- **Data Dictionary** — Curated dictionary covering 1,024 clinical fields across 19 clinical domains, with disease filtering, required-field indicators, and mislabeled-field detection
-- **About** — Study details, access tiers, roadmap, and version history
+- **Community Snapshot** - Study-wide demographics, health insurance coverage (overall, by disease, and by age at enrollment), and minimum diagnosis elements across all seven disease types, with source-field methods, denominators, small-cell suppression notes and a suggested citation
+- **Dashboard** - Aggregated enrollment statistics, disease distribution charts, participating sites map, longitudinal summaries, clinical data highlights (functional scores, medications, trials, hospitalizations), and cumulative/monthly enrollment charts
+- **Disease Explorer** - Per-disease cohort views with demographics, diagnosis profiles, and Clinical Summary Preview (DMD exon-skipping therapeutics, LGMD subtype distribution, ALS ALSFRS-R scores, SMA motor function, and more)
+- **Facility View** - Anonymized site map with disease filters, participant count ranges, recruitment over time by state, and site distribution analysis
+- **Data Dictionary** - Curated dictionary covering 1,024 clinical fields across 19 clinical domains, with disease filtering, required-field indicators, and mislabeled-field detection
+- **About** - Study details, access tiers, roadmap, and version history
 
 ### Provisioned Access (DUA required)
 
-- **Sign the DUA** — Information and links for requesting data access
-- **Site Analytics** — Site-level reports with facility names, site-vs-overall comparisons, per-disease breakdowns, and disease-specific variable charts
-- **Download Center** — Export disease distribution, advanced therapies, top medications, clinical availability, longitudinal summaries, facility data, and full snapshot as CSV or JSON
-- **DMD Clinical Analytics** — Exon-skipping therapeutics, glucocorticoids, functional outcomes (FVC, timed walk, loss of ambulation with longitudinal trends), genetics/mutations, state distribution, data tables with CSV export
-- **LGMD Clinical Analytics** — Subtype distribution, diagnostic journey (onset vs diagnosis age, diagnostic delay), functional outcomes, medication utilization, genetics, data tables with CSV export
-- **ALS Clinical Analytics** — ALSFRS-R scores with longitudinal trends, El Escorial classification, disease milestones, respiratory function, medication utilization, genetics, data tables with CSV export
-- **SMA Clinical Analytics** — Motor scores (HFMSE, CHOP-INTEND, RULM with longitudinal trends), SMA type classification, SMN2 genetics with cross-tabulations, therapeutics (Spinraza, Evrysdi, Zolgensma), respiratory function, data tables with CSV export
+- **Sign the DUA** - Information and links for requesting data access
+- **Site Analytics** - Site-level reports with facility names, site-vs-overall comparisons, per-disease breakdowns, and disease-specific variable charts
+- **Download Center** - Export disease distribution, advanced therapies, top medications, clinical availability, longitudinal summaries, facility data, and full snapshot as CSV or JSON
+- **DMD Clinical Analytics** - Exon-skipping therapeutics, glucocorticoids, functional outcomes (FVC, timed walk, loss of ambulation with longitudinal trends), genetics/mutations, state distribution, data tables with CSV export
+- **LGMD Clinical Analytics** - Subtype distribution, diagnostic journey (onset vs diagnosis age, diagnostic delay), functional outcomes, medication utilization, genetics, data tables with CSV export
+- **ALS Clinical Analytics** - ALSFRS-R scores with longitudinal trends, El Escorial classification, disease milestones, respiratory function, medication utilization, genetics, data tables with CSV export
+- **SMA Clinical Analytics** - Motor scores (HFMSE, CHOP-INTEND, RULM with longitudinal trends), SMA type classification, SMN2 genetics with cross-tabulations, therapeutics (Spinraza, Evrysdi, Zolgensma), respiratory function, data tables with CSV export
 
-All public data is pre-computed aggregated statistics (snapshots) — no individual-level data is connected or displayed. No database is connected. DUA-gated pages require an access key and support both snapshot (summary tables) and live (participant-level data) modes.
+All public data is pre-computed aggregated statistics (snapshots) - no individual-level data is connected or displayed. No database is connected. DUA-gated pages require an access key and support both snapshot (summary tables) and live (participant-level data) modes.
 
 ## Quick Start
 
@@ -51,9 +51,9 @@ OPENMOVR_SITE_KEY = "your-access-key"
 
 ## Data Modes
 
-1. **Snapshot Mode** (default) — Uses pre-computed JSON files in `stats/`. Works without parquet files. Powers the public deployment on Streamlit Cloud. DUA pages show summary tables only.
+1. **Snapshot Mode** (default) - Uses pre-computed JSON files in `stats/`. Works without parquet files. Powers the public deployment on Streamlit Cloud. DUA pages show summary tables only.
 
-2. **Live Mode** — Uses parquet data files in `data/`. Full interactivity with cohort filters, real-time calculations, site analytics, and participant-level data exports.
+2. **Live Mode** - Uses parquet data files in `data/`. Full interactivity with cohort filters, real-time calculations, site analytics, and participant-level data exports.
 
 ## Directory Structure
 
@@ -64,14 +64,14 @@ openmovr-app/
 ├── .streamlit/
 │   └── config.toml            # Streamlit configuration
 ├── api/                       # Data access facade
-│   ├── stats.py               # StatsAPI — snapshot statistics
-│   ├── cohorts.py             # CohortAPI — cohort operations
-│   ├── dmd.py                 # DMDAPI — DMD clinical analytics data
-│   ├── lgmd.py                # LGMDAPI — LGMD clinical analytics data
-│   ├── als.py                 # ALSAPI — ALS clinical analytics data
-│   ├── sma.py                 # SMAAPI — SMA clinical analytics data
-│   ├── data_dictionary.py     # DataDictionaryAPI — field metadata
-│   └── reports.py             # ReportsAPI — report generation
+│   ├── stats.py               # StatsAPI - snapshot statistics
+│   ├── cohorts.py             # CohortAPI - cohort operations
+│   ├── dmd.py                 # DMDAPI - DMD clinical analytics data
+│   ├── lgmd.py                # LGMDAPI - LGMD clinical analytics data
+│   ├── als.py                 # ALSAPI - ALS clinical analytics data
+│   ├── sma.py                 # SMAAPI - SMA clinical analytics data
+│   ├── data_dictionary.py     # DataDictionaryAPI - field metadata
+│   └── reports.py             # ReportsAPI - report generation
 ├── components/                # Shared UI components
 │   ├── sidebar.py             # Sidebar branding, CSS, page footer
 │   ├── clinical_summary.py    # DMD, LGMD, ALS & SMA clinical summary renderers
@@ -107,18 +107,18 @@ openmovr-app/
 
 ### Snapshots (`stats/`)
 
-Pre-computed JSON files with aggregate statistics. No PHI — safe to commit:
+Pre-computed JSON files with aggregate statistics. No PHI - safe to commit:
 
-- `database_snapshot.json` — Overall enrollment, disease distribution, facilities, longitudinal data, clinical availability, medications, gene therapy breakdowns, and the study-wide `community_profile` (demographics, health insurance by disease and age band, minimum diagnosis elements)
-- `dmd_snapshot.json` — DMD therapeutics (exon-skipping amenability/utilization), steroids, functional scores, genetics, state distribution, ambulatory status, facilities
-- `lgmd_snapshot.json` — LGMD subtypes, diagnosis, clinical characteristics, ambulatory status, functional scores, medications, diagnostic journey, state distribution
-- `als_snapshot.json` — ALS ALSFRS-R scores, El Escorial classification, disease milestones, respiratory function, medications, genetics, state distribution
-- `sma_snapshot.json` — SMA type classification, SMN2 genetics, motor scores (HFMSE, CHOP-INTEND, RULM), therapeutics, respiratory function, state distribution
-- `curated_dictionary.json` — Field-level metadata for 1,024 clinical fields across 19 domains
+- `database_snapshot.json` - Overall enrollment, disease distribution, facilities, longitudinal data, clinical availability, medications, gene therapy breakdowns, and the study-wide `community_profile` (demographics, health insurance by disease and age band, minimum diagnosis elements)
+- `dmd_snapshot.json` - DMD therapeutics (exon-skipping amenability/utilization), steroids, functional scores, genetics, state distribution, ambulatory status, facilities
+- `lgmd_snapshot.json` - LGMD subtypes, diagnosis, clinical characteristics, ambulatory status, functional scores, medications, diagnostic journey, state distribution
+- `als_snapshot.json` - ALS ALSFRS-R scores, El Escorial classification, disease milestones, respiratory function, medications, genetics, state distribution
+- `sma_snapshot.json` - SMA type classification, SMN2 genetics, motor scores (HFMSE, CHOP-INTEND, RULM), therapeutics, respiratory function, state distribution
+- `curated_dictionary.json` - Field-level metadata for 1,024 clinical fields across 19 domains
 
 ### Parquet Files (`data/`)
 
-Raw data files for live mode. May contain PHI — **do not commit to public repos**. Contact the MDA MOVR team for data access.
+Raw data files for live mode. May contain PHI - **do not commit to public repos**. Contact the MDA MOVR team for data access.
 
 ## Regenerating Snapshots
 
@@ -133,7 +133,7 @@ python scripts/generate_curated_dictionary.py
 
 ## Deployment
 
-Deployed on [Streamlit Cloud](https://share.streamlit.io) in snapshot mode. The public deployment requires no parquet files — all data comes from pre-computed JSON snapshots.
+Deployed on [Streamlit Cloud](https://share.streamlit.io) in snapshot mode. The public deployment requires no parquet files - all data comes from pre-computed JSON snapshots.
 
 ## Created By
 

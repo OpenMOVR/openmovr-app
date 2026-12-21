@@ -207,7 +207,7 @@ def filter_movr_study(
     print(f"🎯 MOVR Study Filter Results (USNDR-based):")
     print(f"   Total patients: {stats['total_patients']:,}")
     print(f"   ✅ MOVR study patients: {stats['movr_patients']:,} ({stats['movr_rate']:.1f}%)")
-    print(f"   📜 USNDR legacy patients: {stats['usndr_patients']:,}")
+    print(f"   📜 USNDR-flagged participants: {stats['usndr_patients']:,}")
     print(f"   ❓ Missing USNDR field: {stats['missing_usndr']:,}")
     
     return {

@@ -140,7 +140,7 @@ if site_locations:
     fv_ds_filter = None if fv_disease == "All Diseases" else fv_disease
     fv_title = "MOVR Participating Sites"
     if fv_ds_filter:
-        fv_title = f"MOVR Sites — {fv_ds_filter} Participants"
+        fv_title = f"MOVR Sites - {fv_ds_filter} Participants"
 
     site_map = create_site_map(
         site_locations,

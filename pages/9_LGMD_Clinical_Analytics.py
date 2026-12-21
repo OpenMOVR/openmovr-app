@@ -1,5 +1,5 @@
 """
-LGMD Clinical Analytics — DUA-Gated Page
+LGMD Clinical Analytics - DUA-Gated Page
 
 Standalone page requiring provisioned access.  Shows all LGMD clinical
 summary figures (downloadable via Plotly modebar) plus summary and

@@ -100,10 +100,14 @@ def patient_count_slider(min_val: int = 0,
 
 
 def include_usndr_toggle(key: str = "include_usndr",
-                        label: str = "Include USNDR Legacy Participants",
+                        label: str = "Include USNDR-only participants (not in Release 1.0)",
                         default: bool = False) -> bool:
     """
-    Create a toggle for including USNDR patients.
+    Create a toggle for including USNDR-only participants.
+
+    When on, the cohort adds participants who have USNDR data only and no MOVR
+    Data Hub data from 2019 on. Release 1.0 does not include them. Participants
+    with linked USNDR history are in the default cohort either way.
 
     Args:
         key: Streamlit widget key
@@ -264,7 +268,7 @@ def _render_single_widget(
             return None
 
         if len(unique_vals) > _MAX_MULTISELECT_OPTIONS:
-            # Too many options — use text search
+            # Too many options - use text search
             search = st.text_input(f"{label} (search)", key=key)
             if search and search.strip():
                 return {

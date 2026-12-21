@@ -608,7 +608,7 @@ def _whole(v: float) -> int:
 
 
 def _pc(v) -> str:
-    return f"{_whole(v)}%" if v is not None else "–"
+    return f"{_whole(v)}%" if v is not None else "n/a"
 
 
 def _src_n(b: dict, field: str):

@@ -68,7 +68,7 @@ def generate_snapshot(include_usndr: bool = False) -> dict:
     Generate comprehensive statistics snapshot.
 
     Args:
-        include_usndr: Whether to include USNDR legacy patients in counts
+        include_usndr: Whether to include USNDR-only participants in counts
 
     Returns:
         Dictionary with all snapshot statistics
@@ -119,7 +119,7 @@ def generate_snapshot(include_usndr: bool = False) -> dict:
 
         "facilities": {
             "total_facilities": base_cohort['facility_info'].get('total_facilities', 0),
-            # Strip facility names from public snapshot — names only
+            # Strip facility names from public snapshot - names only
             # available via provisioned access + live Excel metadata
             "all_facilities": [
                 {
@@ -1074,7 +1074,7 @@ def _compute_inter_visit_intervals(enc_dated) -> dict:
     2. Compute all consecutive intervals (visit[i+1] - visit[i]) in months.
     3. Take the per-participant median interval (robust to irregular spacing).
     4. Report population-level statistics on those per-participant medians:
-       - Median (robust central tendency — not affected by extreme outliers)
+       - Median (robust central tendency - not affected by extreme outliers)
        - Mean ± SD (for parametric comparisons)
        - IQR (Q1, Q3) for dispersion
     5. Also report total number of intervals and participants included.
@@ -1449,7 +1449,7 @@ def _build_site_geography(base_cohort: dict) -> list:
                 "continental": state not in ('HI', 'AK', 'PR', 'GU', 'VI', 'AS', 'MP'),
             }
     else:
-        print("⚠️  Site tracker Excel not found – locations unavailable")
+        print("⚠️  Site tracker Excel not found - locations unavailable")
 
     # --- Merge data counts with metadata ---
     locations = []
@@ -1906,7 +1906,7 @@ def main():
                        default="stats/database_snapshot.json",
                        help="Output file path (default: stats/database_snapshot.json)")
     parser.add_argument("--include-usndr", action="store_true",
-                       help="Include USNDR legacy patients in counts")
+                       help="Include USNDR-only participants in counts")
     parser.add_argument("--quiet", "-q", action="store_true",
                        help="Suppress summary output")
 

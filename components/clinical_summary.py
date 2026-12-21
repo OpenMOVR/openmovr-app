@@ -70,7 +70,7 @@ def render_lgmd_clinical_summary():
     st.subheader("LGMD Clinical Summary")
 
     # =================================================================
-    # Disease Classification & Diagnosis — Subtype distribution
+    # Disease Classification & Diagnosis - Subtype distribution
     # =================================================================
     subtypes = lgmd_snap.get("subtypes", {})
     dist = subtypes.get("distribution", [])
@@ -116,7 +116,7 @@ def render_lgmd_clinical_summary():
             static_table(pd.DataFrame(rows))
 
     # =================================================================
-    # Disease Milestones & Progression — Diagnostic journey
+    # Disease Milestones & Progression - Diagnostic journey
     # =================================================================
     journey = lgmd_snap.get("diagnostic_journey", {})
     if journey.get("available"):
@@ -454,7 +454,7 @@ def render_lgmd_clinical_summary():
                 st.plotly_chart(fig, width="stretch")
             else:
                 st.markdown("**Top 10 Care Sites**")
-                st.info("Not available — requires DUA.  "
+                st.info("Not available - requires DUA.  "
                         "[Request Access](https://mdausa.tfaforms.net/389761)")
 
     _render_enrollment_charts("LGMD")
@@ -496,7 +496,7 @@ def render_dmd_clinical_summary():
     st.subheader("DMD Clinical Summary")
 
     # =================================================================
-    # Medications & Treatments — Exon-skipping therapeutics
+    # Medications & Treatments - Exon-skipping therapeutics
     # =================================================================
     tx = dmd_snap.get("therapeutics", {})
     if tx.get("available"):
@@ -879,7 +879,7 @@ def render_dmd_clinical_summary():
                 st.plotly_chart(fig, width="stretch")
 
     # =================================================================
-    # Demographics & Enrollment — Geographic distribution
+    # Demographics & Enrollment - Geographic distribution
     # =================================================================
     state_dist = dmd_snap.get("state_distribution", {})
     if state_dist.get("available"):
@@ -978,7 +978,7 @@ def render_dmd_clinical_summary():
                 st.plotly_chart(fig, width="stretch")
             else:
                 st.markdown("**Top 10 Care Sites**")
-                st.info("Not available — requires DUA.  "
+                st.info("Not available - requires DUA.  "
                         "[Request Access](https://mdausa.tfaforms.net/389761)")
 
     # =================================================================
@@ -1017,12 +1017,12 @@ def render_als_clinical_summary():
     st.subheader("ALS Clinical Summary")
 
     # =================================================================
-    # Motor Function Assessments — ALSFRS-R (Hero Section)
+    # Motor Function Assessments - ALSFRS-R (Hero Section)
     # =================================================================
     alsfrs = als_snap.get("alsfrs", {})
     if alsfrs.get("available"):
         st.markdown("##### Motor Function Assessments")
-        st.caption("_ALSFRS-R (Revised ALS Functional Rating Scale) — 0-48 scale, higher = better function_")
+        st.caption("_ALSFRS-R (Revised ALS Functional Rating Scale) - 0-48 scale, higher = better function_")
 
         ts = alsfrs.get("total_score", {})
 
@@ -1124,7 +1124,7 @@ def render_als_clinical_summary():
             static_table(pd.DataFrame(rows))
 
     # =================================================================
-    # Disease Classification & Diagnosis — El Escorial + Body Region
+    # Disease Classification & Diagnosis - El Escorial + Body Region
     # =================================================================
     dx = als_snap.get("diagnosis", {})
     ee = dx.get("el_escorial", {})
@@ -1576,7 +1576,7 @@ def render_als_clinical_summary():
                 st.plotly_chart(fig, width="stretch")
             else:
                 st.markdown("**Top 10 Care Sites**")
-                st.info("Not available — requires DUA.  "
+                st.info("Not available - requires DUA.  "
                         "[Request Access](https://mdausa.tfaforms.net/389761)")
 
     _render_enrollment_charts("ALS")
@@ -1632,14 +1632,14 @@ def render_sma_clinical_summary():
     st.subheader("SMA Clinical Summary")
 
     # =================================================================
-    # Motor Function Assessments — HFMSE + CHOP-INTEND (Hero Section)
+    # Motor Function Assessments - HFMSE + CHOP-INTEND (Hero Section)
     # =================================================================
     motor = sma_snap.get("motor_scores", {})
     if motor.get("available"):
         st.markdown("##### Motor Function Assessments")
         st.caption(
             "_HFMSE (0-66, Type 2/3), CHOP-INTEND (0-64, Type 1/pre-symptomatic), "
-            "RULM (0-37, upper limb) — higher = better function_"
+            "RULM (0-37, upper limb) - higher = better function_"
         )
 
         hfmse = motor.get("hfmse", {})
@@ -2041,7 +2041,7 @@ def render_sma_clinical_summary():
                 st.plotly_chart(fig, width="stretch")
 
     # =================================================================
-    # Medications & Treatments — SMA Therapeutics
+    # Medications & Treatments - SMA Therapeutics
     # =================================================================
     tx = sma_snap.get("therapeutics", {})
     if tx.get("available"):
@@ -2278,7 +2278,7 @@ def render_sma_clinical_summary():
                 st.plotly_chart(fig, width="stretch")
             else:
                 st.markdown("**Top 10 Care Sites**")
-                st.info("Not available — requires DUA.  "
+                st.info("Not available - requires DUA.  "
                         "[Request Access](https://mdausa.tfaforms.net/389761)")
 
     _render_enrollment_charts("SMA")

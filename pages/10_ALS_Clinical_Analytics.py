@@ -1,5 +1,5 @@
 """
-ALS Clinical Analytics — DUA-Gated Page
+ALS Clinical Analytics - DUA-Gated Page
 
 Standalone page requiring provisioned access.  Shows all ALS clinical
 summary figures (downloadable via Plotly modebar) plus summary and

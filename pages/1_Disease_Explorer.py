@@ -101,11 +101,11 @@ if not _has_parquet:
 
     # Snapshot mode banner
     st.info(
-        "**Snapshot Mode** — This is a preview with pre-computed summary statistics. "
+        "**Snapshot Mode** - This is a preview with pre-computed summary statistics. "
         "Interactive filters and participant-level data require a live data connection."
     )
 
-    # Sidebar — disease selector only (no filters in snapshot mode)
+    # Sidebar - disease selector only (no filters in snapshot mode)
     disease_names = [d for d in DISEASE_DISPLAY_ORDER if d in disease_summary]
     disease_names.extend([d for d in disease_summary if d not in disease_names])
 
@@ -128,7 +128,7 @@ if not _has_parquet:
     summary_entry = disease_summary.get(selected_disease, {})
 
     # ===================================================================
-    # METRICS ROW (from snapshot) — always visible above tabs
+    # METRICS ROW (from snapshot) - always visible above tabs
     # ===================================================================
     st.markdown("---")
     st.subheader(f"{selected_disease} Cohort Summary")
@@ -163,7 +163,7 @@ if not _has_parquet:
         )
 
     # ===================================================================
-    # DISEASE DISTRIBUTION (from snapshot) — always visible above tabs
+    # DISEASE DISTRIBUTION (from snapshot) - always visible above tabs
     # ===================================================================
     st.markdown("---")
     st.subheader("Disease Distribution Overview")
@@ -407,7 +407,7 @@ if not _has_parquet:
         renderer = _CLINICAL_SUMMARY_RENDERERS.get(selected_disease)
         if renderer:
             st.info(
-                "**Preview** — Full analytics with data tables are available in the "
+                "**Preview** - Full analytics with data tables are available in the "
                 "Clinical Analytics pages (DUA required)."
             )
             renderer()
@@ -450,13 +450,13 @@ if not _has_parquet:
         count = disease_info['patient_count'] if disease_info else 0
 
         # --- Cohort ---
-        st.markdown(f"**Cohort** — {count:,} participants")
+        st.markdown(f"**Cohort** - {count:,} participants")
 
         # --- Demographics ---
-        demo_fields = profile.get('demographics_field_count', '—')
-        demo_compl = profile.get('demographics_completeness_pct', '—')
+        demo_fields = profile.get('demographics_field_count', 'n/a')
+        demo_compl = profile.get('demographics_completeness_pct', 'n/a')
         st.markdown(
-            f"**Demographics** — {count:,} participants · "
+            f"**Demographics** - {count:,} participants · "
             f"{demo_fields} fields · {demo_compl}% completeness"
         )
 
@@ -464,22 +464,22 @@ if not _has_parquet:
         if ds_long:
             enc_count = ds_long.get('encounters', 0)
             enc_pts = ds_long.get('patients', 0)
-            enc_median = ds_long.get('median_per_patient', '—')
+            enc_median = ds_long.get('median_per_patient', 'n/a')
             st.markdown(
-                f"**Encounters** — {enc_count:,} records · "
+                f"**Encounters** - {enc_count:,} records · "
                 f"{enc_pts:,} participants · {enc_median} median visits"
             )
         else:
-            st.markdown("**Encounters** — not available")
+            st.markdown("**Encounters** - not available")
 
         # --- Medications ---
         if meds:
             st.markdown(
-                f"**Medications** — {meds.get('total_records', 0):,} records · "
+                f"**Medications** - {meds.get('total_records', 0):,} records · "
                 f"{meds.get('total_patients', 0):,} participants"
             )
         else:
-            st.markdown("**Medications** — not available")
+            st.markdown("**Medications** - not available")
 
         st.caption(
             "Full data tables and CSV downloads are available in the "
@@ -492,11 +492,11 @@ if not _has_parquet:
 # ===================================================================
 else:
     from api import CohortAPI
-    from components.filters import disease_selector, include_usndr_toggle, DiseaseFilterRenderer
+    from components.filters import disease_selector, DiseaseFilterRenderer
     from utils.cache import get_cached_disease_cohort, get_cached_base_cohort
 
     # ---------------------------------------------------------------------------
-    # Sidebar — disease selector + USNDR toggle + cascading filters
+    # Sidebar - disease selector + USNDR note + cascading filters
     # ---------------------------------------------------------------------------
     with st.sidebar:
         st.header("Filters")
@@ -513,11 +513,9 @@ else:
 
         st.markdown("---")
 
-        include_usndr = include_usndr_toggle(
-            label="Also include USNDR-only participants (no data from 2019)",
-            default=False,
-            key="usndr_toggle_explorer"
-        )
+        # Release 1.0 holds only USNDR history linked to MOVR Data Hub participants
+        # (see USNDR_CAVEAT), so USNDR-only participants are not offered here.
+        include_usndr = False
         st.caption(f"{USNDR_DEFINITION} {USNDR_CAVEAT}")
 
     # Load disease cohort
@@ -555,7 +553,7 @@ else:
 
 
     # ===================================================================
-    # METRICS ROW — always visible above tabs
+    # METRICS ROW - always visible above tabs
     # ===================================================================
     st.markdown("---")
     st.subheader(f"{selected_disease} Cohort Summary")
@@ -959,7 +957,7 @@ else:
         medications_df = filtered_cohort['medications']
 
         # --- Cohort ---
-        st.markdown(f"**Cohort** — {total_filtered:,} participants")
+        st.markdown(f"**Cohort** - {total_filtered:,} participants")
 
         # --- Demographics ---
         if not demographics_df.empty:
@@ -975,11 +973,11 @@ else:
             fields_with_data = sum(1 for c in clin_cols if demographics_df[c].notna().any())
             compl = demographics_df[clin_cols].notna().mean().mean() if clin_cols else 0
             st.markdown(
-                f"**Demographics** — {len(demographics_df):,} participants · "
+                f"**Demographics** - {len(demographics_df):,} participants · "
                 f"{fields_with_data} fields · {compl:.0%} completeness"
             )
         else:
-            st.markdown("**Demographics** — not available")
+            st.markdown("**Demographics** - not available")
 
         # --- Encounters ---
         if not encounters_df.empty:
@@ -987,21 +985,21 @@ else:
             enc_per_pt = encounters_df.groupby('FACPATID').size() if 'FACPATID' in encounters_df.columns else pd.Series()
             median_visits = int(enc_per_pt.median()) if not enc_per_pt.empty else 0
             st.markdown(
-                f"**Encounters** — {len(encounters_df):,} records · "
+                f"**Encounters** - {len(encounters_df):,} records · "
                 f"{n_enc_pts:,} participants · {median_visits} median visits"
             )
         else:
-            st.markdown("**Encounters** — not available")
+            st.markdown("**Encounters** - not available")
 
         # --- Medications ---
         if not medications_df.empty:
             n_med_pts = medications_df['FACPATID'].nunique() if 'FACPATID' in medications_df.columns else 0
             st.markdown(
-                f"**Medications** — {len(medications_df):,} records · "
+                f"**Medications** - {len(medications_df):,} records · "
                 f"{n_med_pts:,} participants"
             )
         else:
-            st.markdown("**Medications** — not available")
+            st.markdown("**Medications** - not available")
 
     st.caption(
         "Full data tables and CSV downloads are available in the "

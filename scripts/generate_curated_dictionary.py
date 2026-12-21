@@ -205,7 +205,7 @@ def print_qa_report(df: pd.DataFrame, snapshot: dict):
     meta = snapshot["metadata"]
 
     print("\n" + "=" * 70)
-    print("CURATED DATA DICTIONARY — QA REPORT")
+    print("CURATED DATA DICTIONARY - QA REPORT")
     print("=" * 70)
 
     print(f"\n  Total fields:       {meta['total_fields']}")

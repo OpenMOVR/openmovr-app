@@ -466,7 +466,7 @@ def _compute_therapeutics(patient_ids: list, total_patients: int,
         except Exception:
             pass
 
-    # Top medications overall — coalesce across all medication name columns
+    # Top medications overall - coalesce across all medication name columns
     # so counts are consistent with sma_drugs (which also searches all columns).
     _MED_COLS = [c for c in ["StandardName", "medname", "Medications", "medoth"]
                  if c in meds_df.columns]

@@ -3,11 +3,11 @@
 # Clinicians can review and correct these mappings without touching code.
 #
 # Classification priority:
-#   1. excel_tab_domains  — non-"Main Data" Excel Tabs
-#   2. form_domains       — Demographics / Discontinuation forms
-#   3. disease_prefix     — Diagnosis fields by disease prefix
-#   4. keyword_rules      — Encounter/Log Main Data (first match wins)
-#   5. fallback           — "Unclassified"
+#   1. excel_tab_domains  - non-"Main Data" Excel Tabs
+#   2. form_domains       - Demographics / Discontinuation forms
+#   3. disease_prefix     - Diagnosis fields by disease prefix
+#   4. keyword_rules      - Encounter/Log Main Data (first match wins)
+#   5. fallback           - "Unclassified"
 
 # ──────────────────────────────────────────────────────────────────────
 # Canonical domain list (display order)

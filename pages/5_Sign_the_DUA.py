@@ -1,5 +1,5 @@
 """
-Sign the DUA — redirects to MDA MOVR Data Use Agreement request form.
+Sign the DUA - redirects to MDA MOVR Data Use Agreement request form.
 """
 
 import sys

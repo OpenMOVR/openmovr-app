@@ -107,7 +107,7 @@ class MOVRCohortManager:
         
         Args:
             force_refresh: Force reload even if cached
-            include_usndr: Include USNDR legacy patients (default: False, MOVR only)
+            include_usndr: Include USNDR-only participants (default: False, MOVR only)
             
         Returns:
             Dictionary with:
@@ -1016,7 +1016,7 @@ def get_base_cohort(force_refresh: bool = False, include_usndr: bool = False,
     
     Args:
         force_refresh: Force reload even if cached
-        include_usndr: Include USNDR legacy patients (default: False, MOVR only)
+        include_usndr: Include USNDR-only participants (default: False, MOVR only)
         definition: "data_hub_2019" (default) or "usndr_flag"; see the method docstring
     """
     return get_cohort_manager().get_base_cohort(force_refresh, include_usndr, definition)
