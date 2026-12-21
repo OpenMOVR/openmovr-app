@@ -129,7 +129,7 @@ with col_pub:
         padding: 16px; border-radius: 0 4px 4px 0; min-height: 380px;'>
         <h4 style='margin-top:0;'>Public Access</h4>
         <p style='font-size:0.95em;'>
-        Available to everyone &mdash; no login required.
+        Available to everyone, no login required.
         </p>
         <ul style='font-size:0.9em;'>
             <li>Aggregated enrollment &amp; disease distribution</li>
@@ -141,8 +141,8 @@ with col_pub:
                 trials, hospitalizations)</li>
         </ul>
         <p style='font-size:0.85em; color:#666;'>
-        All data shown is pre-computed aggregated statistics (snapshots)
-        &mdash; no individual-level data is connected or displayed.
+        All data shown is pre-computed aggregated statistics (snapshots).
+        No individual-level data is connected or displayed.
         For downloadable data, see Provisioned Access.
         </p>
         </div>
@@ -160,12 +160,12 @@ with col_prov:
         Requires a signed Data Use Agreement (DUA).
         </p>
         <ul style='font-size:0.9em;'>
-            <li><strong>Site Analytics</strong> &mdash; site-level reports with
+            <li><strong>Site Analytics</strong>, site-level reports with
                 facility names, site-vs-overall comparisons, per-disease
                 breakdowns</li>
-            <li><strong>Download Center</strong> &mdash; export tables as CSV,
+            <li><strong>Download Center</strong>, export tables as CSV,
                 download snapshot data for custom analytics</li>
-            <li><strong>Clinical Analytics</strong> &mdash; disease-specific
+            <li><strong>Clinical Analytics</strong>, disease-specific
                 analytics (DMD, LGMD, ALS, SMA) with motor scores,
                 therapeutics, genetics, longitudinal trends, and data tables</li>
             <li><em>Coming soon:</em> Cohort Builder, custom longitudinal
@@ -175,8 +175,8 @@ with col_prov:
         Available to <strong>participating sites</strong>, <strong>PAGs</strong>,
         <strong>researchers</strong>, and <strong>participants</strong> under the
         MOVR Data Hub governance policy.<br><br>
-        All other inquiries &mdash; including those from organizations seeking
-        data access &mdash; should be directed to the MOVR team to discuss
+        All other inquiries, including those from organizations seeking
+        data access, should be directed to the MOVR team to discuss
         alignment with the registry's mission and objectives.
         </p>
         </div>
