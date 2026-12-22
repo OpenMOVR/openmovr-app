@@ -53,4 +53,7 @@ navigation = st.navigation({
         _page("pages/7_Download_Center.py", "Download Center", "Download_Center", ":material/lock:"),
     ],
 })
+# A clear way back to the website, on every page, right under the page list
+st.sidebar.page_link("https://openmovr.github.io", label="OpenMOVR website",
+                     icon=":material/arrow_back:")
 navigation.run()
