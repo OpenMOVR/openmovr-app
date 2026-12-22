@@ -115,8 +115,7 @@ export OPENMOVR_SITE_KEY="your-access-key"
    .venv/bin/python scripts/generate_curated_dictionary.py
    ```
    Use `.venv/bin/python`; system python has no pandas.
-3. Smoke-test every page before pushing (see "Smoke-test every page" in
-   `CLAUDE.md`).
+3. Smoke-test every page before pushing (see "Smoke-test every page" below).
 4. Commit and push **to `main`**:
    ```bash
    cd /home/andre/MDA/openmovr-app
@@ -149,3 +148,22 @@ export OPENMOVR_SITE_KEY="your-access-key"
 
 MDA MOVR Data Hub Team: mdamovr@mdausa.org  
 Developer: Andre D Paredes (andre.paredes@ymail.com)
+
+## Smoke-test every page
+
+Renders every page headless and lists exceptions. Faster and more reliable than
+clicking through the app.
+
+```bash
+OPENMOVR_SITE_KEY=testkey .venv/bin/python - <<'EOF'
+from streamlit.testing.v1 import AppTest
+import glob
+for t in ["app.py"] + sorted(glob.glob("pages/*.py")):
+    at = AppTest.from_file(t, default_timeout=200); at.run()
+    print(t, "OK" if not at.exception and not at.error else "FAIL")
+    for e in at.exception: print("  !!", str(e.value)[:160])
+EOF
+```
+
+Without `OPENMOVR_SITE_KEY` the DUA pages fail on missing secrets. That is the
+environment, not a real failure.

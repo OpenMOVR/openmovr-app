@@ -49,3 +49,8 @@ stats/*_snapshot_[0-9]*.json
 # Notebook outputs
 figures_out/
 .ipynb_checkpoints/
+
+# Local assistant instructions stay on the developer's machine, never in this public repo
+CLAUDE.md
+CLAUDE.local.md
+.claude/

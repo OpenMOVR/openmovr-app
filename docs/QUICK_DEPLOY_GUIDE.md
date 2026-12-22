@@ -28,7 +28,7 @@ git add components/sidebar.py
 git add pages/4_About.py
 git add utils/access.py
 git add data/README.md
-git add DEPLOYMENT.md ARCHITECTURE.md CLAUDE.md
+git add DEPLOYMENT.md ARCHITECTURE.md
 
 # 3. Stage documentation (optional but recommended)
 git add docs/

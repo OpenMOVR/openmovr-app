@@ -1925,11 +1925,7 @@ def main():
             print_summary(snapshot)
 
         print("\n✅ Snapshot generation complete!")
-        print(f"\n💡 TIP: Claude Code can now instantly answer questions like:")
-        print("   - 'How many DMD patients do we have?'")
-        print("   - 'What's the total enrollment count?'")
-        print("   - 'Show me the facility distribution'")
-        print(f"\n   Just ask, and I'll read: {output_path}")
+        print(f"\n   Snapshot written to {output_path}")
 
         return 0
 

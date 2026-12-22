@@ -19,7 +19,6 @@ Created [`config/contact.py`](../config/contact.py) as single source of truth fo
 - ✅ `data/README.md` - Data access contact updated
 - ✅ `DEPLOYMENT.md` - Contact section updated
 - ✅ `ARCHITECTURE.md` - Contact section updated  
-- ✅ `CLAUDE.md` - Contact section updated
 - ✅ `utils/access.py` - Error messages now reference team email
 - ✅ Documentation files in `docs/` folder
 
@@ -69,7 +68,7 @@ git status
 
 # Commit the contact info fix
 git add config/contact.py components/sidebar.py pages/4_About.py 
-git add data/README.md DEPLOYMENT.md ARCHITECTURE.md CLAUDE.md utils/access.py
+git add data/README.md DEPLOYMENT.md ARCHITECTURE.md utils/access.py
 git commit -m "Fix contact information - use MDA MOVR team email"
 
 # Push to deploy
@@ -248,7 +247,6 @@ numbers, or other PHI in feedback submissions.
 4. **[`utils/access.py`](../utils/access.py)** - Error message contact
 5. **[`DEPLOYMENT.md`](../DEPLOYMENT.md)** - Contact section
 6. **[`ARCHITECTURE.md`](../ARCHITECTURE.md)** - Contact section
-7. **[`CLAUDE.md`](../CLAUDE.md)** - Contact section
 
 ## Testing Checklist
 
