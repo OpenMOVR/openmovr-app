@@ -104,6 +104,7 @@ def _render_provenance_banner() -> None:
         font-size: 0.82em; color: #3a4357; line-height: 1.6;'>
         <span style='color:#10265a; font-weight:600;'>{scope}.</span> {provenance}<br>
         <span style='color: #5f687c;'>
+        <strong style='color:#10265a;'>Preview.</strong> The OpenMOVR App is from MDA's MOVR team and is still in development.
         Pre-computed aggregates only. No individual-level data is connected or displayed,
         and no count from 1 to 10 is shown. Denominators and definitions are on each page.
         </span>
