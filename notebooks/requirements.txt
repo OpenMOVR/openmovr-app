@@ -1,0 +1,4 @@
+jupyterlab>=4.0
+ipykernel>=6.0
+jupytext>=1.16
+kaleido>=1.0

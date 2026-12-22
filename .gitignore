@@ -45,3 +45,7 @@ output/
 
 # Timestamped snapshot backups written by scripts/generate_*_snapshot.py
 stats/*_snapshot_[0-9]*.json
+
+# Notebook outputs
+figures_out/
+.ipynb_checkpoints/

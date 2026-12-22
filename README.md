@@ -131,6 +131,22 @@ python scripts/generate_sma_snapshot.py
 python scripts/generate_curated_dictionary.py
 ```
 
+## Recreating the Figures
+
+`notebooks/app_figures.ipynb` redraws every chart in the app, one run per disease and
+topic, and saves each as interactive HTML and PNG with an `index.csv`. It runs the pages
+headless from `stats/`, so every figure is the app's own.
+
+```bash
+pip install -r requirements.txt -r notebooks/requirements.txt
+plotly_get_chrome    # once, for PNG export
+jupyter lab notebooks/app_figures.ipynb
+```
+
+Images go to `figures_out/`, which git ignores. The four disease Clinical Analytics pages
+are behind the data use agreement in the app, so the notebook leaves them out unless you
+set `INCLUDE_DUA_PAGES = True`.
+
 ## Deployment
 
 Deployed on [Streamlit Cloud](https://share.streamlit.io) in snapshot mode. The public deployment requires no parquet files - all data comes from pre-computed JSON snapshots.

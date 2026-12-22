@@ -9,7 +9,7 @@ from pathlib import Path
 # App metadata
 APP_TITLE = "OpenMOVR App"
 APP_ICON = ""  # No icon in titles
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 
 # The data release this app version carries. The app's major.minor matches the release
 # (app 1.0.x carries Release 1.0, app 1.1.x will carry Release 1.1). The patch number is

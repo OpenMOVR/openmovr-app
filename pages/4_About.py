@@ -256,7 +256,13 @@ st.caption(
 
 st.markdown(
     f"""
-    **v{APP_VERSION}**, released 2026-12-18 (current), Data Release 1.0
+    **v{APP_VERSION}**, released 2026-12-22 (current), Data Release 1.0
+    - No figure changed
+    - A Preview banner, and a link back to the OpenMOVR website on every page
+    - Wording cleanup across pages
+    - A notebook, `notebooks/app_figures.ipynb`, that redraws every chart as HTML and PNG
+
+    **v1.0.0**, released 2026-12-18, Data Release 1.0
     - **Paired with a numbered data release.** Every figure comes from
       MOVR Data Hub with USNDR Linked, Release 1.0, the release researchers
       receive. App 1.0.x always carries Release 1.0

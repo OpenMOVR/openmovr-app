@@ -7,6 +7,17 @@ Dates are release dates. They are not the date of the underlying data - every
 page carries the data extract date in its banner, and that date changes only
 when the registry data cut is refreshed.
 
+## v1.0.1, 2026-12-22, Data Release 1.0
+
+App-only changes. No figure changed.
+
+- A Preview banner says the app is from MDA's MOVR team and still in development.
+- Every page has a link back to the OpenMOVR website, under the page list.
+- Wording cleanup across pages (authorship, Release 1.0 counts, the USNDR-only option
+  removed from Disease Explorer).
+- `notebooks/app_figures.ipynb` redraws every chart in the app from `stats/`, exactly as
+  the app draws it, and saves each as HTML and PNG with an index.
+
 ## v1.0.0, 2026-12-18, Data Release 1.0
 
 - **Paired with a numbered data release.** Every figure comes from MOVR Data Hub with
